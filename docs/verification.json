@@ -1,0 +1,169 @@
+{
+  "date": "2026-10-22T16:14:39.882Z",
+  "os": "win32",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "ramGB": 8,
+  "note": "Desktop headless browsers, no CPU throttling. Canvas draw calls measure render scheduling, not GPU frame completion. No old physical device was tested.",
+  "browsers": [
+    {
+      "channel": "chrome",
+      "version": "155.0.8059.85",
+      "experimentsOpened": 14,
+      "metrics": [
+        {
+          "id": 11,
+          "quality": "auto",
+          "drawCalls": 91,
+          "durationMs": 1501,
+          "drawsPerSecond": 60.6,
+          "p95IntervalMs": 16.9
+        },
+        {
+          "id": 11,
+          "quality": "low",
+          "drawCalls": 45,
+          "durationMs": 1514,
+          "drawsPerSecond": 29.7,
+          "p95IntervalMs": 33.5
+        },
+        {
+          "id": 11,
+          "quality": "high",
+          "drawCalls": 90,
+          "durationMs": 1506,
+          "drawsPerSecond": 59.8,
+          "p95IntervalMs": 16.9
+        },
+        {
+          "id": 13,
+          "quality": "auto",
+          "drawCalls": 90,
+          "durationMs": 1511,
+          "drawsPerSecond": 59.5,
+          "p95IntervalMs": 16.8
+        },
+        {
+          "id": 13,
+          "quality": "low",
+          "drawCalls": 45,
+          "durationMs": 1502,
+          "drawsPerSecond": 30,
+          "p95IntervalMs": 33.8
+        },
+        {
+          "id": 13,
+          "quality": "high",
+          "drawCalls": 90,
+          "durationMs": 1513,
+          "drawsPerSecond": 59.5,
+          "p95IntervalMs": 16.9
+        },
+        {
+          "id": 14,
+          "quality": "auto",
+          "drawCalls": 90,
+          "durationMs": 1501,
+          "drawsPerSecond": 60,
+          "p95IntervalMs": 16.9
+        },
+        {
+          "id": 14,
+          "quality": "low",
+          "drawCalls": 45,
+          "durationMs": 1505,
+          "drawsPerSecond": 29.9,
+          "p95IntervalMs": 34.8
+        },
+        {
+          "id": 14,
+          "quality": "high",
+          "drawCalls": 90,
+          "durationMs": 1509,
+          "drawsPerSecond": 59.6,
+          "p95IntervalMs": 16.9
+        }
+      ],
+      "errors": []
+    },
+    {
+      "channel": "msedge",
+      "version": "155.0.4283.62",
+      "experimentsOpened": 14,
+      "metrics": [
+        {
+          "id": 11,
+          "quality": "auto",
+          "drawCalls": 90,
+          "durationMs": 1503,
+          "drawsPerSecond": 59.9,
+          "p95IntervalMs": 17.5
+        },
+        {
+          "id": 11,
+          "quality": "low",
+          "drawCalls": 45,
+          "durationMs": 1501,
+          "drawsPerSecond": 30,
+          "p95IntervalMs": 33.6
+        },
+        {
+          "id": 11,
+          "quality": "high",
+          "drawCalls": 90,
+          "durationMs": 1507,
+          "drawsPerSecond": 59.7,
+          "p95IntervalMs": 16.9
+        },
+        {
+          "id": 13,
+          "quality": "auto",
+          "drawCalls": 91,
+          "durationMs": 1503,
+          "drawsPerSecond": 60.5,
+          "p95IntervalMs": 17
+        },
+        {
+          "id": 13,
+          "quality": "low",
+          "drawCalls": 45,
+          "durationMs": 1501,
+          "drawsPerSecond": 30,
+          "p95IntervalMs": 34
+        },
+        {
+          "id": 13,
+          "quality": "high",
+          "drawCalls": 90,
+          "durationMs": 1502,
+          "drawsPerSecond": 59.9,
+          "p95IntervalMs": 17.3
+        },
+        {
+          "id": 14,
+          "quality": "auto",
+          "drawCalls": 90,
+          "durationMs": 1502,
+          "drawsPerSecond": 59.9,
+          "p95IntervalMs": 16.9
+        },
+        {
+          "id": 14,
+          "quality": "low",
+          "drawCalls": 45,
+          "durationMs": 1502,
+          "drawsPerSecond": 30,
+          "p95IntervalMs": 34.5
+        },
+        {
+          "id": 14,
+          "quality": "high",
+          "drawCalls": 91,
+          "durationMs": 1506,
+          "drawsPerSecond": 60.4,
+          "p95IntervalMs": 16.9
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
