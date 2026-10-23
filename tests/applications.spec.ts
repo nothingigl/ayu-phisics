@@ -155,7 +155,7 @@ test("applications screenshots and expanded explanation placement", async ({
   page,
 }, testInfo) => {
   await page.goto("/#/experiment/11");
-  await page.locator("summary").click();
+  await page.locator(".explanation > summary").click();
   const section = page.locator(".applications");
   await expect(page.locator(".explanation p").last()).toBeVisible();
   const appBox = (await section.boundingBox())!,

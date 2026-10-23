@@ -351,15 +351,6 @@ function Lab({ model }: { model: Model }) {
               {t.hidden}
             </p>
           )}
-          <div className="drag-instruction">
-            <span className="instruction-icon">↔</span>
-            <div>
-              <strong>{t.drag}</strong>
-              <p>{dragInstructions[lang][id - 1]}</p>
-              <p>{t.dragHint}</p>
-              <small>{t.keyboard}</small>
-            </div>
-          </div>
           <div className="readings">
             <h2>{t.measurements}</h2>
             <div className="reading-grid">
@@ -390,29 +381,6 @@ function Lab({ model }: { model: Model }) {
               unit={id === 2 ? "m/s" : id === 9 ? "°" : "m"}
             />
           )}
-          <details className="explanation">
-            <summary>{t.explanation}</summary>
-            <p>{explanations[lang][id - 1]}</p>
-            {formulas[id - 1] && (
-              <div className="formula">{formulas[id - 1]}</div>
-            )}
-            {id === 5 && (
-              <p>
-                F = {p.m.toFixed(1)} × {(p.f / p.m).toFixed(2)} ={" "}
-                {p.f.toFixed(1)} N
-              </p>
-            )}
-            {id === 9 && <p>{t.smallAngle}</p>}
-            {id === 6 && <p>{t.staticFriction}</p>}
-            {[3, 4].includes(id) && <p>{t.noAir}</p>}
-            {id >= 11 && id <= 12 && (
-              <>
-                <p>{t.ideal}</p>
-                <p>{t.densityNote}</p>
-              </>
-            )}
-            {id >= 13 && <p>{t.qualitative}</p>}
-          </details>
         </section>
         <aside className="controls-panel">
           <span className="eyebrow">{t.parameters}</span>
@@ -484,6 +452,44 @@ function Lab({ model }: { model: Model }) {
                   : t.units}
           </div>
         </aside>
+      </div>
+      <div className="lab-notes">
+        <details className="drag-instruction">
+          <summary>
+            <span className="instruction-icon" aria-hidden="true">
+              ↔
+            </span>{" "}
+            {t.drag}
+          </summary>
+          <div className="instruction-content">
+            <p>{dragInstructions[lang][id - 1]}</p>
+            <p>{t.dragHint}</p>
+            <small>{t.keyboard}</small>
+          </div>
+        </details>
+        <details className="explanation">
+          <summary>{t.explanation}</summary>
+          <p>{explanations[lang][id - 1]}</p>
+          {formulas[id - 1] && (
+            <div className="formula">{formulas[id - 1]}</div>
+          )}
+          {id === 5 && (
+            <p>
+              F = {p.m.toFixed(1)} × {(p.f / p.m).toFixed(2)} = {p.f.toFixed(1)}{" "}
+              N
+            </p>
+          )}
+          {id === 9 && <p>{t.smallAngle}</p>}
+          {id === 6 && <p>{t.staticFriction}</p>}
+          {[3, 4].includes(id) && <p>{t.noAir}</p>}
+          {id >= 11 && id <= 12 && (
+            <>
+              <p>{t.ideal}</p>
+              <p>{t.densityNote}</p>
+            </>
+          )}
+          {id >= 13 && <p>{t.qualitative}</p>}
+        </details>
       </div>
       <RealLifeApplications experimentId={id} />
       <div className="next-lab">

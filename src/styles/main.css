@@ -1386,3 +1386,210 @@ select:disabled {
     padding: 17px;
   }
 }
+/* Compact experiment workspace; all pointer controls remain at least 44 px. */
+.lab-page {
+  padding-top: 16px;
+}
+.lab-page .lab-heading {
+  margin: 4px 0 18px;
+  gap: 18px;
+}
+.lab-page .lab-heading h1 {
+  margin: 8px 0;
+}
+.lab-page .lab-grid {
+  grid-template-columns: minmax(0, 1fr) 304px;
+  gap: 18px;
+}
+.lab-page .experiment-main {
+  min-width: 0;
+}
+.lab-page .scene-top {
+  padding: 11px 16px;
+}
+.lab-page .transport {
+  padding: 10px 14px;
+}
+.lab-page .controls-panel {
+  padding: 17px;
+}
+.lab-page .control-help {
+  margin: 9px 0 2px;
+  line-height: 1.5;
+}
+.lab-page .parameter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 94px;
+  column-gap: 12px;
+  padding: 10px 0;
+  align-items: center;
+}
+.lab-page .parameter label {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+}
+.lab-page .parameter .number-wrap {
+  grid-column: 2;
+  grid-row: 2;
+}
+.lab-page .parameter input[type="range"] {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 44px;
+}
+.lab-page .parameter select {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.lab-page .parameter small {
+  grid-column: 1 / -1;
+  margin-top: 3px;
+}
+.lab-page .model-note {
+  margin-top: 12px;
+  padding: 10px;
+  line-height: 1.55;
+}
+.lab-page .readings,
+.lab-page .graph-panel {
+  margin-top: 12px;
+  padding: 15px 17px;
+}
+.lab-page .readings h2,
+.lab-page .graph-panel h2 {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.lab-page .reading-grid {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 12px;
+}
+.lab-page .reading {
+  min-width: 0;
+}
+.lab-page .reading span {
+  margin-bottom: 4px;
+}
+.lab-page .reading strong {
+  font-size: 20px;
+}
+.lab-page .readings > p {
+  font-size: 11px;
+  margin: 10px 0 0;
+}
+.lab-page .graph-panel svg {
+  max-height: 145px;
+}
+.lab-page .graph-panel > p {
+  margin: 0;
+}
+.lab-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin-top: 16px;
+}
+.lab-notes > details {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 16px;
+  border-radius: 9px;
+}
+.lab-notes summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.lab-notes .instruction-icon {
+  font-size: 17px;
+  margin-right: 5px;
+}
+.lab-notes .instruction-content {
+  padding: 0 0 10px;
+}
+.lab-notes .instruction-content p {
+  margin: 8px 0;
+  font-size: 12px;
+}
+.lab-notes .explanation p {
+  margin: 10px 0;
+}
+.lab-page .applications {
+  margin-top: 16px;
+  padding: 20px;
+}
+.lab-page .applications-intro {
+  margin-bottom: 16px;
+}
+.lab-page .application-cards {
+  gap: 12px;
+}
+.lab-page .application-card {
+  padding: 17px;
+}
+.lab-page .application-number {
+  margin-bottom: 10px;
+}
+.lab-page .next-lab {
+  margin: 20px 0;
+  padding-top: 15px;
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .lab-page .lab-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .lab-page .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .lab-page .controls-panel {
+    column-gap: 22px;
+  }
+  .lab-page .parameter {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: 0 10px;
+  }
+  .lab-page .applications {
+    padding: 18px;
+  }
+}
+@media (max-width: 480px) {
+  .lab-page .lab-heading {
+    margin: 4px 8px 16px;
+    gap: 12px;
+  }
+  .lab-page .lab-heading h1 {
+    font-size: 26px;
+  }
+  .lab-page .scene-top {
+    padding: 11px 12px;
+  }
+  .lab-page .transport {
+    padding: 10px;
+  }
+  .lab-page .controls-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-page .parameter {
+    grid-template-columns: minmax(0, 1fr) 94px;
+  }
+  .lab-page .lab-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .lab-page .readings,
+  .lab-page .graph-panel {
+    padding: 14px;
+  }
+  .lab-page .reading-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -59,7 +59,7 @@ for (let id = 1; id <= 14; id++)
     await page.locator(".transport button").nth(1).click();
     await expect(page.locator(".timer")).toContainText("0.00");
     await expect(page.locator(".scene-top .status")).toContainText("Дайын");
-    await page.locator("summary").click();
+    await page.locator(".explanation > summary").click();
     await expect(page.locator(".explanation p").first()).toBeVisible();
   });
 test("language switching preserves physics state and translates canvas accessibility labels", async ({
