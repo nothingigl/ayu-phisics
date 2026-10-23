@@ -284,5 +284,11 @@ export const kk = {
   photoVenturi: "Сұйықтық шығынын өлшейтін ашық Вентури арнасы",
   photoTank: "Ыдыстың шығу құбырындағы жапқыш",
   photoRamp: "Пандус үстіндегі көліктер",
+  photoBrakingCar: "Автокөлік тежегішін роликті стендте тексеру",
+  photoElevatorMotor: "Лифтінің қозғалтқышы мен тартқыш механизмі",
+  photoHillside: "Көлбеу көшеде тоқтап тұрған көліктер",
+  photoPendulumLab: "Ауырлық үдеуін өлшейтін кварц маятниктері бар аспап",
+  photoSpringBalance: "Ілмегі бар серіппелі динамометр",
+  photoWaterTank: "Төменгі шүмегі бар жаңбыр суының багы",
 };
 export type Dictionary = typeof kk;

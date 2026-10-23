@@ -56,7 +56,6 @@ const photos = {
     author: "MichaelMaggs",
     license: "CC BY-SA 3.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-    fit: "contain",
   },
   droptower: {
     src: "photos/applications/droptower.jpg",
@@ -301,23 +300,75 @@ const photos = {
     license: "CC BY 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by/4.0",
   },
+  brakingcar: {
+    license: "CC BY-SA 3.0",
+    author: "ProjectManhattan",
+    source: "https://commons.wikimedia.org/wiki/File:Car_brake_test.jpg",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    src: "photos/applications/brakingcar.jpg",
+    altKey: "photoBrakingCar",
+  },
+  watertank: {
+    license: "CC BY-SA 4.0",
+    author: "Jeuwre",
+    source: "https://commons.wikimedia.org/wiki/File:Rainwater_tank.jpg",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    src: "photos/applications/watertank.jpg",
+    altKey: "photoWaterTank",
+  },
+  hillside: {
+    license: "CC BY-SA 2.0",
+    author: "Basher Eyre",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Parked_cars_on_Church_Hill_-_geograph.org.uk_-_1721219.jpg",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    src: "photos/applications/hillside.jpg",
+    altKey: "photoHillside",
+  },
+  elevatormotor: {
+    license: "CC BY 4.0",
+    author: "Darklanlan",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Elevator_motor_in_machine_room.jpg",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    src: "photos/applications/elevatormotor.jpg",
+    altKey: "photoElevatorMotor",
+  },
+  pendulumlab: {
+    license: "CC0",
+    author: "Daderot",
+    source:
+      "https://commons.wikimedia.org/wiki/File:GSI_pendulum_apparatus,_quartz_pendulums_for_gravity_measurement,_1951_-_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC07815.JPG",
+    licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    src: "photos/applications/pendulumlab.jpg",
+    altKey: "photoPendulumLab",
+  },
+  springbalance: {
+    license: "CC BY-SA 3.0",
+    author:
+      "No machine-readable author provided. Tano4595 assumed (based on copyright claims).",
+    source: "https://commons.wikimedia.org/wiki/File:Dinam%C3%B3metro.jpg",
+    licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/",
+    src: "photos/applications/springbalance.jpg",
+    altKey: "photoSpringBalance",
+  },
 } satisfies Record<string, ApplicationPhoto>;
 export const applicationPhotos: Record<
   ApplicationExperimentId,
   readonly [ApplicationPhoto, ApplicationPhoto, ApplicationPhoto]
 > = {
   1: [photos.conveyor, photos.car, photos.production],
-  2: [photos.car, photos.elevator, photos.robot],
+  2: [photos.brakingcar, photos.elevator, photos.robot],
   3: [photos.fall, photos.droptower, photos.orbit],
   4: [photos.basketball, photos.shotput, photos.fountain],
-  5: [photos.handcart, photos.electriccar, photos.elevator],
-  6: [photos.ramp, photos.inclinedconveyor, photos.ramp],
+  5: [photos.handcart, photos.electriccar, photos.elevatormotor],
+  6: [photos.ramp, photos.inclinedconveyor, photos.hillside],
   7: [photos.billiards, photos.coupling, photos.crashtest],
   8: [photos.coaster, photos.skatepark, photos.dam],
-  9: [photos.clock, photos.clock, photos.swings],
-  10: [photos.spring, photos.suspension, photos.spring],
+  9: [photos.clock, photos.pendulumlab, photos.swings],
+  10: [photos.springbalance, photos.suspension, photos.spring],
   11: [photos.pipes, photos.venturi, photos.sprinkler],
-  12: [photos.tank, photos.reservoir, photos.tank],
+  12: [photos.watertank, photos.reservoir, photos.tank],
   13: [photos.windtunnel, photos.cyclist, photos.buildings],
   14: [photos.wing, photos.turbine, photos.rearwing],
 };

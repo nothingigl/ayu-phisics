@@ -259,6 +259,54 @@
       "author": "BWard 1997",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "brakingcar": {
+      "license": "CC BY-SA 3.0",
+      "author": "ProjectManhattan",
+      "source": "https://commons.wikimedia.org/wiki/File:Car_brake_test.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "src": "photos/applications/brakingcar.jpg",
+      "altKey": "photoBrakingCar"
+    },
+    "watertank": {
+      "license": "CC BY-SA 4.0",
+      "author": "Jeuwre",
+      "source": "https://commons.wikimedia.org/wiki/File:Rainwater_tank.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "src": "photos/applications/watertank.jpg",
+      "altKey": "photoWaterTank"
+    },
+    "hillside": {
+      "license": "CC BY-SA 2.0",
+      "author": "Basher Eyre",
+      "source": "https://commons.wikimedia.org/wiki/File:Parked_cars_on_Church_Hill_-_geograph.org.uk_-_1721219.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "src": "photos/applications/hillside.jpg",
+      "altKey": "photoHillside"
+    },
+    "elevatormotor": {
+      "license": "CC BY 4.0",
+      "author": "Darklanlan",
+      "source": "https://commons.wikimedia.org/wiki/File:Elevator_motor_in_machine_room.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "src": "photos/applications/elevatormotor.jpg",
+      "altKey": "photoElevatorMotor"
+    },
+    "pendulumlab": {
+      "license": "CC0",
+      "author": "Daderot",
+      "source": "https://commons.wikimedia.org/wiki/File:GSI_pendulum_apparatus,_quartz_pendulums_for_gravity_measurement,_1951_-_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC07815.JPG",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "src": "photos/applications/pendulumlab.jpg",
+      "altKey": "photoPendulumLab"
+    },
+    "springbalance": {
+      "license": "CC BY-SA 3.0",
+      "author": "No machine-readable author provided. Tano4595 assumed (based on copyright claims).",
+      "source": "https://commons.wikimedia.org/wiki/File:Dinam%C3%B3metro.jpg",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "src": "photos/applications/springbalance.jpg",
+      "altKey": "photoSpringBalance"
     }
   }
 }

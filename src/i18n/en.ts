@@ -285,4 +285,10 @@ export const en: Dictionary = {
   photoVenturi: "An open Venturi flume for measuring liquid flow",
   photoTank: "A valve on a tank outlet",
   photoRamp: "Vehicles on a loading ramp",
+  photoBrakingCar: "Car brake test on a roller stand",
+  photoElevatorMotor: "Elevator motor and traction mechanism",
+  photoHillside: "Cars parked on a sloping street",
+  photoPendulumLab: "Quartz pendulum apparatus for gravity measurement",
+  photoSpringBalance: "Spring balance with a hook",
+  photoWaterTank: "Rainwater tank with a tap near its base",
 };

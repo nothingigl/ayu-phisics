@@ -1,1 +1,36 @@
-﻿{"date":"2026-10-23","experiments":14,"illustratedCards":42,"uniqueLocalPhotos":36,"photoBytes":604301,"photoFormat":"JPEG","renderedSizeDesktop":[104,78],"renderedSizeMobile":[88,72],"maximumFileBytesTest":50000,"initialJsGzipBytes":101508,"unitTestsPassed":23,"uiTestsPassed":48,"browsers":["Chrome","Edge"],"checks":["all application photos load at 360 and 1280 CSS px in kk, ru and en","localized alt text and lazy loading","complete text and no horizontal overflow","keyboard-accessible source and licence credits","existing physics, lifecycle, touch and language-state checks"],"productionBuild":"passed","intermediateRuns":"An intermediate build exposed optional photo metadata type errors; these were fixed. An intermediate UI run had one timer assertion failure (47 passed, 1 failed); the final unchanged full run passed all 48 tests.","limits":"No new real-device or old-hardware performance test. Earlier rendering measurements remain historical."}
+﻿{
+    "date":  "2026-10-23",
+    "experiments":  14,
+    "illustratedCards":  42,
+    "uniqueLocalPhotos":  42,
+    "photoBytes":  698681,
+    "photoFormat":  "JPEG",
+    "renderedSizeDesktop":  [
+                                104,
+                                78
+                            ],
+    "renderedSizeMobile":  [
+                               88,
+                               72
+                           ],
+    "maximumFileBytesTest":  50000,
+    "initialJsGzipBytes":  101957,
+    "unitTestsPassed":  24,
+    "uiTestsPassed":  50,
+    "browsers":  [
+                     "Chrome",
+                     "Edge"
+                 ],
+    "checks":  [
+                   "all application photos load at 360 and 1280 CSS px in kk, ru and en",
+                   "localized alt text and lazy loading",
+                   "complete text and no horizontal overflow",
+                   "keyboard-accessible source and licence credits",
+                   "existing physics, lifecycle, touch and language-state checks",
+                   "42 distinct paths, original sources and SHA-256 image hashes",
+                   "falling ball cover crop matches adjacent image frames at 360/1280 px"
+               ],
+    "productionBuild":  "passed",
+    "intermediateRuns":  "PowerShell blocked npm.ps1 execution; npm.cmd succeeded. All 24 unit tests, 50 Chrome/Edge UI tests and the production build passed.",
+    "limits":  "No new real-device or old-hardware performance test. Earlier rendering measurements remain historical."
+}

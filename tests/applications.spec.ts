@@ -232,3 +232,27 @@ test("applications screenshots and expanded explanation placement", async ({
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
 });
+
+test("falling ball photo fills the same compact frame at desktop and mobile sizes", async ({
+  page,
+}, testInfo) => {
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/#/experiment/3");
+    const section = page.locator(".applications");
+    const photo = section.locator("img").first();
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveCSS("object-fit", "cover");
+    await expect(photo).toHaveJSProperty("complete", true);
+    expect(
+      await photo.evaluate((image) => (image as HTMLImageElement).naturalWidth),
+    ).toBeGreaterThan(0);
+    const box = (await photo.boundingBox())!,
+      other = (await section.locator("img").nth(1).boundingBox())!;
+    expect(box.width).toBe(other.width);
+    expect(box.height).toBe(other.height);
+    await section.screenshot({
+      path: testInfo.outputPath("falling-ball-" + width + ".png"),
+    });
+  }
+});

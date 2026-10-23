@@ -72,3 +72,22 @@ test("each application photo is a small local JPEG with source and licence metad
     [...files].reduce((sum, file) => sum + statSync(file).size, 0) < 1000000,
   );
 });
+
+import { createHash } from "node:crypto";
+test("all 42 application photos have distinct paths, original sources and image contents", () => {
+  const photos = Object.values(applicationPhotos).flat();
+  assert.equal(photos.length, 42);
+  assert.equal(new Set(photos.map((p) => p.src)).size, 42);
+  assert.equal(new Set(photos.map((p) => p.source)).size, 42);
+  assert.equal(
+    new Set(
+      photos.map((p) =>
+        createHash("sha256")
+          .update(readFileSync("public/" + p.src))
+          .digest("hex"),
+      ),
+    ).size,
+    42,
+  );
+  assert.notEqual(applicationPhotos[3][0].fit, "contain");
+});
