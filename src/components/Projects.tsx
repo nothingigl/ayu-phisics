@@ -1,3 +1,4 @@
+import { FilterPanel } from "./FilterPanel";
 import { Icon } from "./Icon";
 import { useI18n } from "../i18n";
 import { projectMessages } from "../i18n/projects";
@@ -24,7 +25,7 @@ function ProjectCard({ project, query = "" }: { project: Project; query?: string
 export function FeaturedProjects() {
   const { lang } = useI18n(), m = projectMessages[lang];
   return <section className="featured-projects" aria-labelledby="featured-projects-title">
-    <div className="section-heading"><h2 id="featured-projects-title">{m.featured}</h2><a className="button" href="#/projects">{m.allProjects} →</a></div>
+    <div className="section-heading"><h2 id="featured-projects-title">{m.projects}</h2><a className="button" href="#/projects">{m.allProjects} →</a></div>
     <div className="project-grid">{[projects[0], projects[2], projects[4]].map(p => <ProjectCard key={p.id} project={p} />)}</div>
   </section>;
 }
@@ -43,9 +44,9 @@ export function ProjectCatalogue({ route }: { route: string }) {
   }
   return <main className="catalogue projects-page">
     <div className="catalog-heading"><span className="eyebrow">AYU Phisics</span><h1>{m.projects}</h1><p>{m.intro}</p></div>
-    <div className="catalog-tools project-tools"><div className="filters" role="group" aria-label={m.projects}>
+    <div className="catalog-tools project-tools"><FilterPanel><div className="filters" role="group" aria-label={m.projects}>
       {(["all", ...projectCategories] as const).map(c => <button key={c} aria-pressed={category === c} className={category === c ? "active" : ""} onClick={() => update("category", c)}>{m[c]}</button>)}
-    </div><label className="search"><span aria-hidden="true"><Icon name="search" /></span><input type="search" value={search} onChange={e => update("q", e.target.value)} aria-label={m.search} placeholder={m.search} /></label></div>
+    </div></FilterPanel><label className="search"><span aria-hidden="true"><Icon name="search" /></span><input type="search" value={search} onChange={e => update("q", e.target.value)} aria-label={m.search} placeholder={m.search} /></label></div>
     <p className="result-count" role="status">{list.length} {m.count}</p>
     <div className="project-grid">{list.map(p => <ProjectCard key={p.id} project={p} query={current.toString()} />)}</div>
     {!list.length && <div className="empty"><p>{m.none}</p><a className="button" href="#/projects">{m.clear}</a></div>}

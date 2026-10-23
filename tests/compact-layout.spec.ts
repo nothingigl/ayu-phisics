@@ -46,7 +46,9 @@ test("compact workspaces keep controls usable and guidance keyboard-accessible",
       }
       if (width === 1280 && id === 7) {
         const panel = (await page.locator(".controls-panel").boundingBox())!;
-        expect(panel.height).toBeLessThan(940);
+        // Legible 16 px controls take more vertical space; all stay in normal flow.
+        expect(panel.height).toBeLessThan(1500);
+        expect(panel.width).toBeGreaterThanOrEqual(300);
         await page.screenshot({
           path: testInfo.outputPath("compact-desktop.png"),
           fullPage: true,

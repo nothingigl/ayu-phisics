@@ -89,7 +89,7 @@ test("responsive layouts, target sizes, keyboard focus and featured cards", asyn
         await page.goto(`/#${path}`);
         await expect(page.locator("h1")).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        const small = await page.locator("main a, main button, main input, nav a:visible, .language select").evaluateAll(els => els.filter(el => { const r = el.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).map(el => el.textContent));
+        const small = await page.locator("main a:visible, main button:visible, main input:visible, nav a:visible, .language select").evaluateAll(els => els.filter(el => { const r = el.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).map(el => el.textContent));
         expect(small).toEqual([]);
       }
     }

@@ -18,6 +18,10 @@ import { FeaturedProjects, ProjectCatalogue, ProjectDetail } from "../components
 import { SiteHeader } from "../components/SiteHeader";
 import { Icon } from "../components/Icon";
 import { LabDiagram } from "../components/LabDiagram";
+import { LearningProvider, useLearning } from "./Learning";
+import { FavoriteButton } from "../components/FavoriteButton";
+import { FilterPanel } from "../components/FilterPanel";
+import { shortTitles } from "../experiments/reading";
 const Experiment = lazy(() => import("../components/Experiment"));
 function savedLang(): Lang {
   try {
@@ -27,6 +31,9 @@ function savedLang(): Lang {
   return "kk";
 }
 export default function App() {
+  return <LearningProvider><Site /></LearningProvider>;
+}
+function Site() {
   const [lang, setLang] = useState<Lang>(savedLang),
     [route, setRoute] = useState(() => location.hash.slice(1) || "/");
   useEffect(() => {
@@ -50,6 +57,8 @@ export default function App() {
   const t = dictionaries[lang],
     match = route.match(/^\/experiment\/(\d+)$/),
     id = match ? Number(match[1]) : 0;
+  const { visit } = useLearning();
+  useEffect(() => { if (id > 0 && id <= 14) visit(id); }, [id, visit]);
   return (
     <I18n.Provider value={{ lang, t }}>
       <ErrorBoundary fallback={t.error} retry={t.retry}>
@@ -89,25 +98,29 @@ function Card({ id }: { id: number }) {
   const { lang, t } = useI18n(),
     e = experiments[id - 1];
   return (
-    <a className="experiment-card" href={`#/experiment/${id}`}>
+    <article className="experiment-card">
+      <a className="experiment-card-link" href={`#/experiment/${id}`}>
       <div className="card-art">
         <Illustration id={id} />
         <span className="card-number">{String(id).padStart(2, "0")}</span>
       </div>
       <div className="card-content">
         <span className={`category ${e.category}`}>{t[e.category]}</span>
-        <h3>{titles[lang][id - 1]}</h3>
+        <h3>{shortTitles[lang][id - 1]}</h3>
         <p>{descriptions[lang][id - 1]}</p>
         <span className="card-link">
-          {t.learn}
+          {t.openCard}
           <span>↗</span>
         </span>
       </div>
-    </a>
+      </a>
+      <FavoriteButton id={id} compact />
+    </article>
   );
 }
 function Home() {
   const { t, lang } = useI18n();
+  const { last } = useLearning();
   return (
     <main className="home-page">
       <section className="hero">
@@ -117,14 +130,14 @@ function Home() {
           </span>
           <h1>
             {t.hero.split("\n").map((v, i) => (
-              <span key={i}>{v}</span>
+              <span key={i}>{v.split(t.heroFocus).map((part, index) => <span className="headline-part" key={index}>{index > 0 && <strong>{t.heroFocus}</strong>}{part}</span>)}</span>
             ))}
           </h1>
           <p>{t.intro}</p>
-          <a className="button primary" href="#/experiments">
-            {t.open}
+          <div className="hero-actions"><a className="button primary" href="#/experiments">
+            {t.begin}
             <span>↗</span>
-          </a>
+          </a><a className="hero-secondary" href="#/projects">{t.viewProjects} →</a></div>
           <div className="hero-bottom">
             <span>14 {t.experiments}</span>
             <span>
@@ -145,6 +158,7 @@ function Home() {
           </div>
         </div>
       </section>
+      {last && <aside className="resume-panel"><div><span>{shortTitles[lang][last - 1]}</span><p>{t.resumeNote}</p></div><a className="button" href={`#/experiment/${last}`}>{t.resume} →</a></aside>}
       <section className="disciplines">
         {(["mechanics", "hydro", "aero"] as Category[]).map((c, i) => (
           <a key={c} href={`#/experiments?category=${c}`}>
@@ -164,7 +178,6 @@ function Home() {
       <section className="featured">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">{t.lab}</span>
             <h2>{t.featured}</h2>
             <p>{t.featuredSub}</p>
           </div>
@@ -196,6 +209,8 @@ function Home() {
 }
 function Catalogue() {
   const { t } = useI18n();
+  const { favorites } = useLearning();
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
   const initial =
     new URLSearchParams(location.hash.split("?")[1]).get("category") || "all";
   const [category, setCategory] = useState(initial),
@@ -209,8 +224,9 @@ function Catalogue() {
   const list = experiments.filter(
     (e) =>
       (category === "all" || e.category === category) &&
+      (!onlyFavorites || favorites.includes(e.id)) &&
       (["kk", "ru", "en"] as Lang[]).some((l) =>
-        (titles[l][e.id - 1] + " " + descriptions[l][e.id - 1])
+        (titles[l][e.id - 1] + " " + shortTitles[l][e.id - 1] + " " + descriptions[l][e.id - 1])
           .toLocaleLowerCase()
           .includes(query),
       ),
@@ -220,10 +236,10 @@ function Catalogue() {
       <div className="catalog-heading">
         <span className="eyebrow">AYU Phisics / {t.lab}</span>
         <h1>{t.catalog}</h1>
-        <p>{t.intro}</p>
+        <p>{t.catalogIntro}</p>
       </div>
       <div className="catalog-tools">
-        <div className="filters" role="group" aria-label={t.catalog}>
+        <FilterPanel><div className="filters" role="group" aria-label={t.catalog}>
           {["all", "mechanics", "hydro", "aero"].map((c) => (
             <button
               key={c}
@@ -235,7 +251,8 @@ function Catalogue() {
               <span>{c === "all" ? 14 : c === "mechanics" ? 10 : 2}</span>
             </button>
           ))}
-        </div>
+          <button aria-pressed={onlyFavorites} className={onlyFavorites ? "active" : ""} onClick={() => setOnlyFavorites(!onlyFavorites)}>{t.favorites}<span>{favorites.length}</span></button>
+        </div></FilterPanel>
         <label className="search">
           <span aria-hidden="true"><Icon name="search" /></span>
           <input
@@ -255,7 +272,7 @@ function Catalogue() {
           <Card id={e.id} key={e.id} />
         ))}
       </div>
-      {list.length === 0 && <div className="empty"><p>{t.none}</p><button onClick={() => { setCategory("all"); setSearch(""); }}>{t.clearFilters}</button></div>}
+      {list.length === 0 && <div className="empty"><p>{onlyFavorites && favorites.length === 0 ? t.noneFavorites : t.none}</p><button onClick={() => { setCategory("all"); setSearch(""); setOnlyFavorites(false); }}>{t.clearFilters}</button></div>}
     </main>
   );
 }

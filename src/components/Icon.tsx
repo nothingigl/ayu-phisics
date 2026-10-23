@@ -1,5 +1,6 @@
-export type IconName = "menu" | "close" | "mechanics" | "hydro" | "aero" | "robotics" | "digital" | "energy" | "applied" | "search";
+export type IconName = "menu" | "close" | "mechanics" | "hydro" | "aero" | "robotics" | "digital" | "energy" | "applied" | "search" | "favorite";
 const paths: Record<IconName, string> = {
+  favorite: "m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z",
   menu: "M4 7h16M4 12h16M4 17h16",
   close: "m6 6 12 12M6 18 18 6",
   mechanics: "M3 18h18M5 15V8h9v7H5Zm1 0v3m7-3v3m3-10h5m-3-3 3 3-3 3",

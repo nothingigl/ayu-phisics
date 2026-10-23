@@ -36,6 +36,7 @@ test("all 14 applications show the correct three examples in all languages at de
           ),
           keys = applicationKeys(id);
         await expect(section).toBeVisible();
+        await section.locator(".application-details > summary").click();
         await expect(section.getByRole("heading", { level: 2 })).toHaveText(
           dictionary.applicationsHeading,
         );
@@ -177,6 +178,7 @@ test("applications screenshots and expanded explanation placement", async ({
   await page.goto("/#/experiment/11");
   await page.locator(".explanation > summary").click();
   const section = page.locator(".applications");
+  await section.locator(".application-details > summary").click();
   await expect(page.locator(".explanation p").last()).toBeVisible();
   const appBox = (await section.boundingBox())!,
     explanation = (await page.locator(".explanation").boundingBox())!;
@@ -204,6 +206,7 @@ test("applications screenshots and expanded explanation placement", async ({
   await page
     .getByRole("combobox", { name: "Тіл / Язык / Language" })
     .selectOption("en");
+  await page.locator(".application-details > summary").click();
   await expect(page.locator(".applications article")).toHaveCount(3);
   await page.locator(".applications").scrollIntoViewIfNeeded();
   await expect
@@ -240,6 +243,7 @@ test("falling ball photo fills the same compact frame at desktop and mobile size
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/#/experiment/3");
     const section = page.locator(".applications");
+  await section.locator(".application-details > summary").click();
     const photo = section.locator("img").first();
     await photo.scrollIntoViewIfNeeded();
     await expect(photo).toHaveCSS("object-fit", "cover");

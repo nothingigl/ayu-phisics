@@ -3,31 +3,7 @@ import { dictionaries, type Lang } from "../src/i18n";
 
 // Audit visible HTML text against its actual composited ancestor backgrounds.
 // Canvas graphics are checked by the existing interaction tests and screenshots.
-async function contrastFailures(page: import("@playwright/test").Page) {
-  return page.evaluate(() => {
-    const rgba = (v: string): number[] => {
-      const m = v.match(/[\d.]+/g)?.map(Number) || [0, 0, 0, 1];
-      return [m[0], m[1], m[2], m[3] ?? 1];
-    };
-    const over = (a: number[], b: number[]) => a.slice(0, 3).map((v, i) => v * a[3] + b[i] * (1 - a[3])).concat(1);
-    const luminance = (v: number[]) => v.slice(0, 3).map(n => { const c = n / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }).reduce((a, n, i) => a + n * [.2126, .7152, .0722][i], 0);
-    const failures: string[] = [];
-    for (const el of document.querySelectorAll<HTMLElement>("body *")) {
-      if (!(el instanceof HTMLElement) || el.closest(".sr-only, [disabled], script, style, option") || !el.checkVisibility()) continue;
-      const text = Array.from(el.childNodes).filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent).join("").trim();
-      if (!text) continue;
-      const style = getComputedStyle(el), chain: HTMLElement[] = [];
-      for (let parent: HTMLElement | null = el; parent; parent = parent.parentElement) chain.unshift(parent);
-      let bg = [255, 255, 255, 1];
-      for (const parent of chain) bg = over(rgba(getComputedStyle(parent).backgroundColor), bg);
-      const fg = over(rgba(style.color), bg), a = luminance(fg), b = luminance(bg);
-      const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
-      const large = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontSize) >= 18.66 && Number(style.fontWeight) >= 700);
-      if (ratio < (large ? 3 : 4.5)) failures.push(`${el.className}: ${text.slice(0, 45)} (${ratio.toFixed(2)})`);
-    }
-    return failures;
-  });
-}
+import { contrastFailures } from "./helpers/contrast";
 
 test("redesign: three-language contrast, layouts, targets and review screenshots", async ({ page }, info) => {
   test.setTimeout(120000);
@@ -35,7 +11,7 @@ test("redesign: three-language contrast, layouts, targets and review screenshots
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   const routes = ["/", "/experiments", "/experiment/9", "/projects", "/project/solar-angle", "/about"];
-  for (const width of [360, 768, 1440]) {
+  for (const width of [360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const lang of ["kk", "ru", "en"] as Lang[]) {
       await page.goto("/");
@@ -52,12 +28,13 @@ test("redesign: three-language contrast, layouts, targets and review screenshots
           const name = route === "/" ? "home" : route.replaceAll("/", "-").slice(1);
           // Full-page captures do not trigger off-screen lazy images by themselves.
           for (const image of await page.locator("main img").all()) {
+            if (!(await image.isVisible())) continue;
             await image.scrollIntoViewIfNeeded();
             await expect(image).toHaveJSProperty("complete", true);
             expect(await image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
           }
           await page.evaluate(() => window.scrollTo(0, 0));
-          await page.screenshot({ path: `docs/screenshots/redesign/${info.project.name}-${name}-${width}.png`, fullPage: true, animations: "disabled" });
+          await page.screenshot({ path: `docs/screenshots/readability/${info.project.name}-${name}-${width}.png`, fullPage: true, animations: "disabled" });
         }
       }
     }
@@ -79,7 +56,7 @@ test("mobile menu opens, closes, supports keyboard and preserves page state", as
     await expect(page.locator("nav")).toBeVisible();
     await expect(page.locator("nav a").first()).toBeFocused();
     expect(await contrastFailures(page)).toEqual([]);
-    if (lang === "kk") await page.screenshot({ path: "docs/screenshots/redesign/mobile-menu.png", fullPage: false });
+    if (lang === "kk") await page.screenshot({ path: "docs/screenshots/readability/mobile-menu.png", fullPage: false });
     await expect(page.getByRole("button", { name: t.closeMenu })).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Escape");
@@ -104,12 +81,13 @@ test("canvas dragging retains world coordinates after desktop to mobile resize",
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#/experiment/1");
   await expect(page.locator("canvas")).toBeVisible();
-  for (const width of [1440, 360, 1280]) {
+  for (const width of [1440, 768, 390, 360, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     const canvas = page.locator("canvas");
     // ResizeObserver updates the backing store before pointer coordinates are used.
     await expect.poll(() => canvas.evaluate(el => Math.abs((el as HTMLCanvasElement).width - el.getBoundingClientRect().width * Math.min(devicePixelRatio, 1.5)))).toBeLessThan(2);
     await page.locator("#param-x").fill("3");
+    await canvas.scrollIntoViewIfNeeded();
     const b = (await canvas.boundingBox())!, scale = Math.min(b.width / 20, b.height / 10);
     const ox = (b.width - 20 * scale) / 2, oy = (b.height - 10 * scale) / 2;
     const x = b.x + ox + 3 * scale, y = b.y + oy + 8 * scale;

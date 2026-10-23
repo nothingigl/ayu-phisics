@@ -1,3 +1,4 @@
+import { Accordion } from "./Accordion";
 ﻿import { useI18n } from "../i18n";
 import { applicationKeys, hasApplications } from "../i18n/applicationKeys";
 import {
@@ -23,6 +24,7 @@ export function RealLifeApplications({
     >
       <h2 id={headingId}>{t.applicationsHeading}</h2>
       <p className="applications-intro">{t[content.intro]}</p>
+      <Accordion title={t.examples} className="application-details">
       <div className="application-cards">
         {content.examples.map((example, index) => {
           const photo: ApplicationPhoto = photos[index];
@@ -50,8 +52,7 @@ export function RealLifeApplications({
           );
         })}
       </div>
-      <details className="application-photo-credits">
-        <summary>{t.photoCredits}</summary>
+      <Accordion className="application-photo-credits" title={t.photoCredits}>
         <p>{t.photoChanges}</p>
         <ul>
           {photos.map((photo, index) => (
@@ -72,7 +73,8 @@ export function RealLifeApplications({
             </li>
           ))}
         </ul>
-      </details>
+      </Accordion>
+      </Accordion>
     </section>
   );
 }

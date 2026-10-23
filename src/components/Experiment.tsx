@@ -1,3 +1,6 @@
+import { Accordion } from "./Accordion";
+import { FavoriteButton } from "./FavoriteButton";
+import { shortTitles, summaries, relatedExperiments } from "../experiments/reading";
 ﻿import { RealLifeApplications } from "./RealLifeApplications";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
@@ -283,14 +286,14 @@ function Lab({ model }: { model: Model }) {
           <h1>{titles[lang][id - 1]}</h1>
           <p>{descriptions[lang][id - 1]}</p>
         </div>
-        <label className="quality">
+        <div className="lab-actions"><FavoriteButton id={id} /><label className="quality">
           {t.quality}
           <select value={quality} onChange={(e) => setQuality(e.target.value)}>
             <option value="auto">{t.auto}</option>
             <option value="low">{t.low}</option>
             <option value="high">{t.high}</option>
           </select>
-        </label>
+        </label></div>
       </div>
       <div className="lab-grid">
         <section className="experiment-main">
@@ -346,6 +349,7 @@ function Lab({ model }: { model: Model }) {
               <span className="timer">t = {s.t.toFixed(2)} s</span>
             </div>
           </div>
+          <p className="scene-instruction"><strong>{t.drag}</strong> {dragInstructions[lang][id - 1]}</p>
           {hidden && (
             <p className="notice" role="status">
               {t.hidden}
@@ -453,57 +457,36 @@ function Lab({ model }: { model: Model }) {
               ? t.qualitative
               : id >= 11
                 ? t.ideal
-                : [3, 4].includes(id)
+                : id === 9 ? t.smallAngle
+              : id === 6 ? t.staticFriction
+              : [3, 4].includes(id)
                   ? t.noAir
                   : t.units}
           </div>
         </aside>
       </div>
+      <section className="lab-summary"><h2>{t.quickSummary}</h2><p>{summaries[lang][id - 1]}</p></section>
       <div className="lab-notes">
-        <details className="drag-instruction">
-          <summary>
-            <span className="instruction-icon" aria-hidden="true">
-              ↔
-            </span>{" "}
-            {t.drag}
-          </summary>
-          <div className="instruction-content">
-            <p>{dragInstructions[lang][id - 1]}</p>
-            <p>{t.dragHint}</p>
-            <small>{t.keyboard}</small>
-          </div>
-        </details>
-        <details className="explanation">
-          <summary>{t.explanation}</summary>
+        <Accordion className="drag-instruction" title={t.drag}>
+          <div className="instruction-content"><p>{t.dragHint}</p><small>{t.keyboard}</small></div>
+        </Accordion>
+        <Accordion className="explanation" title={t.howItWorks}>
           <p>{explanations[lang][id - 1]}</p>
-          {formulas[id - 1] && (
-            <div className="formula">{formulas[id - 1]}</div>
-          )}
-          {id === 5 && (
-            <p>
-              F = {p.m.toFixed(1)} × {(p.f / p.m).toFixed(2)} = {p.f.toFixed(1)}{" "}
-              N
-            </p>
-          )}
           {id === 9 && <p>{t.smallAngle}</p>}
           {id === 6 && <p>{t.staticFriction}</p>}
           {[3, 4].includes(id) && <p>{t.noAir}</p>}
-          {id >= 11 && id <= 12 && (
-            <>
-              <p>{t.ideal}</p>
-              <p>{t.densityNote}</p>
-            </>
-          )}
+          {id >= 11 && id <= 12 && <><p>{t.ideal}</p><p>{t.densityNote}</p></>}
           {id >= 13 && <p>{t.qualitative}</p>}
-        </details>
+        </Accordion>
+        {formulas[id - 1] && <Accordion className="formula-details" title={t.formulaHeading}>
+          <div className="formula">{formulas[id - 1]}</div>
+          {id === 5 && <p>F = {p.m.toFixed(1)} × {(p.f / p.m).toFixed(2)} = {p.f.toFixed(1)} N</p>}
+        </Accordion>}
       </div>
       <RealLifeApplications experimentId={id} />
-      <div className="next-lab">
-        <span>{t.other}</span>
-        <a href={`#/experiment/${id === 14 ? 1 : id + 1}`}>
-          {titles[lang][id === 14 ? 0 : id]} →
-        </a>
-      </div>
+      <section className="next-lab"><h2>{t.relatedExperiments}</h2><div className="related-experiment-links">
+        {relatedExperiments[id - 1].map(other => <a href={`#/experiment/${other}`} key={other}><span className="related-title">{shortTitles[lang][other - 1]}</span><span aria-hidden="true">→</span></a>)}
+      </div></section>
     </main>
   );
 }
