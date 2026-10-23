@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { RealLifeApplications } from "./RealLifeApplications";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import {
   titles,
@@ -484,6 +485,7 @@ function Lab({ model }: { model: Model }) {
           </div>
         </aside>
       </div>
+      <RealLifeApplications experimentId={id} />
       <div className="next-lab">
         <span>{t.other}</span>
         <a href={`#/experiment/${id === 14 ? 1 : id + 1}`}>
