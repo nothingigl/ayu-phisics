@@ -14,6 +14,8 @@ import {
   type Category,
 } from "../experiments/catalog";
 import { Illustration } from "../components/Illustration";
+import { FeaturedProjects, ProjectCatalogue, ProjectDetail } from "../components/Projects";
+import { projectMessages } from "../i18n/projects";
 const Experiment = lazy(() => import("../components/Experiment"));
 function savedLang(): Lang {
   try {
@@ -26,12 +28,16 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(savedLang),
     [route, setRoute] = useState(() => location.hash.slice(1) || "/");
   useEffect(() => {
-    const fn = () => {
+    const fn = (event: Event) => {
       setRoute(location.hash.slice(1) || "/");
-      window.scrollTo(0, 0);
+      if (event.type !== "projectfilterschange") window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", fn);
-    return () => window.removeEventListener("hashchange", fn);
+    window.addEventListener("projectfilterschange", fn);
+    return () => {
+      window.removeEventListener("hashchange", fn);
+      window.removeEventListener("projectfilterschange", fn);
+    };
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -60,6 +66,9 @@ export default function App() {
             >
               {t.catalog}
             </a>
+            <a className={route.startsWith("/project") ? "selected" : ""} aria-current={route.startsWith("/project") ? "page" : undefined} href="#/projects">
+              {projectMessages[lang].projects}
+            </a>
             <a className={route === "/about" ? "selected" : ""} href="#/about">
               {t.about}
             </a>
@@ -82,6 +91,10 @@ export default function App() {
             <Experiment key={id} id={id} />
           ) : route.startsWith("/experiments") ? (
             <Catalogue />
+          ) : route.split("?")[0] === "/projects" ? (
+            <ProjectCatalogue route={route} />
+          ) : route.startsWith("/project/") ? (
+            <ProjectDetail route={route} />
           ) : route === "/about" ? (
             <About />
           ) : route === "/" ? (
@@ -197,6 +210,7 @@ function Home() {
           ))}
         </div>
       </section>
+      <FeaturedProjects />
       <section className="how">
         <h2>{t.how}</h2>
         <div>
