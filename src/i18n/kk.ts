@@ -1,5 +1,13 @@
 ﻿export type Lang = "kk" | "ru" | "en";
 export const kk = {
+  initialGroup: "Бастапқы параметрлер",
+  liveGroup: "Тәжірибе кезінде",
+
+  navigation: "Негізгі навигация",
+  menu: "Мәзірді ашу",
+  closeMenu: "Мәзірді жабу",
+  clearFilters: "Сүзгілерді тазалау",
+
   home: "Басты бет",
   catalog: "Тәжірибелер",
   about: "Жоба туралы",

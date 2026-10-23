@@ -385,63 +385,69 @@ function Lab({ model }: { model: Model }) {
         <aside className="controls-panel">
           <span className="eyebrow">{t.parameters}</span>
           <p className="control-help">{t.restartNote}</p>
-          {model.params.map((def) => (
-            <div className="parameter" key={def.key}>
-              <label htmlFor={`param-${def.key}`}>
-                {t[def.label]} <span>{def.unit}</span>
-              </label>
-              {def.options ? (
-                <select
-                  id={`param-${def.key}`}
-                  disabled={!def.live && s.t > 0}
-                  value={p[def.key]}
-                  onChange={(e) => change(def.key, Number(e.target.value))}
-                >
-                  {def.options.map((opt, i) => (
-                    <option key={opt} value={i}>
-                      {t[opt]}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <>
-                  <div className="number-wrap">
-                    <input
+          {([false, true] as const).map((isLive) => {
+            const group = model.params.filter(def => !!def.live === isLive);
+            return group.length > 0 ? <fieldset className="parameter-group" key={String(isLive)}>
+              <legend>{isLive ? t.liveGroup : t.initialGroup}</legend>
+              {group.map((def) => (
+                <div className="parameter" key={def.key}>
+                  <label htmlFor={`param-${def.key}`}>
+                    {t[def.label]} <span>{def.unit}</span>
+                  </label>
+                  {def.options ? (
+                    <select
                       id={`param-${def.key}`}
-                      type="number"
-                      min={def.min}
-                      max={def.max}
-                      step={def.step}
-                      value={Math.round(p[def.key] * 1000) / 1000}
                       disabled={!def.live && s.t > 0}
-                      onChange={(e) => {
-                        if (e.target.value !== "")
-                          change(def.key, e.target.valueAsNumber);
-                      }}
-                    />
-                    <span>{def.unit}</span>
-                  </div>
-                  <input
-                    aria-label={`${t[def.label]} ${def.unit}`}
-                    type="range"
-                    min={def.min}
-                    max={def.max}
-                    step={def.step}
-                    value={p[def.key]}
-                    disabled={!def.live && s.t > 0}
-                    onChange={(e) => change(def.key, Number(e.target.value))}
-                  />
-                </>
-              )}
-              <small>
-                {def.live
-                  ? t.live
-                  : s.t > 0
-                    ? t.initial
-                    : `${def.min} – ${def.max} ${def.unit}`}
-              </small>
-            </div>
-          ))}
+                      value={p[def.key]}
+                      onChange={(e) => change(def.key, Number(e.target.value))}
+                    >
+                      {def.options.map((opt, i) => (
+                        <option key={opt} value={i}>
+                          {t[opt]}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <>
+                      <div className="number-wrap">
+                        <input
+                          id={`param-${def.key}`}
+                          type="number"
+                          min={def.min}
+                          max={def.max}
+                          step={def.step}
+                          value={Math.round(p[def.key] * 1000) / 1000}
+                          disabled={!def.live && s.t > 0}
+                          onChange={(e) => {
+                            if (e.target.value !== "")
+                              change(def.key, e.target.valueAsNumber);
+                          }}
+                        />
+                        <span>{def.unit}</span>
+                      </div>
+                      <input
+                        aria-label={`${t[def.label]} ${def.unit}`}
+                        type="range"
+                        min={def.min}
+                        max={def.max}
+                        step={def.step}
+                        value={p[def.key]}
+                        disabled={!def.live && s.t > 0}
+                        onChange={(e) => change(def.key, Number(e.target.value))}
+                      />
+                    </>
+                  )}
+                  <small>
+                    {def.live
+                      ? t.live
+                      : s.t > 0
+                        ? t.initial
+                        : `${def.min} – ${def.max} ${def.unit}`}
+                  </small>
+                </div>
+              ))}
+            </fieldset> : null;
+          })}
           <div className="model-note">
             {id >= 13
               ? t.qualitative

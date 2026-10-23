@@ -15,7 +15,9 @@ import {
 } from "../experiments/catalog";
 import { Illustration } from "../components/Illustration";
 import { FeaturedProjects, ProjectCatalogue, ProjectDetail } from "../components/Projects";
-import { projectMessages } from "../i18n/projects";
+import { SiteHeader } from "../components/SiteHeader";
+import { Icon } from "../components/Icon";
+import { LabDiagram } from "../components/LabDiagram";
 const Experiment = lazy(() => import("../components/Experiment"));
 function savedLang(): Lang {
   try {
@@ -51,41 +53,7 @@ export default function App() {
   return (
     <I18n.Provider value={{ lang, t }}>
       <ErrorBoundary fallback={t.error} retry={t.retry}>
-        <header className="site-header">
-          <a href="#/" className="brand" aria-label="AYU Phisics">
-            <img src="./favicon.svg" alt="" />
-            AYU <span>Phisics</span>
-          </a>
-          <nav aria-label={t.catalog}>
-            <a className={route === "/" ? "selected" : ""} href="#/">
-              {t.home}
-            </a>
-            <a
-              className={route.includes("experiment") ? "selected" : ""}
-              href="#/experiments"
-            >
-              {t.catalog}
-            </a>
-            <a className={route.startsWith("/project") ? "selected" : ""} aria-current={route.startsWith("/project") ? "page" : undefined} href="#/projects">
-              {projectMessages[lang].projects}
-            </a>
-            <a className={route === "/about" ? "selected" : ""} href="#/about">
-              {t.about}
-            </a>
-          </nav>
-          <label className="language">
-            <span aria-hidden="true">◎</span>
-            <select
-              aria-label="Тіл / Язык / Language"
-              value={lang}
-              onChange={(e) => setLang(e.target.value as Lang)}
-            >
-              <option value="kk">ҚАЗ</option>
-              <option value="ru">РУС</option>
-              <option value="en">ENG</option>
-            </select>
-          </label>
-        </header>
+        <SiteHeader route={route} lang={lang} setLang={setLang} />
         <Suspense fallback={<div className="empty">{t.loading}</div>}>
           {id > 0 && id <= 14 ? (
             <Experiment key={id} id={id} />
@@ -141,7 +109,7 @@ function Card({ id }: { id: number }) {
 function Home() {
   const { t, lang } = useI18n();
   return (
-    <main>
+    <main className="home-page">
       <section className="hero">
         <div className="hero-copy">
           <span className="eyebrow">
@@ -167,10 +135,10 @@ function Home() {
         </div>
         <div className="hero-art">
           <div className="art-label">
-            <span>01 / {t.mechanics}</span>
+            <span>09 / {t.mechanics}</span>
             <span>↗</span>
           </div>
-          <Illustration id={9} hero />
+          <LabDiagram />
           <div className="art-caption">
             <span>{titles[lang][8]}</span>
             <span>T ≈ 2π√(L/g)</span>
@@ -181,7 +149,7 @@ function Home() {
         {(["mechanics", "hydro", "aero"] as Category[]).map((c, i) => (
           <a key={c} href={`#/experiments?category=${c}`}>
             <span className={`discipline-icon ${c}`}>
-              {["↗", "≋", "≋"][i]}
+              <Icon name={c} />
             </span>
             <div>
               <h2>{t[c]}</h2>
@@ -269,7 +237,7 @@ function Catalogue() {
           ))}
         </div>
         <label className="search">
-          <span>⌕</span>
+          <span aria-hidden="true"><Icon name="search" /></span>
           <input
             type="search"
             value={search}
@@ -287,7 +255,7 @@ function Catalogue() {
           <Card id={e.id} key={e.id} />
         ))}
       </div>
-      {list.length === 0 && <p className="empty">{t.none}</p>}
+      {list.length === 0 && <div className="empty"><p>{t.none}</p><button onClick={() => { setCategory("all"); setSearch(""); }}>{t.clearFilters}</button></div>}
     </main>
   );
 }

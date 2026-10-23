@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import { useI18n } from "../i18n";
 import { projectMessages } from "../i18n/projects";
 import { projects, projectCategories, searchProjects, type Project } from "../projects/catalog";
@@ -9,7 +10,7 @@ function catalogLink(route: string) {
   return `#/projects${query ? `?${query}` : ""}`;
 }
 function ProjectIcon({ category }: { category: Project["category"] }) {
-  return <span className="project-icon" aria-hidden="true">{{robotics: "⚙", digital: "⌘", energy: "☀", applied: "△"}[category]}</span>;
+  return <span className="project-icon" aria-hidden="true"><Icon name={category} /></span>;
 }
 function ProjectCard({ project, query = "" }: { project: Project; query?: string }) {
   const { lang } = useI18n(), m = projectMessages[lang], text = project.translations[lang];
@@ -44,7 +45,7 @@ export function ProjectCatalogue({ route }: { route: string }) {
     <div className="catalog-heading"><span className="eyebrow">AYU Phisics</span><h1>{m.projects}</h1><p>{m.intro}</p></div>
     <div className="catalog-tools project-tools"><div className="filters" role="group" aria-label={m.projects}>
       {(["all", ...projectCategories] as const).map(c => <button key={c} aria-pressed={category === c} className={category === c ? "active" : ""} onClick={() => update("category", c)}>{m[c]}</button>)}
-    </div><label className="search"><span aria-hidden="true">⌕</span><input type="search" value={search} onChange={e => update("q", e.target.value)} aria-label={m.search} placeholder={m.search} /></label></div>
+    </div><label className="search"><span aria-hidden="true"><Icon name="search" /></span><input type="search" value={search} onChange={e => update("q", e.target.value)} aria-label={m.search} placeholder={m.search} /></label></div>
     <p className="result-count" role="status">{list.length} {m.count}</p>
     <div className="project-grid">{list.map(p => <ProjectCard key={p.id} project={p} query={current.toString()} />)}</div>
     {!list.length && <div className="empty"><p>{m.none}</p><a className="button" href="#/projects">{m.clear}</a></div>}

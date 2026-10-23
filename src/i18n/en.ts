@@ -1,5 +1,13 @@
 ﻿import type { Dictionary } from "./kk";
 export const en: Dictionary = {
+  initialGroup: "Initial parameters",
+  liveGroup: "During the experiment",
+
+  navigation: "Main navigation",
+  menu: "Open menu",
+  closeMenu: "Close menu",
+  clearFilters: "Clear filters",
+
   home: "Home",
   catalog: "Experiments",
   about: "About",

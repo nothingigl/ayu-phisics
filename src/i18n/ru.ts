@@ -1,5 +1,13 @@
 ﻿import type { Dictionary } from "./kk";
 export const ru: Dictionary = {
+  initialGroup: "Начальные параметры",
+  liveGroup: "Во время опыта",
+
+  navigation: "Основная навигация",
+  menu: "Открыть меню",
+  closeMenu: "Закрыть меню",
+  clearFilters: "Сбросить фильтры",
+
   home: "Главная",
   catalog: "Эксперименты",
   about: "О проекте",
