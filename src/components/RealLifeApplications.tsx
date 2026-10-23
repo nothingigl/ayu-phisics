@@ -1,5 +1,9 @@
 ﻿import { useI18n } from "../i18n";
 import { applicationKeys, hasApplications } from "../i18n/applicationKeys";
+import {
+  applicationPhotos,
+  type ApplicationPhoto,
+} from "../experiments/applicationPhotos";
 
 export function RealLifeApplications({
   experimentId,
@@ -8,7 +12,8 @@ export function RealLifeApplications({
 }) {
   const { t } = useI18n();
   if (!hasApplications(experimentId)) return null;
-  const content = applicationKeys(experimentId);
+  const content = applicationKeys(experimentId),
+    photos = applicationPhotos[experimentId];
   const headingId = `applications-heading-${experimentId}`;
   return (
     <section
@@ -19,16 +24,55 @@ export function RealLifeApplications({
       <h2 id={headingId}>{t.applicationsHeading}</h2>
       <p className="applications-intro">{t[content.intro]}</p>
       <div className="application-cards">
-        {content.examples.map((example, index) => (
-          <article className="application-card" key={example.title}>
-            <span className="application-number" aria-hidden="true">
-              0{index + 1}
-            </span>
-            <h3>{t[example.title]}</h3>
-            <p>{t[example.text]}</p>
-          </article>
-        ))}
+        {content.examples.map((example, index) => {
+          const photo: ApplicationPhoto = photos[index];
+          return (
+            <article className="application-card" key={example.title}>
+              <div className="application-card-heading">
+                <div>
+                  <span className="application-number" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  <h3>{t[example.title]}</h3>
+                </div>
+                <img
+                  className={`application-photo${photo.fit === "contain" ? " application-photo-contain" : ""}`}
+                  src={`${import.meta.env.BASE_URL}${photo.src}`}
+                  alt={photo.altKey ? t[photo.altKey] : t[example.title]}
+                  width="104"
+                  height="78"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <p>{t[example.text]}</p>
+            </article>
+          );
+        })}
       </div>
+      <details className="application-photo-credits">
+        <summary>{t.photoCredits}</summary>
+        <p>{t.photoChanges}</p>
+        <ul>
+          {photos.map((photo, index) => (
+            <li key={`${photo.src}-${index}`}>
+              <a href={photo.source} target="_blank" rel="noopener noreferrer">
+                {t[content.examples[index].title]}
+              </a>
+              <span>
+                {photo.author} ·{" "}
+                <a
+                  href={photo.licenseUrl || photo.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {photo.license}
+                </a>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }

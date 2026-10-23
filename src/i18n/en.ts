@@ -277,4 +277,12 @@ export const en: Dictionary = {
   application14Title3: "Racing car rear wings",
   application14Text3:
     "A rear wing directs aerodynamic force downwards to increase tyre loading. The angle effect illustrated here is related to that idea, but a real inverted profile’s downforce and drag need separate investigation.",
+  photoCredits: "Photo credits",
+  photoChanges:
+    "Photos have been resized and compressed. Cards may display a cropped portion of the original image.",
+  photoClock: "A wall-mounted pendulum clock",
+  photoSpring: "Metal springs",
+  photoVenturi: "An open Venturi flume for measuring liquid flow",
+  photoTank: "A valve on a tank outlet",
+  photoRamp: "Vehicles on a loading ramp",
 };

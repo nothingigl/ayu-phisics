@@ -43,3 +43,32 @@ test("each experiment has an introduction and three distinct translated examples
     }
   }
 });
+import { readFileSync, statSync } from "node:fs";
+import { applicationPhotos } from "../experiments/applicationPhotos";
+
+test("each application photo is a small local JPEG with source and licence metadata", () => {
+  const files = new Set<string>();
+  for (const id of applicationExperimentIds) {
+    assert.equal(applicationPhotos[id].length, 3);
+    for (const photo of applicationPhotos[id]) {
+      assert.match(photo.src, /^photos\/applications\/[a-z]+\.jpg$/);
+      assert.ok(
+        photo.source.startsWith("https://commons.wikimedia.org/wiki/File:"),
+      );
+      assert.ok(photo.author.trim().length > 0);
+      assert.ok(photo.license.trim().length > 0);
+      if (photo.altKey)
+        for (const dictionary of [kk, ru, en])
+          assert.ok(dictionary[photo.altKey].trim().length > 0);
+      const file = `public/${photo.src}`,
+        bytes = readFileSync(file);
+      assert.equal(bytes[0], 0xff);
+      assert.equal(bytes[1], 0xd8);
+      assert.ok(bytes.length < 50000, photo.src);
+      files.add(file);
+    }
+  }
+  assert.ok(
+    [...files].reduce((sum, file) => sum + statSync(file).size, 0) < 1000000,
+  );
+});

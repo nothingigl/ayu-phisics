@@ -1,4 +1,5 @@
-﻿import { test, expect } from "@playwright/test";
+import { applicationPhotos } from "../src/experiments/applicationPhotos";
+import { test, expect } from "@playwright/test";
 import { kk } from "../src/i18n/kk";
 import { ru } from "../src/i18n/ru";
 import { en } from "../src/i18n/en";
@@ -20,6 +21,7 @@ test.afterEach(() => expect(errors).toEqual([]));
 test("all 14 applications show the correct three examples in all languages at desktop and mobile widths", async ({
   page,
 }) => {
+  test.setTimeout(60000);
   for (const width of [1280, 360]) {
     await page.setViewportSize({ width, height: 800 });
     for (const language of ["kk", "ru", "en"] as const) {
@@ -49,6 +51,24 @@ test("all 14 applications show the correct three examples in all languages at de
           await expect(cards.nth(slot).locator("p")).toHaveText(
             dictionary[keys.examples[slot].text],
           );
+          const image = cards.nth(slot).getByRole("img");
+          await image.scrollIntoViewIfNeeded();
+          await expect(image).toHaveJSProperty("complete", true);
+          expect(
+            await image.evaluate(
+              (element) => (element as HTMLImageElement).naturalWidth,
+            ),
+          ).toBeGreaterThan(0);
+          const photo = applicationPhotos[id][slot];
+          await expect(image).toHaveAttribute(
+            "alt",
+            photo.altKey
+              ? dictionary[photo.altKey]
+              : dictionary[keys.examples[slot].title],
+          );
+          await expect(image).toHaveAttribute("loading", "lazy");
+          const imageBox = (await image.boundingBox())!;
+          expect(imageBox.height).toBeLessThanOrEqual(80);
         }
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth),
@@ -161,6 +181,21 @@ test("applications screenshots and expanded explanation placement", async ({
   const appBox = (await section.boundingBox())!,
     explanation = (await page.locator(".explanation").boundingBox())!;
   expect(appBox.y).toBeGreaterThanOrEqual(explanation.y + explanation.height);
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.locator("img")).toHaveCount(3);
+  await expect
+    .poll(() =>
+      section
+        .locator("img")
+        .evaluateAll((images) =>
+          images.every(
+            (image) =>
+              (image as HTMLImageElement).complete &&
+              (image as HTMLImageElement).naturalWidth > 0,
+          ),
+        ),
+    )
+    .toBe(true);
   await section.screenshot({
     path: testInfo.outputPath("applications-desktop-kk.png"),
   });
@@ -170,7 +205,30 @@ test("applications screenshots and expanded explanation placement", async ({
     .getByRole("combobox", { name: "Тіл / Язык / Language" })
     .selectOption("en");
   await expect(page.locator(".applications article")).toHaveCount(3);
+  await page.locator(".applications").scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      page
+        .locator(".applications img")
+        .evaluateAll((images) =>
+          images.every(
+            (image) =>
+              (image as HTMLImageElement).complete &&
+              (image as HTMLImageElement).naturalWidth > 0,
+          ),
+        ),
+    )
+    .toBe(true);
   await page
     .locator(".applications")
     .screenshot({ path: testInfo.outputPath("applications-mobile-en.png") });
+  const credits = page.locator(".application-photo-credits");
+  await credits.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(credits.locator("li")).toHaveCount(3);
+  await expect(credits.locator("li").first()).toBeVisible();
+  await expect(credits.locator("li > a")).toHaveCount(3);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
 });

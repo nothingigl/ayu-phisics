@@ -1593,3 +1593,104 @@ select:disabled {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Small editorial photos share the title row instead of extending each card. */
+.lab-page .application-card {
+  padding: 15px;
+}
+.application-card-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.application-card-heading > div {
+  min-width: 0;
+}
+.lab-page .application-card-heading .application-number {
+  margin-bottom: 5px;
+}
+.application-card-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.application-photo {
+  display: block;
+  width: 104px;
+  height: 78px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  background: #e1e9df;
+  border: 1px solid #dce3d9;
+}
+.application-card p {
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.application-photo-credits {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.application-photo-credits summary {
+  min-height: 44px;
+  padding: 13px 0 8px;
+  color: #596f60;
+  font-size: 11px;
+  cursor: pointer;
+}
+.application-photo-credits > p {
+  font-size: 11px;
+  margin: 5px 0 12px;
+}
+.application-photo-credits ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.application-photo-credits li {
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #596f60;
+  overflow-wrap: anywhere;
+}
+.application-photo-credits a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #286e62;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.application-photo-credits li > a {
+  display: flex;
+}
+.application-photo-credits li > span {
+  display: block;
+}
+@media (max-width: 760px) {
+  .application-photo-credits ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .application-card-heading {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: 10px;
+  }
+  .application-photo {
+    width: 88px;
+    height: 72px;
+  }
+  .application-card-heading h3 {
+    font-size: 16px;
+  }
+}
+.application-photo-contain {
+  object-fit: contain;
+}
