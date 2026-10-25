@@ -19,21 +19,24 @@ export function bodyPolygon(id: number, p: Values): Point[] {
       [0.15, 1.5],
       [-0.15, 1.5],
     ];
-  if (shape === 2)
-    pts = [
-      [-1.6, 0],
-      [-1.4, 0.55],
-      [-0.8, 0.8],
-      [0, 0.68],
-      [1.8, 0],
-      [0, -0.68],
-      [-0.8, -0.8],
-      [-1.4, -0.55],
-    ];
+  if (shape === 2) {
+    // Rounded nose and a continuously tapered tail; shared by paint and flow.
+    const curve = (a: Point,b: Point,c: Point,d: Point) =>
+      Array.from({length:17},(_,i) => {
+        const t=i/16,u=1-t;
+        return [u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]] as Point;
+      });
+    const upper = [...curve([-1.6,0],[-1.6,.75],[-.95,1.2],[.05,.65]),...curve([.05,.65],[.65,.42],[1.4,.1],[1.8,0]).slice(1)];
+    pts=[...upper,...upper.slice(1,-1).reverse().map(([x,y])=>[x,-y] as Point)];
+  }
   if (shape === 3)
     pts = [
-      [-1.9, -0.6],
-      [1.9, -0.6],
+      [-1.9, -0.4],
+      [-1.57, -0.4],
+      ...Array.from({length:13},(_,i)=>{const a=Math.PI+i*Math.PI/12;return [-1.2+.37*Math.cos(a),-.35+.37*Math.sin(a)] as Point}),
+      [.83,-.4],
+      ...Array.from({length:13},(_,i)=>{const a=Math.PI+i*Math.PI/12;return [1.2+.37*Math.cos(a),-.35+.37*Math.sin(a)] as Point}),
+      [1.9, -0.4],
       [1.9, 0.2],
       [0.9, 0.4],
       [0.3, 1],
@@ -41,18 +44,16 @@ export function bodyPolygon(id: number, p: Values): Point[] {
       [-1.3, 0.35],
       [-1.9, 0.25],
     ];
-  if (shape === 4)
-    pts = [
-      [-2, 0],
-      [-1.8, 0.32],
-      [-1.3, 0.55],
-      [-0.5, 0.58],
-      [0.5, 0.38],
-      [2, 0],
-      [0.6, -0.12],
-      [-0.8, -0.17],
-      [-1.6, -0.12],
-    ];
+  if (shape === 4) {
+    // Rounded leading edge, cambered thin section, closed trailing edge.
+    const side = (upper: boolean): Point[] => Array.from({length:41},(_,i)=>{
+      const u=(1-Math.cos(i*Math.PI/40))/2;
+      const thickness=5*.14*(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u**3-.1036*u**4)*4;
+      const camber=.16*4*u*(1-u);
+      return [-2+4*u,camber+(upper?thickness:-thickness)] as Point;
+    });
+    pts=[...side(true),...side(false).reverse().slice(1,-1)];
+  }
   const a = ((id === 14 ? -1 : 1) * (p.angle ?? 0) * Math.PI) / 180,
     c = Math.cos(a),
     s = Math.sin(a),

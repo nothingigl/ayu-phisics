@@ -1,9 +1,9 @@
+import { AeroBody } from "./AeroBody";
 import { readSceneColors } from "./palette";
 import type { Dictionary } from "../i18n";
 import type { State, Values } from "../simulation/model";
 import { g, trackHeight } from "../simulation/model";
 import {
-  bodyPolygon,
   flowY,
   pipeParticle,
   pipePhaseRate,
@@ -52,6 +52,7 @@ export function handles(id: number, s: State, p: Values): Handle[] {
   return [{ key: "x", x: s.x, y: id === 8 ? s.y : 2 }];
 }
 export class Renderer {
+  private aeroBody = new AeroBody();
   c: CanvasRenderingContext2D;
   w = 800;
   h = 440;
@@ -612,7 +613,6 @@ export class Renderer {
       this.text(`${t.level}: ${s.level.toFixed(2)} m`, 9, 8);
     }
     if (id >= 13) {
-      const poly = bodyPolygon(id, p);
       for (let lane = 0; lane < 16; lane++) {
         const base = 0.4 + lane * 0.6;
         const points: Point[] = Array.from({ length: 181 }, (_, j) => {
@@ -656,7 +656,7 @@ export class Renderer {
         );
         c.stroke();
       }
-      this.polygon(poly, this.color("#e0ab78"), this.color("#a67e57"));
+      this.aeroBody.draw(c, id, p, this.scale, this.dpr, this.X(cx), this.Y(cy), value => this.color(value));
       if (id === 14) {
         const a = (p.angle * Math.PI) / 180;
         const strength =
@@ -691,6 +691,7 @@ export class Renderer {
   }
   dispose() {
     this.disposed = true;
+    this.aeroBody.dispose();
     this.background.width = 0;
     this.background.height = 0;
   }
