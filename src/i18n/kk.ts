@@ -318,5 +318,6 @@ export const kk = {
   photoWaterTank: "Төменгі шүмегі бар жаңбыр суының багы",
   switchToDark: "Түнгі тақырыпқа ауысу",
   switchToLight: "Күндізгі тақырыпқа ауысу",
+electricity:"Электр тізбектері",optics:"Геометриялық оптика",
 };
 export type Dictionary = typeof kk;

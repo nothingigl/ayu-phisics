@@ -1,3 +1,4 @@
+import {experiments} from "../src/experiments/catalog";
 import { test, expect } from "@playwright/test";
 import { dictionaries, type Lang } from "../src/i18n";
 import { shortTitles } from "../src/experiments/reading";
@@ -76,7 +77,7 @@ test("favourites and last experiment persist without promising simulation state"
   await page.locator(".experiment-card .favorite-button").click();
   await expect(page.locator(".experiment-card")).toHaveCount(0);
   await page.getByRole("button", { name: dictionaries.en.clearFilters }).click();
-  await expect(page.locator(".experiment-card")).toHaveCount(14);
+  await expect(page.locator(".experiment-card")).toHaveCount(15);
 });
 
 test("mobile filters and progressive explanations support keyboard and expanded state", async ({ page }) => {
@@ -87,7 +88,7 @@ test("mobile filters and progressive explanations support keyboard and expanded 
   await filter.focus(); await page.keyboard.press("Enter");
   await expect(filter).toHaveAttribute("aria-expanded", "true");
   await page.locator(".filters").getByRole("button", { name: /Механика/ }).click();
-  await expect(page.locator(".experiment-card")).toHaveCount(10);
+  await expect(page.locator(".experiment-card")).toHaveCount(8);
   await page.goto("/#/experiment/7");
   await expect(page.locator(".scene-instruction")).toBeVisible();
   await expect(page.locator(".model-note")).toBeVisible();
@@ -116,7 +117,8 @@ test("all short card titles are searchable in every language", async ({ page }) 
   await page.goto("/#/experiments");
   for (const lang of ["kk", "ru", "en"] as Lang[]) {
     await language(page, lang);
-    for (let index = 0; index < 14; index++) {
+    for (const {id} of experiments) {
+      const index=id-1;
       await page.getByRole("searchbox").fill(shortTitles[lang][index]);
       await expect(page.locator(`.experiment-card-link[href="#/experiment/${index + 1}"]`)).toBeVisible();
     }

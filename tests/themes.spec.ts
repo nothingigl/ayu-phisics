@@ -160,7 +160,7 @@ test("all fourteen paused and running experiments preserve state, history and th
         .locator(".parameter input")
         .evaluateAll((es) => es.map((e) => (e as HTMLInputElement).value)),
       graph: (await page.locator(".graph-panel polyline").count())
-        ? await page.locator(".graph-panel polyline").getAttribute("points")
+        ? await page.locator(".graph-panel polyline").first().getAttribute("points")
         : null,
     });
     await page.waitForTimeout(50);

@@ -3,7 +3,7 @@ export default makeModel(
   1,
   [
     p("x", "initialPosition", 1, 17, 0.1, 3, "m"),
-    p("v", "velocity", -5, 5, 0.1, 2, "m/s", true),
+    p("v", "velocity", -5, 5, 0.1, 2, "m/s"),
   ],
   (s, p, dt) => {
     s.x += p.v * dt;

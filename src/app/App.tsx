@@ -1,4 +1,5 @@
-﻿import {
+import { normalizeRoute, experimentRoute } from "../experiments/routes";
+import {
   Component,
   lazy,
   Suspense,
@@ -14,7 +15,11 @@ import {
   type Category,
 } from "../experiments/catalog";
 import { Illustration } from "../components/Illustration";
-import { FeaturedProjects, ProjectCatalogue, ProjectDetail } from "../components/Projects";
+import {
+  FeaturedProjects,
+  ProjectCatalogue,
+  ProjectDetail,
+} from "../components/Projects";
 import { SiteHeader } from "../components/SiteHeader";
 import { Icon } from "../components/Icon";
 import { LabDiagram } from "../components/LabDiagram";
@@ -22,6 +27,15 @@ import { LearningProvider, useLearning } from "./Learning";
 import { FavoriteButton } from "../components/FavoriteButton";
 import { FilterPanel } from "../components/FilterPanel";
 import { shortTitles } from "../experiments/reading";
+const CircuitLab = lazy(() => import("../experiments/electricity/CircuitLab"));
+const OhmLab = lazy(() => import("../experiments/electricity/OhmLab"));
+const OpticsLab = lazy(() => import("../experiments/optics/OpticsLab"));
+function readRoute() {
+  const raw = location.hash.slice(1) || "/",
+    next = normalizeRoute(raw);
+  if (next !== raw) history.replaceState(null, "", "#" + next);
+  return next;
+}
 const Experiment = lazy(() => import("../components/Experiment"));
 function savedLang(): Lang {
   try {
@@ -31,14 +45,18 @@ function savedLang(): Lang {
   return "kk";
 }
 export default function App() {
-  return <LearningProvider><Site /></LearningProvider>;
+  return (
+    <LearningProvider>
+      <Site />
+    </LearningProvider>
+  );
 }
 function Site() {
   const [lang, setLang] = useState<Lang>(savedLang),
-    [route, setRoute] = useState(() => location.hash.slice(1) || "/");
+    [route, setRoute] = useState(() => readRoute());
   useEffect(() => {
     const fn = (event: Event) => {
-      setRoute(location.hash.slice(1) || "/");
+      setRoute(readRoute());
       if (event.type !== "projectfilterschange") window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", fn);
@@ -55,17 +73,31 @@ function Site() {
     } catch {}
   }, [lang]);
   const t = dictionaries[lang],
-    match = route.match(/^\/experiment\/(\d+)$/),
+    match = route.match(/^\/experiment\/(\d+)(?:\?.*)?$/),
     id = match ? Number(match[1]) : 0;
   const { visit } = useLearning();
-  useEffect(() => { if (id > 0 && id <= 14) visit(id); }, [id, visit]);
+  useEffect(() => {
+    if (experiments.some((e) => e.id === id))
+      visit(
+        id,
+        new URLSearchParams(route.split("?")[1]).get("mode") || undefined,
+      );
+  }, [id, route, visit]);
   return (
     <I18n.Provider value={{ lang, t }}>
       <ErrorBoundary fallback={t.error} retry={t.retry}>
         <SiteHeader route={route} lang={lang} setLang={setLang} />
         <Suspense fallback={<div className="empty">{t.loading}</div>}>
-          {id > 0 && id <= 14 ? (
-            <Experiment key={id} id={id} />
+          {experiments.some((e) => e.id === id) ? (
+            id === 15 ? (
+              <CircuitLab key={id} />
+            ) : id === 16 ? (
+              <OhmLab key={id} />
+            ) : id === 17 || id === 18 ? (
+              <OpticsLab key={id} id={id} />
+            ) : (
+              <Experiment key={id} id={id} route={route} />
+            )
           ) : route.startsWith("/experiments") ? (
             <Catalogue />
           ) : route.split("?")[0] === "/projects" ? (
@@ -96,23 +128,23 @@ function Site() {
 }
 function Card({ id }: { id: number }) {
   const { lang, t } = useI18n(),
-    e = experiments[id - 1];
+    e = experiments.find((e) => e.id === id)!;
   return (
     <article className="experiment-card">
       <a className="experiment-card-link" href={`#/experiment/${id}`}>
-      <div className="card-art">
-        <Illustration id={id} />
-        <span className="card-number">{String(id).padStart(2, "0")}</span>
-      </div>
-      <div className="card-content">
-        <span className={`category ${e.category}`}>{t[e.category]}</span>
-        <h3>{shortTitles[lang][id - 1]}</h3>
-        <p>{descriptions[lang][id - 1]}</p>
-        <span className="card-link">
-          {t.openCard}
-          <span>↗</span>
-        </span>
-      </div>
+        <div className="card-art">
+          <Illustration id={id} />
+          <span className="card-number">{String(id).padStart(2, "0")}</span>
+        </div>
+        <div className="card-content">
+          <span className={`category ${e.category}`}>{t[e.category]}</span>
+          <h3>{shortTitles[lang][id - 1]}</h3>
+          <p>{descriptions[lang][id - 1]}</p>
+          <span className="card-link">
+            {t.openCard}
+            <span>↗</span>
+          </span>
+        </div>
       </a>
       <FavoriteButton id={id} compact />
     </article>
@@ -120,7 +152,7 @@ function Card({ id }: { id: number }) {
 }
 function Home() {
   const { t, lang } = useI18n();
-  const { last } = useLearning();
+  const { last, lastMode } = useLearning();
   return (
     <main className="home-page">
       <section className="hero">
@@ -130,16 +162,30 @@ function Home() {
           </span>
           <h1>
             {t.hero.split("\n").map((v, i) => (
-              <span key={i}>{v.split(t.heroFocus).map((part, index) => <span className="headline-part" key={index}>{index > 0 && <strong>{t.heroFocus}</strong>}{part}</span>)}</span>
+              <span key={i}>
+                {v.split(t.heroFocus).map((part, index) => (
+                  <span className="headline-part" key={index}>
+                    {index > 0 && <strong>{t.heroFocus}</strong>}
+                    {part}
+                  </span>
+                ))}
+              </span>
             ))}
           </h1>
           <p>{t.intro}</p>
-          <div className="hero-actions"><a className="button primary" href="#/experiments">
-            {t.begin}
-            <span>↗</span>
-          </a><a className="hero-secondary" href="#/projects">{t.viewProjects} →</a></div>
+          <div className="hero-actions">
+            <a className="button primary" href="#/experiments">
+              {t.begin}
+              <span>↗</span>
+            </a>
+            <a className="hero-secondary" href="#/projects">
+              {t.viewProjects} →
+            </a>
+          </div>
           <div className="hero-bottom">
-            <span>14 {t.experiments}</span>
+            <span>
+              {experiments.length} {t.experiments}
+            </span>
             <span>
               {t.mechanics} · {t.hydro} · {t.aero}
             </span>
@@ -158,9 +204,21 @@ function Home() {
           </div>
         </div>
       </section>
-      {last && <aside className="resume-panel"><div><span>{shortTitles[lang][last - 1]}</span><p>{t.resumeNote}</p></div><a className="button" href={`#/experiment/${last}`}>{t.resume} →</a></aside>}
+      {last && (
+        <aside className="resume-panel">
+          <div>
+            <span>{shortTitles[lang][last - 1]}</span>
+            <p>{t.resumeNote}</p>
+          </div>
+          <a className="button" href={"#" + experimentRoute(last, lastMode)}>
+            {t.resume} →
+          </a>
+        </aside>
+      )}
       <section className="disciplines">
-        {(["mechanics", "hydro", "aero"] as Category[]).map((c, i) => (
+        {(
+          ["mechanics", "hydro", "aero", "electricity", "optics"] as Category[]
+        ).map((c, i) => (
           <a key={c} href={`#/experiments?category=${c}`}>
             <span className={`discipline-icon ${c}`}>
               <Icon name={c} />
@@ -168,7 +226,8 @@ function Home() {
             <div>
               <h2>{t[c]}</h2>
               <span>
-                {[10, 2, 2][i]} {t.experiments}
+                {experiments.filter((e) => e.category === c).length}{" "}
+                {t.experiments}
               </span>
             </div>
             <span className="arrow">↗</span>
@@ -226,7 +285,18 @@ function Catalogue() {
       (category === "all" || e.category === category) &&
       (!onlyFavorites || favorites.includes(e.id)) &&
       (["kk", "ru", "en"] as Lang[]).some((l) =>
-        (titles[l][e.id - 1] + " " + shortTitles[l][e.id - 1] + " " + descriptions[l][e.id - 1])
+        (
+          titles[l][e.id - 1] +
+          " " +
+          shortTitles[l][e.id - 1] +
+          " " +
+          descriptions[l][e.id - 1] +
+          (e.id === 1
+            ? titles[l][1] + titles[l][4]
+            : e.id === 13
+              ? titles[l][13]
+              : "")
+        )
           .toLocaleLowerCase()
           .includes(query),
       ),
@@ -239,22 +309,40 @@ function Catalogue() {
         <p>{t.catalogIntro}</p>
       </div>
       <div className="catalog-tools">
-        <FilterPanel><div className="filters" role="group" aria-label={t.catalog}>
-          {["all", "mechanics", "hydro", "aero"].map((c) => (
+        <FilterPanel>
+          <div className="filters" role="group" aria-label={t.catalog}>
+            {["all", "mechanics", "hydro", "aero", "electricity", "optics"].map(
+              (c) => (
+                <button
+                  key={c}
+                  aria-pressed={category === c}
+                  className={category === c ? "active" : ""}
+                  onClick={() => setCategory(c)}
+                >
+                  {t[c as "all"]}
+                  <span>
+                    {
+                      experiments.filter((e) => c === "all" || e.category === c)
+                        .length
+                    }
+                  </span>
+                </button>
+              ),
+            )}
             <button
-              key={c}
-              aria-pressed={category === c}
-              className={category === c ? "active" : ""}
-              onClick={() => setCategory(c)}
+              aria-pressed={onlyFavorites}
+              className={onlyFavorites ? "active" : ""}
+              onClick={() => setOnlyFavorites(!onlyFavorites)}
             >
-              {t[c as "all"]}
-              <span>{c === "all" ? 14 : c === "mechanics" ? 10 : 2}</span>
+              {t.favorites}
+              <span>{favorites.length}</span>
             </button>
-          ))}
-          <button aria-pressed={onlyFavorites} className={onlyFavorites ? "active" : ""} onClick={() => setOnlyFavorites(!onlyFavorites)}>{t.favorites}<span>{favorites.length}</span></button>
-        </div></FilterPanel>
+          </div>
+        </FilterPanel>
         <label className="search">
-          <span aria-hidden="true"><Icon name="search" /></span>
+          <span aria-hidden="true">
+            <Icon name="search" />
+          </span>
           <input
             type="search"
             value={search}
@@ -272,7 +360,22 @@ function Catalogue() {
           <Card id={e.id} key={e.id} />
         ))}
       </div>
-      {list.length === 0 && <div className="empty"><p>{onlyFavorites && favorites.length === 0 ? t.noneFavorites : t.none}</p><button onClick={() => { setCategory("all"); setSearch(""); setOnlyFavorites(false); }}>{t.clearFilters}</button></div>}
+      {list.length === 0 && (
+        <div className="empty">
+          <p>
+            {onlyFavorites && favorites.length === 0 ? t.noneFavorites : t.none}
+          </p>
+          <button
+            onClick={() => {
+              setCategory("all");
+              setSearch("");
+              setOnlyFavorites(false);
+            }}
+          >
+            {t.clearFilters}
+          </button>
+        </div>
+      )}
     </main>
   );
 }

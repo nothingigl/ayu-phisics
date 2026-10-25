@@ -3,6 +3,7 @@ export default makeModel(
   5,
   [
     p("x", "initialPosition", 1, 17, 0.1, 4, "m"),
+    p("v", "initialVelocity", -5, 5, 0.1, 0, "m/s"),
     p("m", "mass", 0.5, 10, 0.1, 2, "kg"),
     p("f", "force", -10, 10, 0.1, 3, "N", true),
   ],

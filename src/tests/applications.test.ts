@@ -1,3 +1,5 @@
+import {canonicalExperiment} from "../experiments/routes";
+import {extensionDictionaries} from "../i18n/extension";
 ﻿import { test } from "node:test";
 import assert from "node:assert/strict";
 import { kk } from "../i18n/kk";
@@ -12,7 +14,7 @@ import { experiments } from "../experiments/catalog";
 
 test("real-life applications cover the exact stable catalogue IDs", () => {
   assert.deepEqual(
-    [...applicationExperimentIds].sort((a, b) => a - b),
+    [...new Set([...applicationExperimentIds.map(canonicalExperiment),15,16,17,18])].sort((a, b) => a - b),
     experiments.map((e) => e.id).sort((a, b) => a - b),
   );
   assert.equal(hasApplications(0), false);

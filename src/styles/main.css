@@ -662,3 +662,37 @@ input, select, option {color:var(--ink);background-color:var(--surface)}
 
 /* Keep foreground/background changes synchronous, including existing button rules. */
 button, .button {transition:border-color .15s, box-shadow .15s}
+
+/* Electric circuits and static optics share the existing theme and controls. */
+.mode-bar {max-width:1240px;margin:12px auto 0;padding:0 16px}
+.mode-bar:has(.science-toolbar:empty) {display:none}
+.science-toolbar,.component-palette {display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.science-toolbar>label,.controls-panel>label {display:flex;flex-direction:column;gap:8px;min-width:0}
+.science-grid {display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:20px;align-items:start;margin:20px 0}
+.science-grid>section,.extended-lab {min-width:0}
+.extended-lab select {width:100%;min-height:44px;padding:9px;max-width:100%}
+.science-parameter {display:grid!important;grid-template-columns:minmax(0,1fr) 105px;gap:10px;margin:18px 0}
+.science-parameter input[type=number] {width:100%;min-width:0;min-height:44px;border:2px solid var(--control-border);border-radius:8px;padding:8px}
+.science-parameter input[type=range] {grid-column:1/-1;min-height:44px;width:100%;min-width:0}
+.science-parameter>span {align-self:center;overflow-wrap:anywhere}
+.science-caption {margin:12px;padding:8px;line-height:1.6}
+.optics-canvas {display:block;width:100%;height:420px;touch-action:none}
+.board-viewport {width:100%;max-width:100%;overflow:auto;border:2px solid var(--border-strong);border-radius:16px;background:var(--scene-bg)}
+.circuit-board {width:720px;height:520px;position:relative;touch-action:none;isolation:isolate}
+.circuit-board canvas {position:absolute;inset:0;width:720px;height:520px;pointer-events:none}
+.part-target {position:absolute;transform:translate(-50%,-50%);width:82px;height:54px;min-height:44px;border:0;background:transparent!important;z-index:2;touch-action:none;padding:0}
+.part-target[aria-pressed=true] {outline:2px dashed var(--accent);outline-offset:3px}
+.terminal-target {position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent!important;z-index:3;color:var(--scene-text)}
+.terminal-target:before {content:'';position:absolute;width:12px;height:12px;border:2px solid var(--scene-teal);border-radius:50%;background:var(--scene-handle);z-index:-1}
+.terminal-target span {font-size:11px;font-weight:700;line-height:1;color:var(--scene-text)}
+.terminal-target.pending {outline:3px solid var(--accent);outline-offset:-3px}
+.check-control {flex-direction:row!important;align-items:center;min-height:44px}
+.check-control input {width:44px;height:44px;accent-color:var(--accent)}
+.extended-lab .explanation {margin:24px 0}
+.extended-lab .reading strong {font-size:1rem;overflow-wrap:anywhere}
+@media(max-width:1000px){.science-grid{grid-template-columns:minmax(0,1fr)}.science-grid>.controls-panel{display:block}.disciplines{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.science-toolbar>label{width:100%}.science-toolbar button{flex:1 1 auto}.optics-canvas{height:400px}.mode-bar .button{width:100%}.science-grid{gap:16px}.extended-lab .application-cards{grid-template-columns:minmax(0,1fr)}}
+
+.terminal-target span{font-size:14px}
+
+.board-viewport{width:min(100%,720px);margin-inline:auto}

@@ -319,4 +319,5 @@ export const en: Dictionary = {
   photoWaterTank: "Rainwater tank with a tap near its base",
   switchToDark: "Switch to night theme",
   switchToLight: "Switch to day theme",
+electricity:"Electric circuits",optics:"Geometrical optics",
 };

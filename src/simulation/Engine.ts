@@ -64,7 +64,7 @@ export class Engine {
       if (this.s.trail.length > 240) this.s.trail.shift();
       this.s.history.push([
         this.s.t,
-        this.model.id === 2
+        (this.model.id === 2 || this.model.id === 5)
           ? this.s.v
           : this.model.id === 9
             ? (this.s.theta * 180) / Math.PI

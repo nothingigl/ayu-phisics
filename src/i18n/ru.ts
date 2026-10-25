@@ -320,4 +320,5 @@ export const ru: Dictionary = {
   photoWaterTank: "Бак для дождевой воды с нижним краном",
   switchToDark: "Переключить на ночную тему",
   switchToLight: "Переключить на дневную тему",
+electricity:"Электрические цепи",optics:"Геометрическая оптика",
 };

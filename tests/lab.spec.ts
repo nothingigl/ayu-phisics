@@ -27,7 +27,7 @@ test("home, category navigation, multilingual search and persistence", async ({
     animations: "disabled",
   });
   await page.getByRole("link", { name: "Тәжірибені бастау" }).click();
-  await expect(page.locator(".experiment-card")).toHaveCount(14);
+  await expect(page.locator(".experiment-card")).toHaveCount(15);
   await page.getByRole("searchbox").fill("pendulum");
   await expect(page.locator(".experiment-card")).toHaveCount(1);
   await page.getByRole("searchbox").fill("свободное");
@@ -42,7 +42,7 @@ test("home, category navigation, multilingual search and persistence", async ({
     "Experiments",
   );
   await page.getByRole("button", { name: /Aerodynamics/ }).click();
-  await expect(page.locator(".experiment-card")).toHaveCount(2);
+  await expect(page.locator(".experiment-card")).toHaveCount(1);
 });
 for (let id = 1; id <= 14; id++)
   test(`experiment ${id} opens, runs, pauses and resets`, async ({ page }) => {
@@ -85,6 +85,7 @@ test("mouse drag changes initial position, retains grab offset and does not auto
   page,
 }) => {
   await page.goto("/#/experiment/1");
+  await page.locator("canvas").scrollIntoViewIfNeeded();
   const box = await page.locator("canvas").boundingBox();
   expect(box).not.toBeNull();
   const b = box!,

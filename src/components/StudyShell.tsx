@@ -1,0 +1,177 @@
+import type { ReactNode } from "react";
+import { useI18n } from "../i18n";
+import { useExtension, type NewExperimentId } from "../i18n/extension";
+import { Accordion } from "./Accordion";
+import { FavoriteButton } from "./FavoriteButton";
+import { titles } from "../experiments/catalog";
+export function StudyShell({
+  id,
+  children,
+  formula,
+}: {
+  id: NewExperimentId;
+  children: ReactNode;
+  formula: string;
+}) {
+  const { t, lang } = useI18n(),
+    d = useExtension().experiments[id];
+  return (
+    <main className="lab-page extended-lab">
+      <a className="back" href="#/experiments">
+        ← {t.back}
+      </a>
+      <div className="lab-heading">
+        <div>
+          <span className="eyebrow">
+            {id < 17
+              ? useExtension().common.electricity
+              : useExtension().common.optics}
+          </span>
+          <h1>{d.title}</h1>
+          <p>{d.goal}</p>
+        </div>
+        <FavoriteButton id={id} />
+      </div>
+      <p className="scene-instruction">{d.guide}</p>
+      {children}
+      <Accordion title={t.howItWorks} className="explanation">
+        <p>{d.explanation}</p>
+        <div className="formula">{formula}</div>
+      </Accordion>
+      <section className="applications" data-experiment-id={id}>
+        <h2>{t.applicationsHeading}</h2>
+        <p>{d.goal}</p>
+        <div className="application-cards">
+          {d.applications.map((example) => (
+            <article className="application-card" key={example.title}>
+              <h3>{example.title}</h3>
+              <p>{example.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="next-lab">
+        <h2>{t.relatedExperiments}</h2>
+        <div className="related-experiment-links">
+          {(id < 17
+            ? [id === 15 ? 16 : 15, 10, 18]
+            : [id === 17 ? 18 : 17, 4, 15]
+          ).map((other) => (
+            <a key={other} href={"#/experiment/" + other}>
+              {titles[lang][other - 1]} →
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+export function NumberControl({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  unit = "",
+  onChange,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  unit?: string;
+  onChange: (v: number) => void;
+}) {
+  const change = (n: number) => {
+    if (Number.isFinite(n)) onChange(Math.max(min, Math.min(max, n)));
+  };
+  return (
+    <label className="science-parameter">
+      <span>
+        {label} {unit}
+      </span>
+      <input
+        aria-label={label}
+        type="number"
+        value={value}
+        min={min}
+        max={max}
+        step={step}
+        onChange={(e) => {
+          if (e.target.value !== "") change(e.target.valueAsNumber);
+        }}
+      />
+      <input
+        aria-label={label + " " + unit}
+        type="range"
+        value={value}
+        min={min}
+        max={max}
+        step={step}
+        onChange={(e) => change(e.target.valueAsNumber)}
+      />
+    </label>
+  );
+}
+export function Plot({
+  points,
+  label,
+  xLabel,
+  unit,
+}: {
+  points: readonly [number, number][];
+  label: string;
+  xLabel: string;
+  unit: string;
+}) {
+  const { common: m } = useExtension();
+  const minX = Math.min(0, ...points.map((p) => p[0])),
+    maxX = Math.max(1, ...points.map((p) => p[0])),
+    minY = Math.min(0, ...points.map((p) => p[1])),
+    maxY = Math.max(0.001, ...points.map((p) => p[1]));
+  const X = (v: number) => 50 + ((v - minX) / (maxX - minX)) * 510,
+    Y = (v: number) => 145 - ((v - minY) / (maxY - minY)) * 120;
+  return (
+    <section className="graph-panel">
+      <h2>{label}</h2>
+      {!points.length ? (
+        <p>{m.noPoints}</p>
+      ) : (
+        <svg viewBox="0 0 600 190" role="img" aria-label={label}>
+          <path d="M50 15V145H575" stroke="var(--scene-edge)" fill="none" />
+          <polyline
+            data-points={points.length}
+            points={points.map(([x, y]) => X(x) + "," + Y(y)).join(" ")}
+            stroke="var(--scene-teal)"
+            fill="none"
+            strokeWidth="2"
+          />
+          {points
+            .filter((_, i) => points.length <= 80 || i === points.length - 1)
+            .map(([x, y], i) => (
+              <circle
+                key={i}
+                cx={X(x)}
+                cy={Y(y)}
+                r="2.5"
+                fill="var(--scene-blue)"
+              />
+            ))}
+          <text x="5" y="20">
+            {maxY.toPrecision(3)} {unit}
+          </text>
+          <text x="10" y="144">
+            {minY.toPrecision(2)}
+          </text>
+          <text x="50" y="177">
+            {minX.toFixed(1)}
+          </text>
+          <text x="440" y="177">
+            {maxX.toFixed(1)} {xLabel}
+          </text>
+        </svg>
+      )}
+    </section>
+  );
+}
