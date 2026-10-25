@@ -1,9 +1,11 @@
+import { useTheme } from "../app/Theme";
 import { useEffect, useRef, useState } from "react";
 import { dictionaries, type Lang } from "../i18n";
 import { projectMessages } from "../i18n/projects";
 import { Icon } from "./Icon";
 
 export function SiteHeader({ route, lang, setLang }: { route: string; lang: Lang; setLang: (lang: Lang) => void }) {
+  const {theme,toggleTheme}=useTheme();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -35,7 +37,9 @@ export function SiteHeader({ route, lang, setLang }: { route: string; lang: Lang
     <nav id="main-navigation" className={open ? "is-open" : ""} aria-label={t.navigation} onClick={() => setOpen(false)}>
       {links.map(link => <a key={link.href} href={link.href} className={link.selected ? "selected" : ""} aria-current={link.selected ? "page" : undefined}>{link.label}</a>)}
     </nav>
+    <div className="header-actions"><button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme === "light" ? t.switchToDark : t.switchToLight} title={theme === "light" ? t.switchToDark : t.switchToLight}><Icon name={theme === "light" ? "moon" : "sun"} /></button>
     <label className="language"><select aria-label="Тіл / Язык / Language" value={lang} onChange={e => setLang(e.target.value as Lang)}><option value="kk">ҚАЗ</option><option value="ru">РУС</option><option value="en">ENG</option></select></label>
     <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}><Icon name={open ? "close" : "menu"} /><span className="sr-only">{open ? t.closeMenu : t.menu}</span></button>
+    </div>
   </header>;
 }

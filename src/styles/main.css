@@ -612,3 +612,53 @@ h1, h2, h3, p, .parameter label, .category { overflow-wrap: anywhere; }
 @media (max-width: 1000px) { .related-experiment-links { grid-template-columns: minmax(0, 1fr); } }
 
 .project-intro, .catalog-heading p, .applications-intro, .lab-heading p, .about-page .lead { max-width: 68ch; }
+
+/* Shared colour themes. Subtle dividers and accessible control boundaries are separate. */
+:root {
+ --border: #cdd5cc; --border-strong: #738676; --control-border:#738676;
+ --on-accent:#f7f8f4;
+ --scene-bg:#eef1ed; --scene-grid:#d2dbd2; --scene-text:#43594d;
+ --scene-edge:#57786a; --scene-guide:#718b7b; --scene-fill:#cfdfd3;
+ --scene-flow:#5b8577; --scene-teal:#24635f; --scene-warm:#d49a62;
+ --scene-warmInk:#87491e; --scene-blue:#246682; --scene-green:#4c6841;
+ --scene-body:#398580; --scene-wheel:#41655f; --scene-highlight:#f2ce9f; --scene-handle:#f7f8f4;
+}
+:root[data-theme="dark"] {
+ color-scheme:dark;
+ --page:#17201c; --surface:#222e27; --section:#2a3930;
+ --ink:#edf2ec; --muted:#b4c1b6; --accent:#a5c9ac; --accent-hover:#c0dfc5;
+ --border:#405247; --border-strong:#819b86; --control-border:#819b86;
+ --soft:#344b3b; --dark:#304137; --on-dark:#edf2ec; --on-dark-muted:#b4c1b6;
+ --on-accent:#17201c; --focus:#bbd9b8; --shadow:0 3px 14px #10181330;
+ --scene-bg:#1c2821; --scene-grid:#304237; --scene-text:#d5e2d7;
+ --scene-edge:#a4bfae; --scene-guide:#7c9c89; --scene-fill:#334e40;
+ --scene-flow:#86b6a6; --scene-teal:#8acbc1; --scene-warm:#d8a16b;
+ --scene-warmInk:#efb882; --scene-blue:#8fcce8; --scene-green:#b3d39b;
+ --scene-body:#5bafa4; --scene-wheel:#8dbaa1; --scene-highlight:#f0d6ae; --scene-handle:#222e27;
+}
+.primary, .hero .button, .filters button.active, .favorite-button[aria-pressed="true"] {color:var(--on-accent)}
+.primary:hover, .hero .button:hover {color:var(--on-accent)}
+button, .button, input:not([type="range"]), select, .search, .number-wrap {border-color:var(--control-border)}
+button:hover, .button:hover {border-color:var(--accent)}
+input::placeholder {color:var(--muted);opacity:1}
+input[type="range"] {accent-color:var(--accent)}
+input, select, option {color:var(--ink);background-color:var(--surface)}
+.theme-toggle {padding:9px;width:44px;height:44px;flex-shrink:0;border-radius:50%}
+.header-actions {display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
+.header-actions .language {margin-left:0}
+.theme-toggle:active {background:var(--soft)}
+.site-header nav {min-width:0}
+@media(max-width:760px) {
+ .site-header {position:relative}
+ .site-header nav {position:absolute;top:100%;left:16px;right:16px;z-index:20;box-shadow:var(--shadow)}
+ .header-actions {gap:8px}
+}
+@media(max-width:480px) {
+ .site-header .brand {font-size:1.125rem;gap:3px;letter-spacing:-.6px}
+ .site-header .brand img {width:26px;height:26px;margin-right:2px}
+ .header-actions {gap:6px}
+ .header-actions .language select {min-width:58px;width:58px;padding:8px 2px}
+}
+
+/* Keep foreground/background changes synchronous, including existing button rules. */
+button, .button {transition:border-color .15s, box-shadow .15s}

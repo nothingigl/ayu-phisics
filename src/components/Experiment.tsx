@@ -1,3 +1,4 @@
+import { useTheme } from "../app/Theme";
 import { Accordion } from "./Accordion";
 import { FavoriteButton } from "./FavoriteButton";
 import { shortTitles, summaries, relatedExperiments } from "../experiments/reading";
@@ -51,6 +52,7 @@ export default function Experiment({ id }: { id: number }) {
   );
 }
 function Lab({ model }: { model: Model }) {
+  const {theme}=useTheme();
   const { lang, t } = useI18n(),
     id = model.id;
   const [engine] = useState(() => new Engine(model));
@@ -78,6 +80,7 @@ function Lab({ model }: { model: Model }) {
   useEffect(() => {
     dirty.current = true;
   }, [lang, revision, quality]);
+  useEffect(()=>{renderer.current?.updateTheme();dirty.current=true;},[theme]);
   useEffect(() => {
     const element = canvas.current;
     if (!element) return;
@@ -93,6 +96,7 @@ function Lab({ model }: { model: Model }) {
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(element);
+    let disposed = false;
     let raf = 0,
       lastPaint = 0,
       lastMeasure = 0,
@@ -100,6 +104,7 @@ function Lab({ model }: { model: Model }) {
       average = 16,
       detail = 64;
     const tick = (now: number) => {
+      if (disposed) return;
       try {
         if (engine.running && lastFrame)
           average = average * 0.96 + (now - lastFrame) * 0.04;
@@ -125,7 +130,8 @@ function Lab({ model }: { model: Model }) {
           setSnap({ ...engine.s, history: [...engine.s.history] });
           lastMeasure = now;
         }
-      } catch {
+      } catch (error) {
+        console.error(error);
         engine.pause();
         setError(true);
         return;
@@ -143,6 +149,7 @@ function Lab({ model }: { model: Model }) {
     };
     document.addEventListener("visibilitychange", visibility);
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       observer.disconnect();
       document.removeEventListener("visibilitychange", visibility);
@@ -527,10 +534,10 @@ function Graph({
           role="img"
           aria-label={`${label} (${unit}) / ${t.time} (s)`}
         >
-          <path d="M48 20V145H570" fill="none" stroke="#a9bdb2" />
+          <path d="M48 20V145H570" fill="none" stroke="var(--scene-edge)" />
           {[0, 0.5, 1].map((f) => (
             <g key={f}>
-              <path d={`M48 ${145 - f * 115}H570`} stroke="#e0e8e1" />
+              <path d={`M48 ${145 - f * 115}H570`} stroke="var(--scene-grid)" />
               <text x="5" y={149 - f * 115}>
                 {(min + f * (max - min)).toFixed(1)}
               </text>
@@ -539,7 +546,7 @@ function Graph({
           <polyline
             points={points}
             fill="none"
-            stroke="#398b88"
+            stroke="var(--scene-teal)"
             strokeWidth="2.5"
           />
           <text x="48" y="167">

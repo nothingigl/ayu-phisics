@@ -3,7 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f3f5f2" />
+    <meta name="theme-color" content="#eef1ed" />
+    <style>html{background:#eef1ed}html[data-theme="dark"]{background:#17201c;color-scheme:dark}</style>
+    <script>
+      (function () {
+        var saved;
+        try { saved = localStorage.getItem('ayu-theme'); } catch (_) {}
+        var manual = saved === 'light' || saved === 'dark';
+        var theme = manual ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.themeChoice = manual ? 'manual' : 'system';
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#17201c' : '#eef1ed';
+      })();
+    </script>
     <meta
       name="description"
       content="AYU Phisics — интерактивті виртуалды физика зертханасы."

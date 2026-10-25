@@ -1,5 +1,7 @@
-export type IconName = "menu" | "close" | "mechanics" | "hydro" | "aero" | "robotics" | "digital" | "energy" | "applied" | "search" | "favorite";
+export type IconName = "sun" | "moon" | "menu" | "close" | "mechanics" | "hydro" | "aero" | "robotics" | "digital" | "energy" | "applied" | "search" | "favorite";
 const paths: Record<IconName, string> = {
+ sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+ moon: "M20.5 13.2A8.5 8.5 0 0 1 10.8 3 8.5 8.5 0 1 0 20.5 13.2Z",
   favorite: "m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z",
   menu: "M4 7h16M4 12h16M4 17h16",
   close: "m6 6 12 12M6 18 18 6",

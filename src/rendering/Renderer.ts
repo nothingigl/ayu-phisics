@@ -1,4 +1,5 @@
-﻿import type { Dictionary } from "../i18n";
+import { readSceneColors } from "./palette";
+import type { Dictionary } from "../i18n";
 import type { State, Values } from "../simulation/model";
 import { g, trackHeight } from "../simulation/model";
 import {
@@ -60,6 +61,15 @@ export class Renderer {
   background: HTMLCanvasElement;
   bg: CanvasRenderingContext2D;
   dpr = 1;
+  quality = "auto";
+  disposed = false;
+  colors: Record<string, string> = {};
+  color(value: string): string {
+    return this.colors[value] || value;
+  }
+  updateTheme() {
+    this.resize(this.w, this.h, this.quality);
+  }
   constructor(public canvas: HTMLCanvasElement) {
     const c = canvas.getContext("2d");
     if (!c) throw new Error("Canvas unavailable");
@@ -68,6 +78,16 @@ export class Renderer {
     this.bg = this.background.getContext("2d")!;
   }
   resize(w: number, h: number, quality: string) {
+    if (
+      this.disposed ||
+      !Number.isFinite(w) ||
+      !Number.isFinite(h) ||
+      w <= 0 ||
+      h <= 0
+    )
+      return;
+    this.quality = quality;
+    this.colors = readSceneColors();
     this.w = w;
     this.h = h;
     this.dpr = Math.min(
@@ -83,9 +103,9 @@ export class Renderer {
     this.background.height = this.canvas.height;
     const c = this.bg;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    c.fillStyle = "#eef3ef";
+    c.fillStyle = this.color("#eef3ef");
     c.fillRect(0, 0, w, h);
-    c.strokeStyle = "#dce6df";
+    c.strokeStyle = this.color("#dce6df");
     c.lineWidth = 0.6;
     for (let x = 0; x <= 20; x++) {
       c.beginPath();
@@ -113,7 +133,12 @@ export class Renderer {
       10 - (clientY - r.top - this.oy) / this.scale,
     ];
   }
-  line(points: Point[], color = "#507a77", width = 2, dash: number[] = []) {
+  line(
+    points: Point[],
+    color = this.color("#507a77"),
+    width = 2,
+    dash: number[] = [],
+  ) {
     const c = this.c;
     c.strokeStyle = color;
     c.lineWidth = width;
@@ -125,7 +150,7 @@ export class Renderer {
     c.stroke();
     c.setLineDash([]);
   }
-  polygon(points: Point[], fill: string, stroke = "#397374") {
+  polygon(points: Point[], fill: string, stroke = this.color("#397374")) {
     const c = this.c;
     c.beginPath();
     points.forEach(([x, y], i) =>
@@ -138,7 +163,7 @@ export class Renderer {
     c.lineWidth = 2;
     c.stroke();
   }
-  ball(x: number, y: number, r = 0.3, color = "#dc9256") {
+  ball(x: number, y: number, r = 0.3, color = this.color("#dc9256")) {
     const c = this.c;
     const grad = c.createRadialGradient(
       this.X(x - r * 0.3),
@@ -148,17 +173,22 @@ export class Renderer {
       this.Y(y),
       this.scale * r,
     );
-    grad.addColorStop(0, color === "#dc9256" ? "#f5c18e" : "#81beb2");
+    grad.addColorStop(
+      0,
+      color === this.color("#dc9256")
+        ? this.color("#f5c18e")
+        : this.color("#81beb2"),
+    );
     grad.addColorStop(1, color);
     c.fillStyle = grad;
     c.beginPath();
     c.arc(this.X(x), this.Y(y), r * this.scale, 0, Math.PI * 2);
     c.fill();
-    c.strokeStyle = "#ffffffa0";
+    c.strokeStyle = this.color("#397374");
     c.lineWidth = 1;
     c.stroke();
   }
-  text(text: string, x: number, y: number, color = "#536e68") {
+  text(text: string, x: number, y: number, color = this.color("#536e68")) {
     this.c.fillStyle = color;
     this.c.font = "12px system-ui";
     this.c.fillText(text, this.X(x), this.Y(y));
@@ -168,7 +198,7 @@ export class Renderer {
     y: number,
     dx: number,
     dy: number,
-    color = "#d18443",
+    color = this.color("#d18443"),
     label = "",
   ) {
     const mag = Math.hypot(dx, dy);
@@ -194,7 +224,7 @@ export class Renderer {
     );
     if (label) this.text(label, x + dx + 0.12, y + dy + 0.18, color);
   }
-  cart(x: number, color = "#3e9291") {
+  cart(x: number, color = this.color("#3e9291")) {
     this.polygon(
       [
         [x - 0.55, 2],
@@ -204,10 +234,12 @@ export class Renderer {
       ],
       color,
     );
-    this.ball(x - 0.35, 1.94, 0.14, "#41655f");
-    this.ball(x + 0.35, 1.94, 0.14, "#41655f");
+    this.ball(x - 0.35, 1.94, 0.14, this.color("#41655f"));
+    this.ball(x + 0.35, 1.94, 0.14, this.color("#41655f"));
   }
   draw(id: number, s: State, p: Values, t: Dictionary, detail: number) {
+    if (this.disposed || !this.background.width || !this.background.height)
+      return;
     const c = this.c;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.drawImage(this.background, 0, 0);
@@ -222,7 +254,7 @@ export class Renderer {
           [0.2, 1.75],
           [19.8, 1.75],
         ],
-        "#9aaea4",
+        this.color("#9aaea4"),
         3,
       );
       for (let x = 0; x <= 20; x += 2) {
@@ -231,24 +263,24 @@ export class Renderer {
             [x, 1.7],
             [x, 1.5],
           ],
-          "#91a79b",
+          this.color("#91a79b"),
           1,
         );
         this.text(`${x} m`, x + 0.1, 1.1);
       }
       this.cart(s.x);
-      if (id === 7) this.cart(s.x2, "#d79a61");
+      if (id === 7) this.cart(s.x2, this.color("#d79a61"));
       this.arrow(
         s.x,
         3.2,
         Math.max(-3, Math.min(3, s.v * 0.6)),
         0,
-        "#387e9b",
+        this.color("#387e9b"),
         "v",
       );
       if (id === 5) {
-        this.arrow(s.x, 4.4, p.f * 0.22, 0, "#d18443", "F");
-        this.arrow(s.x, 5.5, (p.f / p.m) * 0.25, 0, "#6c8a66", "a");
+        this.arrow(s.x, 4.4, p.f * 0.22, 0, this.color("#d18443"), "F");
+        this.arrow(s.x, 5.5, (p.f / p.m) * 0.25, 0, this.color("#6c8a66"), "a");
       }
     }
     if (id === 3) {
@@ -257,7 +289,7 @@ export class Renderer {
           [3, 0],
           [10, 0],
         ],
-        "#879b8f",
+        this.color("#879b8f"),
         4,
       );
       this.line(
@@ -265,13 +297,20 @@ export class Renderer {
           [6, 0],
           [6, p.h],
         ],
-        "#8faaa0",
+        this.color("#8faaa0"),
         1,
         [4, 5],
       );
       for (let y = 0; y <= 8; y += 2) this.text(`${y} m`, 3, y + 0.1);
       this.ball(6, s.y + 0.3, 0.43);
-      this.arrow(6.7, s.y + 0.3, 0, Math.max(-2, s.v * 0.15), "#387e9b", "v");
+      this.arrow(
+        6.7,
+        s.y + 0.3,
+        0,
+        Math.max(-2, s.v * 0.15),
+        this.color("#387e9b"),
+        "v",
+      );
       this.text(`${t.height}: ${s.y.toFixed(2)} m`, 8, 7);
     }
     if (id === 4) {
@@ -280,7 +319,7 @@ export class Renderer {
           [0, 0],
           [20, 0],
         ],
-        "#879b8f",
+        this.color("#879b8f"),
         4,
       );
       const points: Point[] = Array.from({ length: 70 }, (_, i) => {
@@ -290,18 +329,25 @@ export class Renderer {
           p.h + p.v * Math.sin((p.angle * Math.PI) / 180) * u - 0.5 * g * u * u,
         ] as Point;
       }).filter((a) => a[1] >= 0 && a[0] < 20);
-      this.line(points, "#b6c9bf", 1, [4, 5]);
-      this.line(s.trail, "#559a99", 2);
+      this.line(points, this.color("#b6c9bf"), 1, [4, 5]);
+      this.line(s.trail, this.color("#559a99"), 2);
       this.ball(s.x, s.y + 0.25, 0.25);
       this.arrow(
         p.x,
         p.h,
         2.2 * Math.cos((p.angle * Math.PI) / 180),
         2.2 * Math.sin((p.angle * Math.PI) / 180),
-        "#b38050",
+        this.color("#b38050"),
         `${p.angle}°`,
       );
-      this.arrow(s.x, s.y + 0.3, s.v * 0.16, s.vy * 0.16, "#387e9b", "v");
+      this.arrow(
+        s.x,
+        s.y + 0.3,
+        s.v * 0.16,
+        s.vy * 0.16,
+        this.color("#387e9b"),
+        "v",
+      );
     }
     if (id === 6) {
       const a = (p.angle * Math.PI) / 180;
@@ -312,8 +358,8 @@ export class Renderer {
           [14, 7 - 12 * Math.tan(a)],
           [14, 0],
         ],
-        "#dce5d7",
-        "#a2b39a",
+        this.color("#dce5d7"),
+        this.color("#a2b39a"),
       );
       const x = s.x,
         y = s.y + 0.3;
@@ -326,10 +372,17 @@ export class Renderer {
           [x + u[0] + v[0], y + u[1] + v[1]],
           [x - u[0] + v[0], y - u[1] + v[1]],
         ],
-        "#d69b61",
+        this.color("#d69b61"),
       );
-      this.arrow(x, y, 0, -1.7, "#bc7756", "mg");
-      this.arrow(x, y, Math.sin(a) * 1.5, Math.cos(a) * 1.5, "#498e94", "N");
+      this.arrow(x, y, 0, -1.7, this.color("#bc7756"), "mg");
+      this.arrow(
+        x,
+        y,
+        Math.sin(a) * 1.5,
+        Math.cos(a) * 1.5,
+        this.color("#498e94"),
+        "N",
+      );
       const f =
         Math.abs(s.v) < 0.001
           ? Math.min(Math.sin(a), p.mu * Math.cos(a))
@@ -339,7 +392,7 @@ export class Renderer {
         y,
         -Math.cos(a) * f * 2,
         Math.sin(a) * f * 2,
-        "#71874c",
+        this.color("#71874c"),
         "Fμ",
       );
     }
@@ -349,7 +402,7 @@ export class Renderer {
           const x = 2 + i * 0.1;
           return [x, trackHeight(x)] as Point;
         }),
-        "#8caaa0",
+        this.color("#8caaa0"),
         5,
       );
       this.ball(s.x, s.y + 0.26, 0.28);
@@ -363,7 +416,9 @@ export class Renderer {
             [14, 9 - i * 0.6],
             [14 + len, 9 - i * 0.6],
           ],
-          ["#d79a61", "#3e9291", "#6c8a66"][i],
+          [this.color("#d79a61"), this.color("#3e9291"), this.color("#6c8a66")][
+            i
+          ],
           7,
         );
         this.text(["K", "U", "E"][i], 13, 9 - i * 0.6);
@@ -375,7 +430,7 @@ export class Renderer {
           [8.5, 8.25],
           [11.5, 8.25],
         ],
-        "#8aa094",
+        this.color("#8aa094"),
         5,
       );
       this.line(
@@ -383,7 +438,7 @@ export class Renderer {
           [10, 8],
           [10, 8 - p.L],
         ],
-        "#b3c6bc",
+        this.color("#b3c6bc"),
         1,
         [4, 4],
       );
@@ -392,10 +447,10 @@ export class Renderer {
           [10, 8],
           [s.x, s.y],
         ],
-        "#6d8880",
+        this.color("#6d8880"),
         2.5,
       );
-      this.ball(10, 8, 0.1, "#41655f");
+      this.ball(10, 8, 0.1, this.color("#41655f"));
       this.ball(s.x, s.y, 0.38);
       this.text(`θ = ${((s.theta * 180) / Math.PI).toFixed(1)}°`, 12, 7.5);
     }
@@ -405,7 +460,7 @@ export class Renderer {
           [2, 2.8],
           [18, 2.8],
         ],
-        "#92a99a",
+        this.color("#92a99a"),
         3,
       );
       this.line(
@@ -413,7 +468,7 @@ export class Renderer {
           [3, 2.8],
           [3, 6],
         ],
-        "#92a99a",
+        this.color("#92a99a"),
         4,
       );
       const end = s.x - 0.55,
@@ -427,7 +482,7 @@ export class Renderer {
           4 + (i === 0 || i === 24 ? 0 : i % 2 ? 0.35 : -0.35),
         ]);
       pts.push([end, 4]);
-      this.line(pts, "#608b83", 2);
+      this.line(pts, this.color("#608b83"), 2);
       this.polygon(
         [
           [s.x - 0.55, 3.4],
@@ -435,14 +490,14 @@ export class Renderer {
           [s.x + 0.55, 4.6],
           [s.x - 0.55, 4.6],
         ],
-        "#d59a61",
+        this.color("#d59a61"),
       );
       this.line(
         [
           [10, 3],
           [10, 5.7],
         ],
-        "#b2c5b7",
+        this.color("#b2c5b7"),
         1,
         [4, 4],
       );
@@ -451,7 +506,7 @@ export class Renderer {
         5.5,
         Math.max(-3, Math.min(3, -(s.x - 10))),
         0,
-        "#387e9b",
+        this.color("#387e9b"),
         "F",
       );
     }
@@ -464,14 +519,18 @@ export class Renderer {
         top.push([x, 5 + r]);
         bottom.push([x, 5 - r]);
       }
-      this.polygon([...top, ...bottom.reverse()], "#d5e9e4", "#7ca69e");
+      this.polygon(
+        [...top, ...bottom.reverse()],
+        this.color("#d5e9e4"),
+        this.color("#7ca69e"),
+      );
       for (const lane of [-0.72, -0.36, 0, 0.36, 0.72])
         this.line(
           Array.from({ length: 101 }, (_, i) => {
             const x = i * 0.2;
             return [x, 5 + lane * pipeRadius(x, p.r)] as Point;
           }),
-          "#9bc6bd",
+          this.color("#9bc6bd"),
           1,
         );
       const count = detail;
@@ -482,7 +541,7 @@ export class Renderer {
           lane,
           p.r,
         );
-        this.ball(x, y, 0.055, "#3e9291");
+        this.ball(x, y, 0.055, this.color("#3e9291"));
       }
       this.text(`v₁ = ${p.flow.toFixed(1)} m/s`, 1, 8.5);
       this.text(`v₂ = ${((p.flow * 4) / p.r ** 2).toFixed(1)} m/s`, 9, 8.5);
@@ -495,8 +554,8 @@ export class Renderer {
           [7, s.level],
           [2, s.level],
         ],
-        "#b7d9d2",
-        "#91bfb6",
+        this.color("#b7d9d2"),
+        this.color("#91bfb6"),
       );
       this.line(
         [
@@ -505,7 +564,7 @@ export class Renderer {
           [7, 0],
           [7, p.hole - 0.16],
         ],
-        "#7b9e92",
+        this.color("#7b9e92"),
         4,
       );
       this.line(
@@ -513,7 +572,7 @@ export class Renderer {
           [7, p.hole + 0.16],
           [7, 8.5],
         ],
-        "#7b9e92",
+        this.color("#7b9e92"),
         4,
       );
       this.line(
@@ -521,7 +580,7 @@ export class Renderer {
           [2, s.level],
           [7, s.level],
         ],
-        "#478f8c",
+        this.color("#478f8c"),
         2,
       );
       const v = Math.sqrt(2 * g * Math.max(0, s.level - p.hole));
@@ -534,12 +593,12 @@ export class Renderer {
           if (y < 0 || x > 20) break;
           jet.push([x, y]);
         }
-        this.line(jet, "#72b7b3", Math.max(2, p.r * this.scale));
+        this.line(jet, this.color("#72b7b3"), Math.max(2, p.r * this.scale));
         for (let i = 0; i < detail / 2; i++) {
           const dt = (s.t + i * 0.047) % 1.25,
             x = 7 + v * dt,
             y = p.hole - 0.5 * g * dt * dt;
-          if (y > 0 && x < 20) this.ball(x, y, 0.045, "#3e9291");
+          if (y > 0 && x < 20) this.ball(x, y, 0.045, this.color("#3e9291"));
         }
       }
       this.line(
@@ -547,7 +606,7 @@ export class Renderer {
           [0, 0],
           [20, 0],
         ],
-        "#9eb1a2",
+        this.color("#9eb1a2"),
         3,
       );
       this.text(`${t.level}: ${s.level.toFixed(2)} m`, 9, 8);
@@ -560,13 +619,17 @@ export class Renderer {
           const x = j / 9;
           return [x, flowY(x, base, id, p, s.t)] as Point;
         });
-        this.line(points, lane % 2 ? "#a4c8be" : "#89b9af", 1.1);
+        this.line(
+          points,
+          lane % 2 ? this.color("#a4c8be") : this.color("#89b9af"),
+          1.1,
+        );
       }
       for (let i = 0; i < detail; i++) {
         const x = (i * 2.617 + s.t * p.flow * 0.35) % 20,
           base = 0.35 + ((i * 3.73) % 9.3),
           y = flowY(x, base, id, p, s.t);
-        if (y > 0.1 && y < 9.9) this.ball(x, y, 0.045, "#3e9291");
+        if (y > 0.1 && y < 9.9) this.ball(x, y, 0.045, this.color("#3e9291"));
       }
       const wake =
           id === 14
@@ -580,7 +643,7 @@ export class Renderer {
         const x = cx + 2.8 + j * 1.4,
           y = cy + (j % 2 ? -0.4 : 0.4) * wake;
         c.beginPath();
-        c.strokeStyle = "#8db7aa";
+        c.strokeStyle = this.color("#8db7aa");
         c.lineWidth = 1;
         c.ellipse(
           this.X(x),
@@ -593,40 +656,41 @@ export class Renderer {
         );
         c.stroke();
       }
-      this.polygon(poly, "#e0ab78", "#a67e57");
+      this.polygon(poly, this.color("#e0ab78"), this.color("#a67e57"));
       if (id === 14) {
         const a = (p.angle * Math.PI) / 180;
         const strength =
           Math.sin(2 * a) * Math.exp(-Math.max(0, Math.abs(p.angle) - 16) / 18);
-        this.arrow(10, 5, 0, strength * 3, "#3e8294", t.lift);
+        this.arrow(10, 5, 0, strength * 3, this.color("#3e8294"), t.lift);
         this.line(
           [
             [10, 5],
             [10 - 2.6 * Math.cos(a), 5 + 2.6 * Math.sin(a)],
           ],
-          "#b38050",
+          this.color("#b38050"),
           1,
           [4, 4],
         );
       }
-      this.arrow(1, 8.8, 1.3, 0, "#6c9387", `${p.flow} m/s`);
+      this.arrow(1, 8.8, 1.3, 0, this.color("#6c9387"), `${p.flow} m/s`);
     }
     for (const h of handles(id, s, p)) {
       c.beginPath();
       c.arc(this.X(h.x), this.Y(h.y), 5, 0, Math.PI * 2);
-      c.fillStyle = "#fafbf5";
+      c.fillStyle = this.color("#fafbf5");
       c.fill();
-      c.strokeStyle = "#3d8c88";
+      c.strokeStyle = this.color("#3d8c88");
       c.lineWidth = 2;
       c.stroke();
       c.beginPath();
       c.arc(this.X(h.x), this.Y(h.y), 2, 0, Math.PI * 2);
-      c.fillStyle = "#3d8c88";
+      c.fillStyle = this.color("#3d8c88");
       c.fill();
     }
     c.restore();
   }
   dispose() {
+    this.disposed = true;
     this.background.width = 0;
     this.background.height = 0;
   }

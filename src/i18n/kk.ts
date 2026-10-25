@@ -316,5 +316,7 @@ export const kk = {
   photoPendulumLab: "Ауырлық үдеуін өлшейтін кварц маятниктері бар аспап",
   photoSpringBalance: "Ілмегі бар серіппелі динамометр",
   photoWaterTank: "Төменгі шүмегі бар жаңбыр суының багы",
+  switchToDark: "Түнгі тақырыпқа ауысу",
+  switchToLight: "Күндізгі тақырыпқа ауысу",
 };
 export type Dictionary = typeof kk;

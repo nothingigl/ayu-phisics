@@ -317,4 +317,6 @@ export const en: Dictionary = {
   photoPendulumLab: "Quartz pendulum apparatus for gravity measurement",
   photoSpringBalance: "Spring balance with a hook",
   photoWaterTank: "Rainwater tank with a tap near its base",
+  switchToDark: "Switch to night theme",
+  switchToLight: "Switch to day theme",
 };
