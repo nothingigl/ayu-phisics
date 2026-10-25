@@ -28,7 +28,6 @@ import { FavoriteButton } from "../components/FavoriteButton";
 import { FilterPanel } from "../components/FilterPanel";
 import { shortTitles } from "../experiments/reading";
 const CircuitLab = lazy(() => import("../experiments/electricity/CircuitLab"));
-const OhmLab = lazy(() => import("../experiments/electricity/OhmLab"));
 const OpticsLab = lazy(() => import("../experiments/optics/OpticsLab"));
 function readRoute() {
   const raw = location.hash.slice(1) || "/",
@@ -91,8 +90,6 @@ function Site() {
           {experiments.some((e) => e.id === id) ? (
             id === 15 ? (
               <CircuitLab key={id} />
-            ) : id === 16 ? (
-              <OhmLab key={id} />
             ) : id === 17 || id === 18 ? (
               <OpticsLab key={id} id={id} />
             ) : (

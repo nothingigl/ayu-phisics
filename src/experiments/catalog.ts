@@ -220,4 +220,4 @@ export const dragInstructions: Record<Lang, string[]> = {
   ],
 };
 
-for(const lang of ['kk','ru','en'] as const){const ext=extensionDictionaries[lang];titles[lang][0]=ext.common.motion;titles[lang][12]=ext.common.tunnel;descriptions[lang][0]=ext.common.modeReset;descriptions[lang][12]=ext.common.modeReset;for(const id of [15,16,17,18] as const){const d=ext.experiments[id];titles[lang][id-1]=d.title;descriptions[lang][id-1]=d.goal;explanations[lang][id-1]=d.explanation;dragInstructions[lang][id-1]=d.guide}}
+for(const lang of ['kk','ru','en'] as const){const ext=extensionDictionaries[lang];titles[lang][0]=ext.common.motion;titles[lang][12]=ext.common.tunnel;descriptions[lang][0]=ext.common.modeReset;descriptions[lang][12]=ext.common.modeReset;for(const id of [15,17,18] as const){const d=ext.experiments[id];titles[lang][id-1]=d.title;descriptions[lang][id-1]=d.goal;explanations[lang][id-1]=d.explanation;dragInstructions[lang][id-1]=d.guide}}

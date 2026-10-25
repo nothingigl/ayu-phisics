@@ -11,21 +11,21 @@ test.beforeEach(async ({ page }) => {
   });
 });
 test.afterEach(() => expect(errors).toEqual([]));
-test("15 unique cards, five categories, all pages in three languages and two themes", async ({
+test("14 unique cards, five categories, all pages in three languages and two themes", async ({
   page,
 }, info) => {
   test.setTimeout(120000);
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/experiments");
-    await expect(page.locator(".experiment-card")).toHaveCount(15);
+    await expect(page.locator(".experiment-card")).toHaveCount(14);
     expect(
       new Set(
         await page
           .locator(".experiment-card-link")
           .evaluateAll((es) => es.map((e) => e.getAttribute("href"))),
       ).size,
-    ).toBe(15);
+    ).toBe(14);
     for (const lang of ["kk", "ru", "en"] as const) {
       await page
         .getByRole("combobox", { name: "Тіл / Язык / Language" })
@@ -50,7 +50,7 @@ test("15 unique cards, five categories, all pages in three languages and two the
             lang + " " + e.id + " " + theme,
           ).toEqual([]);
         }
-        if (lang === "kk" && [1, 13, 15, 16, 17, 18].includes(e.id)) {
+        if (lang === "kk" && [1, 13, 15, 17, 18].includes(e.id)) {
           await page.screenshot({
             path: info.outputPath(width + "-" + e.id + ".png"),
             fullPage: true,
@@ -68,7 +68,7 @@ test("legacy routes, mode reset and stored ID migration", async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem(
       "ayu-learning-v1",
-      JSON.stringify({ favorites: [2, 5, 14], last: 14 }),
+      JSON.stringify({ favorites: [2, 5, 14, 16], last: 14 }),
     ),
   );
   await page.goto("/");
@@ -80,7 +80,10 @@ test("legacy routes, mode reset and stored ID migration", async ({ page }) => {
     await page.evaluate(
       () => JSON.parse(localStorage.getItem("ayu-learning-v1")!).favorites,
     ),
-  ).toEqual([1, 13]);
+  ).toEqual([1, 13, 15]);
+  await page.goto("/#/experiment/16");
+  await expect(page).toHaveURL(new RegExp("/experiment/15$"));
+  await expect(page.locator(".circuit-board")).toBeVisible();
   for (const [old, target, mode] of [
     [2, 1, "accelerated"],
     [5, 1, "force"],
@@ -228,24 +231,10 @@ test("mobile placement and terminal connection has keyboard alternatives", async
     360,
   );
 });
-test("Ohm graph uses manual measurements; optical focus, virtual image and theme preserve parameters", async ({
+test("optical focus, virtual image and theme preserve parameters", async ({
   page,
 }) => {
-  await page.goto("/#/experiment/16");
   const m = extensionDictionaries.kk.common;
-  await expect(page.locator(".graph-panel polyline")).toHaveCount(0);
-  await page.getByRole("button", { name: m.measure, exact: true }).click();
-  await expect(page.locator(".graph-panel polyline")).toHaveAttribute(
-    "data-points",
-    "1",
-  );
-  await page.getByRole("button", { name: m.stepMeasure, exact: true }).click();
-  await expect(page.locator(".graph-panel polyline")).toHaveAttribute(
-    "data-points",
-    "2",
-  );
-  await page.getByLabel(m.mode, { exact: true }).selectOption("2");
-  await expect(page.locator(".graph-panel polyline")).toHaveCount(0);
   for (const id of [17, 18]) {
     await page.goto("/#/experiment/" + id);
     await page

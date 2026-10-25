@@ -1,8 +1,8 @@
 export const catalogueIds = [
-  1, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18,
+  1, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 18,
 ] as const;
 export function canonicalExperiment(id: number) {
-  return id === 2 || id === 5 ? 1 : id === 14 ? 13 : id;
+  return id === 2 || id === 5 ? 1 : id === 14 ? 13 : id === 16 ? 15 : id;
 }
 export function legacyMode(id: number) {
   return id === 2
@@ -19,7 +19,7 @@ export function experimentRoute(id: number, mode?: string) {
 }
 export function normalizeRoute(route: string) {
   const m = route.match(/^\/experiment\/(\d+)(.*)$/);
-  return m && [2, 5, 14].includes(+m[1]) ? experimentRoute(+m[1]) : route;
+  return m && [2, 5, 14, 16].includes(+m[1]) ? experimentRoute(+m[1]) : route;
 }
 export function normalizeLearning(
   value: { favorites?: unknown; last?: unknown; lastMode?: unknown } | null,

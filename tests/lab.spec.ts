@@ -27,7 +27,7 @@ test("home, category navigation, multilingual search and persistence", async ({
     animations: "disabled",
   });
   await page.getByRole("link", { name: "Тәжірибені бастау" }).click();
-  await expect(page.locator(".experiment-card")).toHaveCount(15);
+  await expect(page.locator(".experiment-card")).toHaveCount(14);
   await page.getByRole("searchbox").fill("pendulum");
   await expect(page.locator(".experiment-card")).toHaveCount(1);
   await page.getByRole("searchbox").fill("свободное");

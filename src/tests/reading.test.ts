@@ -6,7 +6,7 @@ test("short reading content and related links cover all existing experiments", (
   for (const lang of ["kk", "ru", "en"] as const) {
     assert.equal(shortTitles[lang].length, 18);
     assert.equal(summaries[lang].length, 18);
-    for (const text of [...shortTitles[lang], ...summaries[lang]]) assert.ok(text.trim() && !text.includes("???"));
+    for (const text of experiments.flatMap(e => [shortTitles[lang][e.id - 1], summaries[lang][e.id - 1]])) assert.ok(text.trim() && !text.includes("???"));
   }
   assert.equal(relatedExperiments.length, 18);
   relatedExperiments.forEach((ids, index) => {

@@ -9,7 +9,7 @@ test("new circuit and optical canvases redraw in both themes at 360 and 1440 pix
   });
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const id of [15, 16, 17, 18]) {
+    for (const id of [15, 17, 18]) {
       await page.goto("/#/experiment/" + id);
       await expect(page.locator("canvas")).toBeVisible();
       for (const theme of ["light", "dark"]) {

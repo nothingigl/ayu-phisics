@@ -119,28 +119,6 @@ export const enExtension = {
         },
       ],
     },
-    "16": {
-      title: "Ohm’s law: series and parallel connections",
-      goal: "Compare how connection type changes current at the same voltage.",
-      guide:
-        "Adjust voltage and resistance, then record your own measurements.",
-      explanation:
-        "For an ideal resistor at constant temperature, I = U/R. Series resistors carry the same current and their voltage drops add. Parallel resistors share voltage and their branch currents add. P = UI is electrical power in a resistor. Resistance changes due to heating are excluded.",
-      applications: [
-        {
-          title: "Current limiting",
-          text: "A resistor reduces current at a given voltage. A real circuit must also respect power ratings.",
-        },
-        {
-          title: "Connecting loads",
-          text: "Parallel loads receive the same voltage. The experiment shows that each branch current depends on its own resistance.",
-        },
-        {
-          title: "Estimating power",
-          text: "Power follows P = UI. Real devices also require thermal and cooling considerations.",
-        },
-      ],
-    },
     "17": {
       title: "Spherical mirrors",
       goal: "Explore image position and orientation in concave and convex mirrors.",

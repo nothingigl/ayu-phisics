@@ -33,7 +33,7 @@ for (const lang of ["kk", "ru", "en"] as Lang[]) {
     }
     await page.goto("/#/project/physics-lab");
     await page.getByRole("link", { name: m.openLab }).click();
-    await expect(page.locator(".experiment-card")).toHaveCount(15);
+    await expect(page.locator(".experiment-card")).toHaveCount(14);
     await page.goto("/#/project/unknown");
     await expect(page.locator("h1")).toHaveText(m.notFound);
   });

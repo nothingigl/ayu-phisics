@@ -103,5 +103,5 @@ export const summaries: Record<Lang, string[]> = {
 };
 export const relatedExperiments: number[][] = [[2, 5, 6], [1, 3, 4], [4, 8, 5], [3, 8, 2], [1, 2, 6], [5, 8, 1], [5, 8, 1], [4, 7, 9], [10, 8, 3], [9, 5, 8], [12, 13, 14], [11, 3, 8], [14, 11, 6], [13, 11, 5]];
 
-for(const lang of ['kk','ru','en'] as const){shortTitles[lang][0]=titles[lang][0];shortTitles[lang][12]=titles[lang][12];for(const id of [15,16,17,18]){shortTitles[lang][id-1]=titles[lang][id-1];summaries[lang][id-1]=descriptions[lang][id-1]}}
+for(const lang of ['kk','ru','en'] as const){shortTitles[lang][0]=titles[lang][0];shortTitles[lang][12]=titles[lang][12];for(const id of [15,17,18]){shortTitles[lang][id-1]=titles[lang][id-1];summaries[lang][id-1]=descriptions[lang][id-1]}}
 for(let index=0;index<18;index++){const id=index+1;relatedExperiments[index]=[...new Set((relatedExperiments[index]||[15,17,1]).map(canonicalExperiment))].filter(other=>other!==canonicalExperiment(id)&&experiments.some(e=>e.id===other));for(const other of [1,13,15,17])if(relatedExperiments[index].length<3&&other!==canonicalExperiment(id)&&!relatedExperiments[index].includes(other))relatedExperiments[index].push(other)}

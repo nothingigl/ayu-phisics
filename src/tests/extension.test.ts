@@ -180,15 +180,18 @@ test("converging lens inside F is virtual; focus singularity has no infinite coo
     assert.ok(ray!.flat().every(Number.isFinite));
   }
 });
-test("15 canonical cards, old routes and saved favourites migrate without duplicates", () => {
-  assert.equal(experiments.length, 15);
-  assert.equal(new Set(catalogueIds).size, 15);
+test("14 canonical cards, old routes and saved favourites migrate without duplicates", () => {
+  assert.equal(experiments.length, 14);
+  assert.equal(new Set(catalogueIds).size, 14);
   assert.equal(
     normalizeRoute("/experiment/2"),
     "/experiment/1?mode=accelerated",
   );
   assert.equal(normalizeRoute("/experiment/5"), "/experiment/1?mode=force");
   assert.equal(normalizeRoute("/experiment/14"), "/experiment/13?mode=wing");
+  assert.equal(normalizeRoute("/experiment/16"), "/experiment/15");
+  assert.deepEqual(normalizeLearning({favorites: [15,16], last:16}), {favorites:[15],last:15,lastMode:undefined});
+  assert.ok(!experiments.some(e => Number(e.id) === 16));
   assert.deepEqual(
     normalizeLearning({ favorites: [1, 2, 5, 13, 14, 999], last: 14 }),
     { favorites: [1, 13], last: 13, lastMode: "wing" },
@@ -220,7 +223,7 @@ test("new educational content and common controls have matching full translation
       Object.keys(extensionDictionaries.kk.common),
     );
     assert.ok(Object.values(d.common).every((v) => v.trim()));
-    for (const id of [15, 16, 17, 18] as const) {
+    for (const id of [15, 17, 18] as const) {
       const e = d.experiments[id];
       assert.equal(e.applications.length, 3);
       for (const v of [

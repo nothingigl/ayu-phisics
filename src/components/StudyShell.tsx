@@ -54,7 +54,7 @@ export function StudyShell({
         <h2>{t.relatedExperiments}</h2>
         <div className="related-experiment-links">
           {(id < 17
-            ? [id === 15 ? 16 : 15, 10, 18]
+            ? [10, 17, 18]
             : [id === 17 ? 18 : 17, 4, 15]
           ).map((other) => (
             <a key={other} href={"#/experiment/" + other}>
