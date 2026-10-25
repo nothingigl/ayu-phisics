@@ -696,3 +696,12 @@ button, .button {transition:border-color .15s, box-shadow .15s}
 .terminal-target span{font-size:14px}
 
 .board-viewport{width:min(100%,720px);margin-inline:auto}
+
+/* User-supplied prototype photographs share one compact frame. */
+.project-card-photo { display:block; width:100%; height:auto; aspect-ratio:4/3; max-height:190px; object-fit:contain; border:1px solid var(--border); border-radius:12px; margin-bottom:18px; background:var(--section); }
+.project-overview {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);gap:28px;align-items:center;}
+.project-overview > div {min-width:0;}
+.project-photo {margin:0;min-width:0;max-width:480px;justify-self:center;}
+.project-photo img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--border);border-radius:14px;}
+.project-photo figcaption {font-size:.875rem;line-height:1.5;color:var(--muted);margin-top:8px;}
+@media(max-width:700px) {.project-overview {grid-template-columns:minmax(0,1fr);gap:16px;} .project-photo {width:100%;max-width:420px;} }

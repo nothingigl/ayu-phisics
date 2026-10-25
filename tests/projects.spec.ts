@@ -49,7 +49,7 @@ test("filters and multilingual search survive language changes, details, return 
   }
   await page.getByRole("searchbox").fill("");
   await page.getByRole("button", { name: projectMessages.kk.robotics, exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(2);
+  await expect(page.locator(".project-card")).toHaveCount(projects.filter(p => p.category === "robotics").length);
   await page.getByRole("searchbox").fill("sensor");
   await expect(page).toHaveURL(/category=robotics&q=sensor$/);
   const hash = new URL(page.url()).hash;
@@ -103,7 +103,7 @@ test("responsive layouts, target sizes, keyboard focus and featured cards", asyn
   await expect(page.locator(".project-card a")).toBeFocused();
   expect(await page.locator(".project-card a").evaluate(el => getComputedStyle(el).outlineStyle)).toBe("solid");
   await page.keyboard.press("Enter");
-  await expect(page.locator("h1")).toHaveText(projects[4].translations.en.title);
+  await expect(page.locator("h1")).toHaveText(projects.find(p => p.id === "solar-angle")!.translations.en.title);
   await page.screenshot({ path: "test-results/projects-desktop.png", fullPage: true });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.screenshot({ path: "test-results/project-mobile.png", fullPage: true });

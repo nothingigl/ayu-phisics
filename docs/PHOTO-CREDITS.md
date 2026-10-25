@@ -45,3 +45,7 @@ Photos are illustrative examples of application contexts. Resized and compressed
 - **elevatormotor.jpg** — Darklanlan; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0). [Original photograph](https://commons.wikimedia.org/wiki/File:Elevator_motor_in_machine_room.jpg).
 - **pendulumlab.jpg** — Daderot; [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en). [Original photograph](https://commons.wikimedia.org/wiki/File:GSI_pendulum_apparatus,_quartz_pendulums_for_gravity_measurement,_1951_-_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC07815.JPG).
 - **springbalance.jpg** — No machine-readable author provided. Tano4595 assumed (based on copyright claims).; [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/). [Original photograph](https://commons.wikimedia.org/wiki/File:Dinam%C3%B3metro.jpg).
+
+## User-supplied project photographs
+
+The user supplied IMG_0775.HEIC, IMG_0780.HEIC, IMG_0787.HEIC, IMG_0798.HEIC and IMG_0800.HEIC for the project pages. Web JPEGs and thumbnails are stored in public/images/projects. Original files were not modified. No photographer identity or open-content licence was supplied, so none is attributed or asserted. These photographs are separate from the application-context images listed above.

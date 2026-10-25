@@ -1,19 +1,23 @@
+import { photoProjects } from "./photo-projects";
 import {canonicalExperiment} from "../experiments/routes";
 import type { Lang } from "../i18n";
 export type ProjectCategory = "robotics" | "digital" | "energy" | "applied";
-export type ProjectStatus = "idea" | "available";
+export type ProjectStatus = "idea" | "available" | "prototype";
 export interface ProjectTranslation {
+ photoAlt?: string;
  title: string; intro: string; problem: string; goal: string; steps: string[];
  connection: string; tools: string[]; phases: string[]; verification: string;
  expected: string; limits: string; safety?: string; tags: string[];
 }
 export interface Project {
+ photo?: {src:string;thumbnail:string;width:number;height:number;source:string};
  action?: "experiments";
  id: string; category: ProjectCategory; status: ProjectStatus;
  difficulty: "beginner" | "intermediate"; relatedExperiments: number[];
  translations: Record<Lang, ProjectTranslation>;
 }
 export const projects: Project[] = [
+  ...photoProjects,
   {
     "id": "obstacle-robot",
     "category": "robotics",

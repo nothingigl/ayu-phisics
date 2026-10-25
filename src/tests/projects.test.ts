@@ -11,7 +11,7 @@ test("project content is complete in three languages with honest statuses and va
   for (const p of projects) {
     assert.match(p.id, /^[a-z]+(?:-[a-z]+)*$/);
     assert.ok(projectCategories.includes(p.category));
-    assert.equal(p.status, p.id === "physics-lab" ? "available" : "idea");
+    assert.equal(p.status, p.photo ? "prototype" : p.id === "physics-lab" ? "available" : "idea");
     for (const id of p.relatedExperiments) assert.ok(experiments.some(e => e.id === id));
     assert.deepEqual(Object.keys(p.translations).sort(), ["en", "kk", "ru"]);
     for (const value of Object.values(p.translations)) {
@@ -44,4 +44,22 @@ test("project search recognises titles, descriptions and tags across languages a
   }
   assert.equal(searchProjects("all", "no-such-project-9821").length, 0);
   assert.equal(searchProjects("all", "   ").length, projects.length);
+});
+
+
+test("five supplied prototype photos have unique local assets and retain all eight earlier projects", async () => {
+  const {readFileSync,statSync}=await import('node:fs');
+  const photos=projects.filter(p=>p.photo);
+  assert.equal(photos.length,5);
+  assert.equal(new Set(photos.map(p=>p.photo!.src)).size,5);
+  assert.deepEqual(photos.map(p=>p.photo!.source),['IMG_0775.HEIC','IMG_0780.HEIC','IMG_0787.HEIC','IMG_0798.HEIC','IMG_0800.HEIC']);
+  for(const id of ['obstacle-robot','sorting-arm','physics-lab','study-planner','solar-angle','smart-irrigation','insulation','mini-wind-tunnel'])assert.ok(projects.some(p=>p.id===id));
+  for(const p of photos) {
+    for(const path of [p.photo!.src,p.photo!.thumbnail]) {
+      const bytes=readFileSync('public/'+path);
+      assert.equal(bytes[0],255);assert.equal(bytes[1],216);
+      assert.ok(statSync('public/'+path).size<160000);
+    }
+    assert.ok(Object.values(p.translations).every(t=>t.photoAlt && t.photoAlt.length>25));
+  }
 });

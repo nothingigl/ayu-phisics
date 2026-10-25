@@ -1,7 +1,10 @@
 import type { Lang } from "./kk";
 const kk = {
+  prototype: "Фотодағы прототип",
+  prototypeNote: "Құрылым фотосуретке сүйеніп сипатталған. Жұмыс алгоритмі мен тексеру тәсілдері зерттеуге ұсынылған; сынақ нәтижелері берілмеген.",
+  photoCaption: "Пайдаланушы ұсынған құрылғы фотосы.",
   "projects": "Жобалар",
-  "intro": "Робототехника, цифрлық технологиялар және қолданбалы физика идеяларымен танысыңыз. Ұсыныстар дайын құрылғының сыналған нәтижесі ретінде берілмейді.",
+  "intro": "Фотосуреттердегі оқу прототиптерімен және робототехника, цифрлық технологиялар мен қолданбалы физика жобаларымен танысыңыз.",
   "featured": "Жобалармен танысыңыз",
   "allProjects": "Барлық жобалар",
   "all": "Барлығы",
@@ -37,8 +40,11 @@ const kk = {
 export const projectMessages: Record<Lang, Record<keyof typeof kk, string>> = {
   kk,
   "ru": {
+    prototype: "Прототип на фото",
+    prototypeNote: "Конструкция описана по фотографии. Работа и проверка предложены для исследования; результаты испытаний не предоставлены.",
+    photoCaption: "Фотография устройства, предоставленная пользователем.",
     "projects": "Проекты",
-    "intro": "Познакомьтесь с идеями в робототехнике, цифровых технологиях и прикладной физике. Предложения не представлены как результаты испытаний готовых устройств.",
+    "intro": "Познакомьтесь с учебными прототипами на фотографиях и проектами по робототехнике, цифровым технологиям и прикладной физике.",
     "featured": "Познакомьтесь с проектами",
     "allProjects": "Все проекты",
     "all": "Все",
@@ -72,8 +78,11 @@ export const projectMessages: Record<Lang, Record<keyof typeof kk, string>> = {
     "ideaNote": "Это предложенная концепция. Данных о сборке или испытаниях устройства нет."
   },
   "en": {
+    prototype: "Photographed prototype",
+    prototypeNote: "Construction is described from the photograph. Operation and testing are research proposals; test results were not supplied.",
+    photoCaption: "Device photograph supplied by the user.",
     "projects": "Projects",
-    "intro": "Explore ideas in robotics, digital technology and applied physics. Proposals are not presented as tested results from completed devices.",
+    "intro": "Explore photographed educational prototypes and projects in robotics, digital technology and applied physics.",
     "featured": "Explore the projects",
     "allProjects": "All projects",
     "all": "All",

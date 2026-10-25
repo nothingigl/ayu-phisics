@@ -16,6 +16,7 @@ function ProjectIcon({ category }: { category: Project["category"] }) {
 function ProjectCard({ project, query = "" }: { project: Project; query?: string }) {
   const { lang } = useI18n(), m = projectMessages[lang], text = project.translations[lang];
   return <article className="project-card">
+    {project.photo && <img className="project-card-photo" src={project.photo.thumbnail} alt={text.photoAlt || text.title} width={600} height={450} loading="lazy" decoding="async" />}
     <div className="project-card-top"><ProjectIcon category={project.category} /><span className="category">{m[project.category]}</span></div>
     <h3>{text.title}</h3><p>{text.intro}</p>
     <div className="project-badges"><span>{m[project.difficulty]}</span><span>{m[project.status]}</span></div>
@@ -62,8 +63,17 @@ export function ProjectDetail({ route }: { route: string }) {
   return <main className="project-detail">
     <a className="back" href={catalogLink(route)}>← {m.back}</a>
     <header className="project-heading"><ProjectIcon category={p.category} /><div><span className="category">{m[p.category]}</span><h1>{text.title}</h1><div className="project-badges"><span>{m[p.difficulty]}</span><span>{m[p.status]}</span></div></div></header>
-    <p className="project-intro">{text.intro}</p>
-    {p.status === "idea" && <p className="project-notice">{m.ideaNote}</p>}
+    <div className={p.photo ? "project-overview" : undefined}>
+      <div>
+        <p className="project-intro">{text.intro}</p>
+        {p.status === "idea" && <p className="project-notice">{m.ideaNote}</p>}
+        {p.status === "prototype" && <p className="project-notice">{m.prototypeNote}</p>}
+      </div>
+      {p.photo && <figure className="project-photo">
+        <img src={p.photo.src} alt={text.photoAlt || text.title} width={p.photo.width} height={p.photo.height} decoding="async" />
+        <figcaption>{m.photoCaption}</figcaption>
+      </figure>}
+    </div>
     <div className="project-sections">{sections.map(key => {
       const value = text[key];
       if (!value) return null;
