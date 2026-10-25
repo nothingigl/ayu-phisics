@@ -1,3 +1,4 @@
+import type { AirflowState } from "./airflow";
 ﻿import type { Dictionary } from "../i18n";
 export type Values = Record<string, number>;
 export type Param = {
@@ -12,6 +13,7 @@ export type Param = {
   options?: (keyof Dictionary)[];
 };
 export type State = {
+  airflow?: AirflowState;
   t: number;
   x: number;
   y: number;

@@ -320,4 +320,7 @@ export const en: Dictionary = {
   switchToDark: "Switch to night theme",
   switchToLight: "Switch to day theme",
 electricity:"Electric circuits",optics:"Geometrical optics",
+  airDirection: "Airflow direction",
+  wakeLabel: "Turbulent wake behind the body",
+  wakeNote: "Arrows show airflow direction; short streaks show recent particle paths. The wake has a lower mean speed and swirling mixing that weakens downstream. Tint does not indicate pollution or smoke. This is a qualitative learning model.",
 };

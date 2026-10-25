@@ -433,6 +433,7 @@ function Lab({ model }: { model: Model }) {
           <p className="scene-instruction">
             <strong>{t.drag}</strong> {dragInstructions[lang][id - 1]}
           </p>
+          {id >= 13 && <p className="model-note aero-flow-note">{t.wakeNote}</p>}
           {hidden && (
             <p className="notice" role="status">
               {t.hidden}

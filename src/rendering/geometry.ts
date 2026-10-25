@@ -87,6 +87,8 @@ export function flowY(
       cy = id === 14 ? 5 : p.h;
     let rx = Math.max(...poly.map(([a]) => Math.abs(a - cx))) + 0.18,
       ry = Math.max(...poly.map(([, b]) => Math.abs(b - cy))) + 0.18;
+    // A thin broadside plate turns the upstream flow over its height scale.
+    rx = Math.max(rx, ry * .8);
     const factor = Math.max(
       1,
       ...poly.map(([a, b]) => Math.hypot((a - cx) / rx, (b - cy) / ry)),
@@ -120,7 +122,8 @@ export function flowY(
     y +=
       wake *
       0.25 *
-      Math.sin(dx * 2 - time * 3 + base) *
+      Math.sin(dx * 1.6 - time * p.flow * .6 + base) *
+      Math.exp(-(dx - radius) / 5) *
       spread *
       Math.exp(-Math.abs(rel) / 2);
   }

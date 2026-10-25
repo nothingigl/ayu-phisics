@@ -1,10 +1,10 @@
+import { drawAeroFlow } from "./AeroFlow";
 import { AeroBody } from "./AeroBody";
 import { readSceneColors } from "./palette";
 import type { Dictionary } from "../i18n";
 import type { State, Values } from "../simulation/model";
 import { g, trackHeight } from "../simulation/model";
 import {
-  flowY,
   pipeParticle,
   pipePhaseRate,
   pipeRadius,
@@ -613,49 +613,8 @@ export class Renderer {
       this.text(`${t.level}: ${s.level.toFixed(2)} m`, 9, 8);
     }
     if (id >= 13) {
-      for (let lane = 0; lane < 16; lane++) {
-        const base = 0.4 + lane * 0.6;
-        const points: Point[] = Array.from({ length: 181 }, (_, j) => {
-          const x = j / 9;
-          return [x, flowY(x, base, id, p, s.t)] as Point;
-        });
-        this.line(
-          points,
-          lane % 2 ? this.color("#a4c8be") : this.color("#89b9af"),
-          1.1,
-        );
-      }
-      for (let i = 0; i < detail; i++) {
-        const x = (i * 2.617 + s.t * p.flow * 0.35) % 20,
-          base = 0.35 + ((i * 3.73) % 9.3),
-          y = flowY(x, base, id, p, s.t);
-        if (y > 0.1 && y < 9.9) this.ball(x, y, 0.045, this.color("#3e9291"));
-      }
-      const wake =
-          id === 14
-            ? Math.abs(p.angle) > 16
-              ? 1
-              : 0.15
-            : [0.6, 1.3, 0.22, 0.8][p.shape],
-        cx = id === 14 ? 10 : p.x,
-        cy = id === 14 ? 5 : p.h;
-      for (let j = 0; j < 4; j++) {
-        const x = cx + 2.8 + j * 1.4,
-          y = cy + (j % 2 ? -0.4 : 0.4) * wake;
-        c.beginPath();
-        c.strokeStyle = this.color("#8db7aa");
-        c.lineWidth = 1;
-        c.ellipse(
-          this.X(x),
-          this.Y(y),
-          (0.25 + j * 0.035) * this.scale,
-          wake * 0.23 * this.scale,
-          Math.sin(s.t * 2 + j) * 0.2,
-          0.2 + s.t * 0.7,
-          Math.PI * 1.65 + s.t * 0.7,
-        );
-        c.stroke();
-      }
+      drawAeroFlow(c, id, s, p, this.scale, this.X(0), this.Y(0), detail, value => this.color(value), t);
+      const cx = id === 14 ? 10 : p.x, cy = id === 14 ? 5 : p.h;
       this.aeroBody.draw(c, id, p, this.scale, this.dpr, this.X(cx), this.Y(cy), value => this.color(value));
       if (id === 14) {
         const a = (p.angle * Math.PI) / 180;
@@ -672,7 +631,6 @@ export class Renderer {
           [4, 4],
         );
       }
-      this.arrow(1, 8.8, 1.3, 0, this.color("#6c9387"), `${p.flow} m/s`);
     }
     for (const h of handles(id, s, p)) {
       c.beginPath();
