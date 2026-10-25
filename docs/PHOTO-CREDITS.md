@@ -48,4 +48,4 @@ Photos are illustrative examples of application contexts. Resized and compressed
 
 ## User-supplied project photographs
 
-The user supplied IMG_0775.HEIC, IMG_0780.HEIC, IMG_0787.HEIC, IMG_0798.HEIC and IMG_0800.HEIC for the project pages. Web JPEGs and thumbnails are stored in public/images/projects. Original files were not modified. No photographer identity or open-content licence was supplied, so none is attributed or asserted. These photographs are separate from the application-context images listed above.
+The user supplied IMG_0775.HEIC, IMG_0780.HEIC, IMG_0787.HEIC, IMG_0798.HEIC and IMG_0800.HEIC for the project pages. Transparent WebP cutouts and thumbnails are stored in public/images/projects. Backgrounds were removed with the built-in imagegen tool, then images were centered and resized for the site. Original files were not modified. No photographer identity or open-content licence was supplied, so none is attributed or asserted. These photographs are separate from the application-context images listed above.

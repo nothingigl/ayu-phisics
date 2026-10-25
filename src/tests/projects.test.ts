@@ -57,7 +57,12 @@ test("five supplied prototype photos have unique local assets and retain all eig
   for(const p of photos) {
     for(const path of [p.photo!.src,p.photo!.thumbnail]) {
       const bytes=readFileSync('public/'+path);
-      assert.equal(bytes[0],255);assert.equal(bytes[1],216);
+      assert.equal(bytes.toString("ascii",0,4),"RIFF");
+      assert.equal(bytes.toString("ascii",8,12),"WEBP");
+      assert.equal(bytes.toString("ascii",12,16),"VP8X");
+      assert.ok(bytes[20] & 0x10, "Real alpha channel required");
+      assert.equal(bytes.readUIntLE(24,3)+1,path.includes("-thumb")?600:1200);
+      assert.equal(bytes.readUIntLE(27,3)+1,path.includes("-thumb")?450:900);
       assert.ok(statSync('public/'+path).size<160000);
     }
     assert.ok(Object.values(p.translations).every(t=>t.photoAlt && t.photoAlt.length>25));

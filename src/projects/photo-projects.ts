@@ -3,7 +3,7 @@ import type { Project } from './catalog';
 export const photoProjects: Project[] = [
     {
         id: 'sensor-gripper-robot', category: 'robotics', difficulty: 'intermediate', status: 'prototype', relatedExperiments: [1, 6, 15],
-        photo: { src: 'images/projects/img_0775.jpg', thumbnail: 'images/projects/img_0775-thumb.jpg', width: 1200, height: 900, source: 'IMG_0775.HEIC' },
+        photo: { src: 'images/projects/img_0775.webp', thumbnail: 'images/projects/img_0775-thumb.webp', width: 1200, height: 900, source: 'IMG_0775.HEIC' },
         translations: {
             kk: {
                 title: 'Ультрадыбыстық датчигі бар қармауыш робот',
@@ -57,7 +57,7 @@ export const photoProjects: Project[] = [
     },
     {
         id: 'front-platform-rover', category: 'robotics', difficulty: 'intermediate', status: 'prototype', relatedExperiments: [1, 6, 8],
-        photo: { src: 'images/projects/img_0780.jpg', thumbnail: 'images/projects/img_0780-thumb.jpg', width: 1200, height: 900, source: 'IMG_0780.HEIC' },
+        photo: { src: 'images/projects/img_0780.webp', thumbnail: 'images/projects/img_0780-thumb.webp', width: 1200, height: 900, source: 'IMG_0780.HEIC' },
         translations: {
             kk: {
                 title: 'Алдыңғы платформасы бар робот-арбаша',
@@ -111,7 +111,7 @@ export const photoProjects: Project[] = [
     },
     {
         id: 'insect-shaped-rover', category: 'robotics', difficulty: 'beginner', status: 'prototype', relatedExperiments: [1, 6, 15],
-        photo: { src: 'images/projects/img_0787.jpg', thumbnail: 'images/projects/img_0787-thumb.jpg', width: 1200, height: 900, source: 'IMG_0787.HEIC' },
+        photo: { src: 'images/projects/img_0787.webp', thumbnail: 'images/projects/img_0787-thumb.webp', width: 1200, height: 900, source: 'IMG_0787.HEIC' },
         translations: {
             kk: {
                 title: 'Жәндік пішінді дөңгелекті робот',
@@ -165,7 +165,7 @@ export const photoProjects: Project[] = [
     },
     {
         id: 'mobile-container-robot', category: 'robotics', difficulty: 'intermediate', status: 'prototype', relatedExperiments: [1, 6, 15],
-        photo: { src: 'images/projects/img_0798.jpg', thumbnail: 'images/projects/img_0798-thumb.jpg', width: 1200, height: 900, source: 'IMG_0798.HEIC' },
+        photo: { src: 'images/projects/img_0798.webp', thumbnail: 'images/projects/img_0798-thumb.webp', width: 1200, height: 900, source: 'IMG_0798.HEIC' },
         translations: {
             kk: {
                 title: 'Arduino негізіндегі жылжымалы контейнер',
@@ -219,7 +219,7 @@ export const photoProjects: Project[] = [
     },
     {
         id: 'four-rotor-airframe', category: 'robotics', difficulty: 'intermediate', status: 'prototype', relatedExperiments: [1, 13, 15],
-        photo: { src: 'images/projects/img_0800.jpg', thumbnail: 'images/projects/img_0800-thumb.jpg', width: 1200, height: 900, source: 'IMG_0800.HEIC' },
+        photo: { src: 'images/projects/img_0800.webp', thumbnail: 'images/projects/img_0800-thumb.webp', width: 1200, height: 900, source: 'IMG_0800.HEIC' },
         translations: {
             kk: {
                 title: 'Төрт роторлы ұшу аппаратының прототипі',

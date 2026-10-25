@@ -18,6 +18,12 @@ test('five photographed prototypes retain earlier projects and render compact mu
    await expect(page.locator('.project-notice')).toHaveText(projectMessages[lang].prototypeNote);
    const image=page.locator('.project-photo img');await expect(image).toHaveAttribute('alt',project.translations[lang].photoAlt!);
    await expect.poll(()=>image.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1200)).toBe(true);
+   const transparent = await image.evaluate((el:HTMLImageElement)=>{
+     const canvas=document.createElement('canvas');canvas.width=el.naturalWidth;canvas.height=el.naturalHeight;
+     const c=canvas.getContext('2d')!;c.drawImage(el,0,0);
+     return [c.getImageData(0,0,1,1).data[3],getComputedStyle(el).backgroundColor,getComputedStyle(el).borderTopWidth];
+   });
+   expect(transparent).toEqual([0,'rgba(0, 0, 0, 0)','0px']);
    for(const theme of ['light','dark']){
     if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('.theme-toggle').click();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
