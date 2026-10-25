@@ -1,4 +1,4 @@
-﻿# AYU Phisics
+﻿# PhysicsMind
 
 Қазақша, орысша және ағылшынша жұмыс істейтін виртуалды физика зертханасы. React + TypeScript + Vite, Canvas 2D. Сервер, дерекқор, тіркелу, API кілті және ақылы қызмет қажет емес. ИИ чаты немесе API интеграциясы жоқ.
 
@@ -122,14 +122,14 @@ docs/                    тексеру есебі мен скриншоттар
 3. Build command: `npm run build`; Build output directory: `dist`; Node.js нұсқасы: `24` (қажет болса `NODE_VERSION=24`).
 4. Deploy басыңыз. Тегін `*.pages.dev` мекенжайы беріледі.
 
-Баламасы: Pages Direct Upload арқылы дайын `dist` мазмұнын немесе берілген `AYU-Phisics-dist.zip` архивін жүктеу. [Ресми React нұсқаулығы](https://developers.cloudflare.com/pages/framework-guides/deploy-a-react-site/), [build конфигурациясы](https://developers.cloudflare.com/pages/configuration/build-configuration/).
+Баламасы: Pages Direct Upload арқылы дайын `dist` мазмұнын немесе берілген `PhysicsMind-dist.zip` архивін жүктеу. [Ресми React нұсқаулығы](https://developers.cloudflare.com/pages/framework-guides/deploy-a-react-site/), [build конфигурациясы](https://developers.cloudflare.com/pages/configuration/build-configuration/).
 
 ### GitHub Pages
 
 1. Осы жобаның мазмұнын жеке репозиторий түбіріне салыңыз; `package-lock.json` мен жасырын `.github/workflows/deploy.yml` файлын қоса сақтаңыз.
 2. Репозиторий Settings → Pages → Source: **GitHub Actions** таңдаңыз.
 3. Негізгі тармақ `main` болсын немесе workflow ішіндегі тармақ атауын өзгертіңіз.
-4. Push не Actions → Deploy AYU Phisics to Pages → Run workflow. Workflow Node 24 қолданады, `npm ci`, тест және build жасайды, тек `dist` жариялайды.
+4. Push не Actions → Deploy PhysicsMind to Pages → Run workflow. Workflow Node 24 қолданады, `npm ci`, тест және build жасайды, тек `dist` жариялайды.
 5. Actions нәтижесіндегі Pages URL-ін ашыңыз. Жеке домен керек емес.
 
 Егер бұл жоба үлкен репозиторийдің ішкі қалтасында қалса, workflow сол репозиторийдің түбіріндегі `.github/workflows/` ішінде болуы тиіс; `defaults.run.working-directory`, setup-node `cache-dependency-path` және upload `path` жолдарын жоба қалтасына бейімдеңіз. Жергілікті жоғарғы репозиторийдің басқа жобалары өзгертілмеген.
@@ -174,7 +174,7 @@ Project verification and screenshots: [docs/projects-verification.md](docs/proje
 
 Жоғарғы панельдегі күн/ай батырмасы екі тақырыпты ауыстырады; мобильді мәзір жабық кезде де қолжетімді. Атауы қазақша, орысша және ағылшынша келесі әрекетті түсіндіреді. Enter және Space арқылы басқаруға болады, басылатын аймақ 44×44 px.
 
-`ayu-theme` localStorage жазбасы `light` немесе `dark` мәнін сақтайды. Сақталған дұрыс мән болмаса, бірінші тақырып `prefers-color-scheme` арқылы анықталады; қолмен таңдағаннан кейін жүйелік өзгеріс оны алмастырмайды. Сақтау бұғатталса, ауыстыру осы ашық сессияда жұмыс істейді. Тақырып `index.html` ішіндегі шағын сценариймен React жүктелмей тұрып қойылады, бастапқы фон да сол жерде беріледі. Уақыт бойынша ауыстыру және үшінші режим жоқ.
+`ayu-theme` localStorage жазбасы `light` немесе `dark` мәнін сақтайды. Сақталған дұрыс мән болмаса, алғашқы тақырып күндізгі болады және алғашқы тіл қазақша болады. Жүйелік түс параметрі тақырыпты өзгертпейді; пайдаланушының кейінгі таңдауы сақталады. Сақтау бұғатталса, ауыстыру осы ашық сессияда жұмыс істейді. Тақырып `index.html` ішіндегі шағын сценариймен React жүктелмей тұрып қойылады, бастапқы фон да сол жерде беріледі. Уақыт бойынша ауыстыру және үшінші режим жоқ.
 
 Түстер `src/styles/main.css` айнымалыларында, таңдау `src/app/Theme.tsx` ішінде басқарылады. Canvas `src/rendering/palette.ts` арқылы осы айнымалыларды тек өлшем/тақырып өзгергенде оқиды. Сақталған фон қайта дайындалады және ағымдағы цикл бір кадрды қайта салады; Engine, уақыт, бастапқы шарттар, денелер мен график тарихы сақталады. SVG графиктері CSS айнымалылары арқылы дереу жаңарады. Уақытша нөлдік өлшем мен жойылған Canvas қорғалған. Түстерді ауыстырудың қысқа контраст жоғалуын болдырмау үшін фон мен мәтін бірге өзгереді; reduced-motion ережесі сақталған. Жаңа тәуелділік қосылмаған.
 

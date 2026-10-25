@@ -1,4 +1,4 @@
-﻿name: Deploy AYU Phisics to Pages
+﻿name: Deploy PhysicsMind to Pages
 on:
   push:
     branches: [main]

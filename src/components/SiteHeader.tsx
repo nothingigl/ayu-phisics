@@ -33,7 +33,7 @@ export function SiteHeader({ route, lang, setLang }: { route: string; lang: Lang
     { href: "#/about", label: t.about, selected: route === "/about" },
   ];
   return <header className="site-header" ref={header}>
-    <a href="#/" className="brand" aria-label="AYU Phisics"><img src="./favicon.svg" alt="" />AYU <span>Phisics</span></a>
+    <a href="#/" className="brand" aria-label="PhysicsMind"><img src="./favicon.svg" alt="" />PhysicsMind</a>
     <nav id="main-navigation" className={open ? "is-open" : ""} aria-label={t.navigation} onClick={() => setOpen(false)}>
       {links.map(link => <a key={link.href} href={link.href} className={link.selected ? "selected" : ""} aria-current={link.selected ? "page" : undefined}>{link.label}</a>)}
     </nav>

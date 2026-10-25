@@ -1,4 +1,4 @@
-# AYU Phisics redesign verification - 2026-10-24
+# PhysicsMind redesign verification - 2026-10-24
 
 The supplied corporate design image was viewed. The Pinterest short link was inaccessible through the browsing tool. The implemented design takes broad principles from the attachment: large typography, rounded dark modules, light surfaces, modular composition and green accents. No reference logo, text, image or distinctive decorative asset was copied. The scientific SVG and line icons are original code assets.
 

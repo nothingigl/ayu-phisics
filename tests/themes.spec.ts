@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 test.afterEach(() => expect(errors).toEqual([]));
-test("early theme before app scripts, system preference, persistence and manual override", async ({
+test("day and Kazakh defaults before app scripts, branding and saved choices", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "dark" });
@@ -27,16 +27,22 @@ test("early theme before app scripts, system preference, persistence and manual 
       : route.continue(),
   );
   await page.goto("/");
-  await theme(page, "dark");
+  await theme(page, "light");
+  await expect(page.locator("html")).toHaveAttribute("lang","kk");
+  await expect(page).toHaveTitle("PhysicsMind");
   await expect(toggle(page)).toHaveCount(0);
   expect(
     await page.evaluate(
       () => getComputedStyle(document.documentElement).backgroundColor,
     ),
-  ).toBe("rgb(23, 32, 28)");
+  ).toBe("rgb(238, 241, 237)");
   await page.unroute("**/*");
   await page.reload();
   await expect(toggle(page)).toBeVisible();
+  await expect(page.locator(".site-header .brand")).toHaveAccessibleName("PhysicsMind");
+  await expect(page.getByRole("combobox",{name:"Тіл / Язык / Language"})).toHaveValue("kk");
+  await page.emulateMedia({colorScheme:"dark"});
+  await theme(page,"light");
   await page.emulateMedia({ colorScheme: "light" });
   await theme(page, "light");
   await toggle(page).focus();
@@ -74,7 +80,9 @@ test("both themes work without storage and expose translated keyboard actions on
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
-  await theme(page, "dark");
+  await theme(page, "light");
+  await toggle(page).click();
+  await theme(page,"dark");
   for (const lang of ["kk", "ru", "en"] as const) {
     await page
       .getByRole("combobox", { name: "Тіл / Язык / Language" })

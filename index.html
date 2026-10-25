@@ -10,17 +10,17 @@
         var saved;
         try { saved = localStorage.getItem('ayu-theme'); } catch (_) {}
         var manual = saved === 'light' || saved === 'dark';
-        var theme = manual ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var theme = manual ? saved : 'light';
         document.documentElement.dataset.theme = theme;
-        document.documentElement.dataset.themeChoice = manual ? 'manual' : 'system';
+        document.documentElement.dataset.themeChoice = manual ? 'manual' : 'default';
         document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#17201c' : '#eef1ed';
       })();
     </script>
     <meta
       name="description"
-      content="AYU Phisics — интерактивті виртуалды физика зертханасы."
+      content="PhysicsMind — интерактивті виртуалды физика зертханасы."
     />
-    <title>AYU Phisics</title>
+    <title>PhysicsMind</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   </head>
   <body>

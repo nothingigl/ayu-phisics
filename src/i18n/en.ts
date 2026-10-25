@@ -116,7 +116,7 @@ export const en: Dictionary = {
   featured: "Experiments",
   featuredSub: "Choose an interesting experiment and open it.",
   aboutText:
-    "AYU Phisics is an open virtual laboratory for school and university students. Our aim is to make physical laws understandable through experimentation.",
+    "PhysicsMind is an open virtual laboratory for school and university students. Our aim is to make physical laws understandable through experimentation.",
   limits: "Model limitations",
   limitsText:
     "Mechanics uses idealised bodies and constant g. Body deformation is not calculated. Fluids are incompressible and viscosity is neglected. Aerodynamics shows qualitative flow; pressure, drag and lift are not calculated numerically. This does not replace measurements in a real laboratory.",

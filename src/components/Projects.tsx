@@ -43,7 +43,7 @@ export function ProjectCatalogue({ route }: { route: string }) {
     window.dispatchEvent(new Event("projectfilterschange"));
   }
   return <main className="catalogue projects-page">
-    <div className="catalog-heading"><span className="eyebrow">AYU Phisics</span><h1>{m.projects}</h1><p>{m.intro}</p></div>
+    <div className="catalog-heading"><span className="eyebrow">PhysicsMind</span><h1>{m.projects}</h1><p>{m.intro}</p></div>
     <div className="catalog-tools project-tools"><FilterPanel><div className="filters" role="group" aria-label={m.projects}>
       {(["all", ...projectCategories] as const).map(c => <button key={c} aria-pressed={category === c} className={category === c ? "active" : ""} onClick={() => update("category", c)}>{m[c]}</button>)}
     </div></FilterPanel><label className="search"><span aria-hidden="true"><Icon name="search" /></span><input type="search" value={search} onChange={e => update("q", e.target.value)} aria-label={m.search} placeholder={m.search} /></label></div>

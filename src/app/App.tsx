@@ -85,10 +85,10 @@ function Site() {
         </Suspense>
         <footer>
           <a className="brand" href="#/">
-            AYU <span>Phisics</span>
+            PhysicsMind
           </a>
           <span>{t.footer}</span>
-          <span>© {new Date().getFullYear()} AYU Phisics</span>
+          <span>© {new Date().getFullYear()} PhysicsMind</span>
         </footer>
       </ErrorBoundary>
     </I18n.Provider>
@@ -234,7 +234,7 @@ function Catalogue() {
   return (
     <main className="catalogue">
       <div className="catalog-heading">
-        <span className="eyebrow">AYU Phisics / {t.lab}</span>
+        <span className="eyebrow">PhysicsMind / {t.lab}</span>
         <h1>{t.catalog}</h1>
         <p>{t.catalogIntro}</p>
       </div>
@@ -280,7 +280,7 @@ function About() {
   const { t } = useI18n();
   return (
     <main className="about-page">
-      <span className="eyebrow">AYU Phisics</span>
+      <span className="eyebrow">PhysicsMind</span>
       <h1>{t.about}</h1>
       <p className="lead">{t.aboutText}</p>
       <Illustration id={9} />
