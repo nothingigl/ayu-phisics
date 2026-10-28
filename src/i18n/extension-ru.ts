@@ -1,5 +1,7 @@
+import { ruMagnetism } from "./magnetism-ru";
 export const ruExtension = {
   common: {
+    ...ruMagnetism.common,
     electricity: "Электрические цепи",
     optics: "Геометрическая оптика",
     motion: "Движение и сила",
@@ -96,6 +98,7 @@ export const ruExtension = {
     positionReset: "Измерения и заряд возвращены в начальное состояние.",
   },
   experiments: {
+    ...ruMagnetism.experiments,
     "15": {
       title: "Собери электрическую цепь",
       goal: "Соедините элементы и исследуйте ток и заряд конденсатора.",

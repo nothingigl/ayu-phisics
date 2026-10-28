@@ -1,5 +1,7 @@
+import { kkMagnetism } from "./magnetism-kk";
 export const kkExtension = {
   common: {
+    ...kkMagnetism.common,
     electricity: "Электр тізбектері",
     optics: "Геометриялық оптика",
     motion: "Қозғалыс және күш",
@@ -97,6 +99,7 @@ export const kkExtension = {
     positionReset: "Өлшеулер мен заряд бастапқы күйге келді.",
   },
   experiments: {
+    ...kkMagnetism.experiments,
     "15": {
       title: "Электр тізбегін құрастыр",
       goal: "Элементтерді жалғап, ток пен конденсатор зарядын зерттеңіз.",

@@ -1,5 +1,7 @@
+import { enMagnetism } from "./magnetism-en";
 export const enExtension = {
   common: {
+    ...enMagnetism.common,
     electricity: "Electric circuits",
     optics: "Geometrical optics",
     motion: "Motion and force",
@@ -97,6 +99,7 @@ export const enExtension = {
     positionReset: "Measurements and charge restored to initial state.",
   },
   experiments: {
+    ...enMagnetism.experiments,
     "15": {
       title: "Build an electric circuit",
       goal: "Connect components and explore current and capacitor charge.",

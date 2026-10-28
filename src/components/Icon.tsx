@@ -1,5 +1,6 @@
-export type IconName = "electricity" | "optics" | "sun" | "moon" | "menu" | "close" | "mechanics" | "hydro" | "aero" | "robotics" | "digital" | "energy" | "applied" | "search" | "favorite";
+export type IconName = "magnetism" | "electricity" | "optics" | "sun" | "moon" | "menu" | "close" | "mechanics" | "hydro" | "aero" | "robotics" | "digital" | "energy" | "applied" | "search" | "favorite";
 const paths: Record<IconName, string> = {
+ magnetism:"M4 4h5v8a3 3 0 0 0 6 0V4h5v8a8 8 0 0 1-16 0V4Zm0 4h5m6 0h5",
  electricity:"M13 2 4 14h7l-1 8 10-13h-7l1-7Z",
  optics:"M12 3C4 8 4 16 12 21c8-5 8-13 0-18ZM2 12h20",
  sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",

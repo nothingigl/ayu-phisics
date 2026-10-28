@@ -14,7 +14,7 @@ import { experiments } from "../experiments/catalog";
 
 test("real-life applications cover the exact stable catalogue IDs", () => {
   assert.deepEqual(
-    [...new Set([...applicationExperimentIds.map(canonicalExperiment),15,17,18])].sort((a, b) => a - b),
+    [...new Set([...applicationExperimentIds.map(canonicalExperiment),15,17,18,19,20,21])].sort((a, b) => a - b),
     experiments.map((e) => e.id).sort((a, b) => a - b),
   );
   assert.equal(hasApplications(0), false);

@@ -705,3 +705,14 @@ button, .button {transition:border-color .15s, box-shadow .15s}
 .project-photo img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border:0;border-radius:0;background:transparent;}
 .project-photo figcaption {font-size:.875rem;line-height:1.5;color:var(--muted);margin-top:8px;}
 @media(max-width:700px) {.project-overview {grid-template-columns:minmax(0,1fr);gap:16px;} .project-photo {width:100%;max-width:420px;} }
+.magnetic-canvas {display:block;width:100%;height:460px;touch-action:none;outline-offset:-4px;}
+.magnetic-caption {padding:0 16px;color:var(--muted);font-size:1rem;line-height:1.55;}
+.magnetic-controls {display:flex;flex-direction:column;gap:20px;min-width:0;align-self:start;}
+.magnetic-controls .science-parameter {margin:0;}
+.magnetic-controls .science-toolbar {gap:8px;}
+.magnetic-controls .science-toolbar button {flex:1 1 auto;}
+.magnetic-controls>.button {width:100%;}
+.magnetic-readings {padding:0 16px 16px;grid-template-columns:repeat(3,minmax(0,1fr));}
+.magnetic-readings .reading {min-width:0;}
+.magnetic-readings .reading strong {font-size:1rem;}
+@media(max-width:900px){.magnetic-canvas{height:400px}.magnetic-readings{grid-template-columns:repeat(2,minmax(0,1fr))}.magnetic-controls{width:100%}}

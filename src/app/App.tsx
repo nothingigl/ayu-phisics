@@ -27,6 +27,7 @@ import { LearningProvider, useLearning } from "./Learning";
 import { FavoriteButton } from "../components/FavoriteButton";
 import { FilterPanel } from "../components/FilterPanel";
 import { shortTitles } from "../experiments/reading";
+const MagnetismLab = lazy(() => import("../experiments/magnetism/MagnetismLab"));
 const CircuitLab = lazy(() => import("../experiments/electricity/CircuitLab"));
 const OpticsLab = lazy(() => import("../experiments/optics/OpticsLab"));
 function readRoute() {
@@ -88,7 +89,9 @@ function Site() {
         <SiteHeader route={route} lang={lang} setLang={setLang} />
         <Suspense fallback={<div className="empty">{t.loading}</div>}>
           {experiments.some((e) => e.id === id) ? (
-            id === 15 ? (
+            id === 19 || id === 20 || id === 21 ? (
+              <MagnetismLab key={id} id={id} />
+            ) : id === 15 ? (
               <CircuitLab key={id} />
             ) : id === 17 || id === 18 ? (
               <OpticsLab key={id} id={id} />
@@ -214,7 +217,7 @@ function Home() {
       )}
       <section className="disciplines">
         {(
-          ["mechanics", "hydro", "aero", "electricity", "optics"] as Category[]
+          ["mechanics", "hydro", "aero", "electricity", "optics", "magnetism"] as Category[]
         ).map((c, i) => (
           <a key={c} href={`#/experiments?category=${c}`}>
             <span className={`discipline-icon ${c}`}>
@@ -308,7 +311,7 @@ function Catalogue() {
       <div className="catalog-tools">
         <FilterPanel>
           <div className="filters" role="group" aria-label={t.catalog}>
-            {["all", "mechanics", "hydro", "aero", "electricity", "optics"].map(
+            {["all", "mechanics", "hydro", "aero", "electricity", "optics", "magnetism"].map(
               (c) => (
                 <button
                   key={c}

@@ -1,5 +1,5 @@
 export const catalogueIds = [
-  1, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 18,
+  1, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 18, 19, 20, 21,
 ] as const;
 export function canonicalExperiment(id: number) {
   return id === 2 || id === 5 ? 1 : id === 14 ? 13 : id === 16 ? 15 : id;

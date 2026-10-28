@@ -1,7 +1,7 @@
 import {catalogueIds} from "./routes";
 import {extensionDictionaries} from "../i18n/extension";
 ﻿import type { Lang } from "../i18n";
-export type Category = "mechanics" | "hydro" | "aero" | "electricity" | "optics";
+export type Category = "mechanics" | "hydro" | "aero" | "electricity" | "optics" | "magnetism";
 export const titles: Record<Lang, string[]> = {
   kk: [
     "Бірқалыпты қозғалыс",
@@ -152,7 +152,7 @@ export const explanations: Record<Lang, string[]> = {
     "Lift direction is illustrated through flow deflection. Large angles show illustrative separation. Particles do not have to reach the trailing edge at the same time.",
   ],
 };
-export const experiments = catalogueIds.map(id=>({id,category:(id<=10?'mechanics':id<=12?'hydro':id===13?'aero':id<=16?'electricity':'optics') as Category}));
+export const experiments = catalogueIds.map(id=>({id,category:(id<=10?'mechanics':id<=12?'hydro':id===13?'aero':id<=16?'electricity':id<=18?'optics':'magnetism') as Category}));
 export const formulas = [
   "x = x₀ + vt",
   "v = v₀ + at;  x = x₀ + v₀t + ½at²",
@@ -220,4 +220,4 @@ export const dragInstructions: Record<Lang, string[]> = {
   ],
 };
 
-for(const lang of ['kk','ru','en'] as const){const ext=extensionDictionaries[lang];titles[lang][0]=ext.common.motion;titles[lang][12]=ext.common.tunnel;descriptions[lang][0]=ext.common.modeReset;descriptions[lang][12]=ext.common.modeReset;for(const id of [15,17,18] as const){const d=ext.experiments[id];titles[lang][id-1]=d.title;descriptions[lang][id-1]=d.goal;explanations[lang][id-1]=d.explanation;dragInstructions[lang][id-1]=d.guide}}
+for(const lang of ['kk','ru','en'] as const){const ext=extensionDictionaries[lang];titles[lang][0]=ext.common.motion;titles[lang][12]=ext.common.tunnel;descriptions[lang][0]=ext.common.modeReset;descriptions[lang][12]=ext.common.modeReset;for(const id of [15,17,18,19,20,21] as const){const d=ext.experiments[id];titles[lang][id-1]=d.title;descriptions[lang][id-1]=d.goal;explanations[lang][id-1]=d.explanation;dragInstructions[lang][id-1]=d.guide}}

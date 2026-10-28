@@ -14,7 +14,7 @@ export function StudyShell({
   formula: string;
 }) {
   const { t, lang } = useI18n(),
-    d = useExtension().experiments[id];
+    extension = useExtension(), d = extension.experiments[id];
   return (
     <main className="lab-page extended-lab">
       <a className="back" href="#/experiments">
@@ -23,9 +23,9 @@ export function StudyShell({
       <div className="lab-heading">
         <div>
           <span className="eyebrow">
-            {id < 17
-              ? useExtension().common.electricity
-              : useExtension().common.optics}
+            {id >= 19 ? extension.common.magnetism : id < 17
+              ? extension.common.electricity
+              : extension.common.optics}
           </span>
           <h1>{d.title}</h1>
           <p>{d.goal}</p>
@@ -53,7 +53,7 @@ export function StudyShell({
       <section className="next-lab">
         <h2>{t.relatedExperiments}</h2>
         <div className="related-experiment-links">
-          {(id < 17
+          {(id >= 19 ? [19,20,21,15].filter(other=>other!==id).slice(0,3) : id < 17
             ? [10, 17, 18]
             : [id === 17 ? 18 : 17, 4, 15]
           ).map((other) => (
@@ -119,11 +119,13 @@ export function Plot({
   label,
   xLabel,
   unit,
+  marker,
 }: {
   points: readonly [number, number][];
   label: string;
   xLabel: string;
   unit: string;
+  marker?: [number,number];
 }) {
   const { common: m } = useExtension();
   const minX = Math.min(0, ...points.map((p) => p[0])),
@@ -140,6 +142,7 @@ export function Plot({
       ) : (
         <svg viewBox="0 0 600 190" role="img" aria-label={label}>
           <path d="M50 15V145H575" stroke="var(--scene-edge)" fill="none" />
+          {minY < 0 && maxY > 0 && <path d={`M50 ${Y(0)}H575`} stroke="var(--scene-edge)" strokeDasharray="4 4" fill="none"/>}
           <polyline
             data-points={points.length}
             points={points.map(([x, y]) => X(x) + "," + Y(y)).join(" ")}
@@ -158,6 +161,7 @@ export function Plot({
                 fill="var(--scene-blue)"
               />
             ))}
+          {marker && <circle data-current-marker="true" cx={X(marker[0])} cy={Y(marker[1])} r="5" fill="var(--scene-blue)"/>}
           <text x="5" y="20">
             {maxY.toPrecision(3)} {unit}
           </text>

@@ -323,4 +323,5 @@ electricity:"Electric circuits",optics:"Geometrical optics",
   airDirection: "Airflow direction",
   wakeLabel: "Turbulent wake behind the body",
   wakeNote: "Arrows show airflow direction; short streaks show recent particle paths. The wake has a lower mean speed and swirling mixing that weakens downstream. Tint does not indicate pollution or smoke. This is a qualitative learning model.",
+  magnetism: "Magnetism",
 };
