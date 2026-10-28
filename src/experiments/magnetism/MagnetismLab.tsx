@@ -92,8 +92,8 @@ export default function MagnetismLab({ id }: {
         number
     ][]>(() => Array.from({ length: 121 }, (_, i) => [i * 3, generator(i * 3 * Math.PI / 180, sim.p).emf]), [sim.p.turns, sim.p.field, sim.p.omega, sim.p.polarity, sim.p.resistance]);
     const curve = id === 21 ? theory : sim.history;
-    return <StudyShell id={id} formula={id === 19 ? 'B ≈ μ₀NI/L' : id === 20 ? 'ε = −N·dΦ/dt; I = ε/R; P = ε²/R; Wmech = Eload' : 'Φ = BA·cos θ; ε = NBAω·sin θ; I = ε/R'}>
-  <p className="model-note">{m.manualGuide}</p>
+    return <StudyShell id={id} formula={id === 19 ? 'B ≈ μ₀NI/L' : id === 20 ? 'ε = −N·dΦ/dt; I = ε/R; P = ε²/R; Wmech = Eload' : 'Φ = BA·cos θ; ε = NBAω·sin θ; I = ε/R'} notes={<><p>{m.manualGuide}</p><p>{id===19?m.fieldGuide:m.energyGuide}</p><p>{id===19?m.fieldLimits:m.apparatusNote}</p>{id!==19&&<p>{id===20?m.inductionLampNote:m.generatorLampNote} {m.lampIndicatorNote}</p>}{id===21&&<><p>{m.angleConvention}</p><p>{m.rotorCaption}</p></>}<p>{m.resetNote}</p></>}>
+
   {error ? <div role="alert" className="notice">{t.error}<button onClick={() => location.reload()}>{t.retry}</button></div> : <>
   <div className="science-grid magnetic-grid">
    <section className="scene-panel magnetic-scene">
@@ -122,9 +122,9 @@ export default function MagnetismLab({ id }: {
                 const sign = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 1;
                 action(() => sim.move(id === 21 ? sim.angle + sign * 5 : sim.x + ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') ? sign * .02 : 0), id === 19 ? sim.y + ((e.key === 'ArrowUp' || e.key === 'ArrowDown') ? sign * .02 : 0) : 0));
             }}/>
-    <p className="magnetic-caption">{id === 19 ? m.fieldGuide : m.energyGuide}</p>
+
     {id !== 19 && <div className={"lamp-status induction-lamp-status "+(lampState(sim.power,.002).on?'is-on':'is-off')} data-lamp-state={lampState(sim.power,.002).on?'on':'off'}>{m.lamp}: {lampState(sim.power,.002).on?'◉ '+m.lampOn:'○ '+m.lampOff}</div>}
-    {id === 21 && <p className="rotor-caption">{m.rotorCaption}</p>}
+
     {!!entries.length && <div className="reading-grid magnetic-readings">{entries.map(([label, value, unit]) => <div className="reading" key={label}><span>{label}</span><strong data-measure={label}>{value.toFixed(4)} <small>{unit}</small></strong></div>)}</div>}
    </section>
    <aside className="controls-panel magnetic-controls">
@@ -147,13 +147,10 @@ export default function MagnetismLab({ id }: {
     {id !== 19 && <div><p className="timer">t = {sim.engine.s.t.toFixed(2)} s</p><p className="control-help">{sim.engine.running ? (sim.automatic ? m.autoMotion : m.manualMotion) : t.ready}</p></div>}
    </aside>
   </div>
-  {id === 19 ? <p className="model-note">{m.fieldLimits}</p> : <>
-   <p className="model-note">{m.apparatusNote}</p>
-   <p className="model-note">{id === 20 ? m.inductionLampNote : m.generatorLampNote} {m.lampIndicatorNote}</p>
-   {id === 21 && <p className="model-note">{m.angleConvention}</p>}
+  {id !== 19 && <>
    <Plot points={curve} label={id === 21 ? m.emfAngle : m.emfTime} xLabel={id === 21 ? '°' : m.seconds} unit="V" marker={id === 21 && sim.engine.running && sim.automatic ? [sim.angle, generator(sim.angle * Math.PI / 180, sim.p).emf] : undefined}/>
   </>}
-  <p className="model-note">{m.resetNote}</p>
+
   </>}
  </StudyShell>;
 }

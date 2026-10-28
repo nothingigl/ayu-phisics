@@ -1,3 +1,6 @@
+import {useCompact} from "../i18n/compact";
+import {ActionGuide} from "../components/VisualGuide";
+import {Accordion} from "../components/Accordion";
 import { normalizeRoute, experimentRoute } from "../experiments/routes";
 import {
   Component,
@@ -140,7 +143,7 @@ function Card({ id }: { id: number }) {
         <div className="card-content">
           <span className={`category ${e.category}`}>{t[e.category]}</span>
           <h3>{shortTitles[lang][id - 1]}</h3>
-          <p>{descriptions[lang][id - 1]}</p>
+
           <span className="card-link">
             {t.openCard}
             <span>↗</span>
@@ -152,6 +155,7 @@ function Card({ id }: { id: number }) {
   );
 }
 function Home() {
+  const c=useCompact();
   const { t, lang } = useI18n();
   const { last, lastMode } = useLearning();
   return (
@@ -173,7 +177,7 @@ function Home() {
               </span>
             ))}
           </h1>
-          <p>{t.intro}</p>
+          <p>{c.heroIntro}</p>
           <div className="hero-actions">
             <a className="button primary" href="#/experiments">
               {t.begin}
@@ -239,7 +243,7 @@ function Home() {
         <div className="section-heading">
           <div>
             <h2>{t.featured}</h2>
-            <p>{t.featuredSub}</p>
+
           </div>
           <a className="text-link" href="#/experiments">
             {t.explore} →
@@ -252,18 +256,7 @@ function Home() {
         </div>
       </section>
       <FeaturedProjects />
-      <section className="how">
-        <h2>{t.how}</h2>
-        <div>
-          {[1, 2, 3].map((n) => (
-            <article key={n}>
-              <span>0{n}</span>
-              <h3>{t[`step${n}` as "step1"]}</h3>
-              <p>{t[`step${n}d` as "step1d"]}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <section className="how"><ActionGuide/></section>
     </main>
   );
 }
@@ -307,7 +300,7 @@ function Catalogue() {
       <div className="catalog-heading">
         <span className="eyebrow">PhysicsMind / {t.lab}</span>
         <h1>{t.catalog}</h1>
-        <p>{t.catalogIntro}</p>
+
       </div>
       <div className="catalog-tools">
         <FilterPanel>
@@ -381,17 +374,16 @@ function Catalogue() {
   );
 }
 function About() {
+  const c=useCompact();
   const { t } = useI18n();
   return (
     <main className="about-page">
       <span className="eyebrow">PhysicsMind</span>
       <h1>{t.about}</h1>
-      <p className="lead">{t.aboutText}</p>
+      <p className="lead">{c.aboutIntro}</p>
+      <ActionGuide/>
       <Illustration id={9} />
-      <section>
-        <h2>{t.limits}</h2>
-        <p>{t.limitsText}</p>
-      </section>
+      <Accordion title={t.limits}><p>{t.aboutText}</p><p>{t.limitsText}</p></Accordion>
       <a className="button primary" href="#/experiments">
         {t.open} ↗
       </a>

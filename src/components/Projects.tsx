@@ -1,3 +1,6 @@
+import {useCompact} from "../i18n/compact";
+import {Accordion} from "./Accordion";
+import {ProjectFlow} from "./VisualGuide";
 import { FilterPanel } from "./FilterPanel";
 import { Icon } from "./Icon";
 import { useI18n } from "../i18n";
@@ -18,7 +21,7 @@ function ProjectCard({ project, query = "" }: { project: Project; query?: string
   return <article className="project-card">
     {project.photo && <img className="project-card-photo" src={project.photo.thumbnail} alt={text.photoAlt || text.title} width={600} height={450} loading="lazy" decoding="async" />}
     <div className="project-card-top"><ProjectIcon category={project.category} /><span className="category">{m[project.category]}</span></div>
-    <h3>{text.title}</h3><p>{text.intro}</p>
+    <h3>{text.title}</h3>
     <div className="project-badges"><span>{m[project.difficulty]}</span><span>{m[project.status]}</span></div>
     <a className="button" href={`#/project/${project.id}${query ? `?${query}` : ""}`}>{m.details}<span aria-hidden="true">↗</span><span className="sr-only">: {text.title}</span></a>
   </article>;
@@ -44,7 +47,7 @@ export function ProjectCatalogue({ route }: { route: string }) {
     window.dispatchEvent(new Event("projectfilterschange"));
   }
   return <main className="catalogue projects-page">
-    <div className="catalog-heading"><span className="eyebrow">PhysicsMind</span><h1>{m.projects}</h1><p>{m.intro}</p></div>
+    <div className="catalog-heading"><span className="eyebrow">PhysicsMind</span><h1>{m.projects}</h1></div>
     <div className="catalog-tools project-tools"><FilterPanel><div className="filters" role="group" aria-label={m.projects}>
       {(["all", ...projectCategories] as const).map(c => <button key={c} aria-pressed={category === c} className={category === c ? "active" : ""} onClick={() => update("category", c)}>{m[c]}</button>)}
     </div></FilterPanel><label className="search"><span aria-hidden="true"><Icon name="search" /></span><input type="search" value={search} onChange={e => update("q", e.target.value)} aria-label={m.search} placeholder={m.search} /></label></div>
@@ -54,31 +57,39 @@ export function ProjectCatalogue({ route }: { route: string }) {
   </main>;
 }
 export function ProjectDetail({ route }: { route: string }) {
+  const c=useCompact();
   const { lang } = useI18n(), m = projectMessages[lang];
   const id = route.split("?")[0].split("/")[2];
   const p = projects.find(p => p.id === id);
   if (!p) return <main className="empty"><h1>{m.notFound}</h1><a className="button" href={catalogLink(route)}>{m.back}</a></main>;
   const text = p.translations[lang];
-  const sections = ["problem", "goal", "steps", "connection", "tools", "phases", "verification", "expected", "limits", "safety"] as const;
+  const sections = ["problem", "steps", "connection", "tools", "phases", "verification", "expected", "limits", "safety"] as const;
   return <main className="project-detail">
     <a className="back" href={catalogLink(route)}>← {m.back}</a>
     <header className="project-heading"><ProjectIcon category={p.category} /><div><span className="category">{m[p.category]}</span><h1>{text.title}</h1><div className="project-badges"><span>{m[p.difficulty]}</span><span>{m[p.status]}</span></div></div></header>
     <div className={p.photo ? "project-overview" : undefined}>
       <div>
-        <p className="project-intro">{text.intro}</p>
-        {p.status === "idea" && <p className="project-notice">{m.ideaNote}</p>}
-        {p.status === "prototype" && <p className="project-notice">{m.prototypeNote}</p>}
+        <p className="project-intro">{text.goal}</p>
+        {p.status === "idea" && <p className="project-notice">{c.idea}</p>}
+        {p.status === "prototype" && <p className="project-notice">{c.prototype}</p>}
       </div>
       {p.photo && <figure className="project-photo">
         <img src={p.photo.src} alt={text.photoAlt || text.title} width={p.photo.width} height={p.photo.height} decoding="async" />
-        <figcaption>{m.photoCaption}</figcaption>
+        <figcaption className="sr-only">{m.photoCaption}</figcaption>
       </figure>}
     </div>
+    <ProjectFlow id={p.id}/>
+    <Accordion title={c.projectDetails} className="project-full-details">
+    <p>{text.intro}</p>
+    {p.status === "prototype" && <p>{m.prototypeNote}</p>}
+    {p.status === "idea" && <p>{m.ideaNote}</p>}
+    <section className="project-section"><h2>{m.goal}</h2><p>{text.goal}</p></section>
     <div className="project-sections">{sections.map(key => {
       const value = text[key];
       if (!value) return null;
       return <section key={key} className={`project-section project-section-${key}`}><h2>{m[key]}</h2>{Array.isArray(value) ? key === "tools" ? <ul>{value.map(v => <li key={v}>{v}</li>)}</ul> : <ol>{value.map(v => <li key={v}>{v}</li>)}</ol> : <p>{value}</p>}</section>;
     })}</div>
+    </Accordion>
     {p.relatedExperiments.length > 0 && <section className="project-related"><h2>{m.related}</h2><div className="project-related-links">{p.relatedExperiments.map(id => <a className="button" href={`#/experiment/${id}`} key={id}>{titles[lang][id - 1]} ↗</a>)}</div></section>}
     {p.action === "experiments" && <a className="button primary" href="#/experiments">{m.openLab} ↗</a>}
     <div className="project-return"><a className="button" href={catalogLink(route)}>← {m.back}</a></div>

@@ -1,3 +1,4 @@
+import {compactDictionaries} from '../src/i18n/compact';
 ﻿import {test,expect} from '@playwright/test';
 import {photoProjects} from '../src/projects/photo-projects';
 import {projects} from '../src/projects/catalog';
@@ -15,7 +16,7 @@ test('five photographed prototypes retain earlier projects and render compact mu
    await page.goto('/#/project/'+project.id);
    await page.getByRole('combobox',{name:'Тіл / Язык / Language'}).selectOption(lang);
    await expect(page.locator('h1')).toHaveText(project.translations[lang].title);
-   await expect(page.locator('.project-notice')).toHaveText(projectMessages[lang].prototypeNote);
+   await expect(page.locator('.project-notice')).toHaveText(compactDictionaries[lang].prototype);
    const image=page.locator('.project-photo img');await expect(image).toHaveAttribute('alt',project.translations[lang].photoAlt!);
    await expect.poll(()=>image.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1200)).toBe(true);
    const transparent = await image.evaluate((el:HTMLImageElement)=>{

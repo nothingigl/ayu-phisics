@@ -88,16 +88,17 @@ test("mobile filters and progressive explanations support keyboard and expanded 
   await filter.focus(); await page.keyboard.press("Enter");
   await expect(filter).toHaveAttribute("aria-expanded", "true");
   await page.locator(".filters").getByRole("button", { name: /Механика/ }).click();
-  await expect(page.locator(".experiment-card")).toHaveCount(8);
+  await expect(page.locator(".experiment-card")).toHaveCount(9);
   await page.goto("/#/experiment/7");
   await expect(page.locator(".scene-instruction")).toBeVisible();
   await expect(page.locator(".model-note")).toBeVisible();
   for (const selector of [".explanation", ".formula-details", ".application-details"]) {
-    const summary = page.locator(`${selector} > summary`);
+    const details=page.locator(selector).first();
+    const summary = details.locator(":scope > summary");
     await expect(summary).toHaveAttribute("aria-expanded", "false");
     await summary.focus(); await page.keyboard.press("Enter");
     await expect(summary).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator(`${selector} > .accordion-content`)).toBeVisible();
+    await expect(details.locator(":scope > .accordion-content")).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(summary).toHaveAttribute("aria-expanded", "false");
   }

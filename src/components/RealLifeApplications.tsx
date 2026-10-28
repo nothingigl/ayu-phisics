@@ -1,3 +1,4 @@
+import {useCompact} from "../i18n/compact";
 import { Accordion } from "./Accordion";
 ﻿import { useI18n } from "../i18n";
 import { applicationKeys, hasApplications } from "../i18n/applicationKeys";
@@ -12,6 +13,7 @@ export function RealLifeApplications({
   experimentId: number;
 }) {
   const { t } = useI18n();
+  const c=useCompact();
   if (!hasApplications(experimentId)) return null;
   const content = applicationKeys(experimentId),
     photos = applicationPhotos[experimentId];
@@ -23,8 +25,7 @@ export function RealLifeApplications({
       data-experiment-id={experimentId}
     >
       <h2 id={headingId}>{t.applicationsHeading}</h2>
-      <p className="applications-intro">{t[content.intro]}</p>
-      <Accordion title={t.examples} className="application-details">
+
       <div className="application-cards">
         {content.examples.map((example, index) => {
           const photo: ApplicationPhoto = photos[index];
@@ -47,7 +48,7 @@ export function RealLifeApplications({
                   decoding="async"
                 />
               </div>
-              <p>{t[example.text]}</p>
+              <Accordion title={c.details} className="application-details"><p>{t[example.text]}</p></Accordion>
             </article>
           );
         })}
@@ -73,7 +74,6 @@ export function RealLifeApplications({
             </li>
           ))}
         </ul>
-      </Accordion>
       </Accordion>
     </section>
   );

@@ -42,7 +42,7 @@ test('moving wake, localized direction labels and pause/theme/reset at 360 and 1
             }
             for (const lang of ['kk', 'ru', 'en'] as const) {
                 await page.getByRole('combobox', { name: 'Тіл / Язык / Language' }).selectOption(lang);
-                await expect(page.locator('.aero-flow-note')).toHaveText(dictionaries[lang].wakeNote);
+                await expect(page.locator('.explanation')).toContainText(dictionaries[lang].wakeNote);
                 await expect(page.locator('.timer')).toHaveText(time);
                 await expect(canvas).toHaveAttribute('data-last-wake', paused!);
             }

@@ -1,3 +1,5 @@
+import {ActionGuide,ConceptDiagram,ModelChip} from "./VisualGuide";
+import {useCompact} from "../i18n/compact";
 import type { ReactNode } from "react";
 import { useI18n } from "../i18n";
 import { useExtension, type NewExperimentId } from "../i18n/extension";
@@ -8,11 +10,14 @@ export function StudyShell({
   id,
   children,
   formula,
+  notes,
 }: {
   id: NewExperimentId;
   children: ReactNode;
   formula: string;
+  notes?: ReactNode;
 }) {
+  const c=useCompact();
   const { t, lang } = useI18n(),
     extension = useExtension(), d = extension.experiments[id];
   return (
@@ -28,24 +33,28 @@ export function StudyShell({
               : extension.common.optics}
           </span>
           <h1>{d.title}</h1>
-          <p>{d.goal}</p>
+
         </div>
         <FavoriteButton id={id} />
       </div>
-      <p className="scene-instruction">{d.guide}</p>
+      <ActionGuide id={id}/>
+      <ModelChip id={id}/>
       {children}
+      <ConceptDiagram id={id}/>
       <Accordion title={t.howItWorks} className="explanation">
+        <p>{d.guide}</p>
         <p>{d.explanation}</p>
+        {notes}
         <div className="formula">{formula}</div>
       </Accordion>
       <section className="applications" data-experiment-id={id}>
         <h2>{t.applicationsHeading}</h2>
-        <p>{d.goal}</p>
+
         <div className="application-cards">
           {d.applications.map((example) => (
             <article className="application-card" key={example.title}>
               <h3>{example.title}</h3>
-              <p>{example.text}</p>
+              <Accordion title={c.details}><p>{example.text}</p></Accordion>
             </article>
           ))}
         </div>

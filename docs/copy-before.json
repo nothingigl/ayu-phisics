@@ -1,0 +1,122 @@
+[
+  {
+    "route": "/",
+    "words": 227,
+    "height": 2288
+  },
+  {
+    "route": "/experiments",
+    "words": 305,
+    "height": 3003
+  },
+  {
+    "route": "/projects",
+    "words": 318,
+    "height": 3006
+  },
+  {
+    "route": "/about",
+    "words": 56,
+    "height": 1027
+  },
+  {
+    "route": "/project/sensor-gripper-robot",
+    "words": 238,
+    "height": 2150
+  },
+  {
+    "route": "/project/mini-wind-tunnel",
+    "words": 242,
+    "height": 2046
+  },
+  {
+    "route": "/experiment/1",
+    "words": 157,
+    "height": 2014
+  },
+  {
+    "route": "/experiment/3",
+    "words": 132,
+    "height": 1885
+  },
+  {
+    "route": "/experiment/4",
+    "words": 155,
+    "height": 1856
+  },
+  {
+    "route": "/experiment/6",
+    "words": 161,
+    "height": 1955
+  },
+  {
+    "route": "/experiment/7",
+    "words": 184,
+    "height": 2081
+  },
+  {
+    "route": "/experiment/8",
+    "words": 137,
+    "height": 1885
+  },
+  {
+    "route": "/experiment/9",
+    "words": 163,
+    "height": 1986
+  },
+  {
+    "route": "/experiment/10",
+    "words": 152,
+    "height": 2014
+  },
+  {
+    "route": "/experiment/11",
+    "words": 149,
+    "height": 1809
+  },
+  {
+    "route": "/experiment/12",
+    "words": 161,
+    "height": 1809
+  },
+  {
+    "route": "/experiment/13",
+    "words": 190,
+    "height": 1997
+  },
+  {
+    "route": "/experiment/15",
+    "words": 310,
+    "height": 2624
+  },
+  {
+    "route": "/experiment/17",
+    "words": 203,
+    "height": 1793
+  },
+  {
+    "route": "/experiment/18",
+    "words": 200,
+    "height": 1822
+  },
+  {
+    "route": "/experiment/19",
+    "words": 186,
+    "height": 1884
+  },
+  {
+    "route": "/experiment/20",
+    "words": 317,
+    "height": 2678
+  },
+  {
+    "route": "/experiment/21",
+    "words": 344,
+    "height": 2794
+  },
+  {
+    "route": "/experiment/22",
+    "words": 299,
+    "height": 2201
+  }
+]

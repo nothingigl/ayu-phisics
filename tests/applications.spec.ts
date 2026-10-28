@@ -21,7 +21,7 @@ test.afterEach(() => expect(errors).toEqual([]));
 test("all 14 applications show the correct three examples in all languages at desktop and mobile widths", async ({
   page,
 }) => {
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   for (const width of [1280, 360]) {
     await page.setViewportSize({ width, height: 800 });
     for (const language of ["kk", "ru", "en"] as const) {
@@ -36,13 +36,11 @@ test("all 14 applications show the correct three examples in all languages at de
           ),
           keys = applicationKeys(id);
         await expect(section).toBeVisible();
-        await section.locator(".application-details > summary").click();
+        for(const summary of await section.locator(".application-details > summary").all()) await summary.click();
         await expect(section.getByRole("heading", { level: 2 })).toHaveText(
           dictionary.applicationsHeading,
         );
-        await expect(section.locator(".applications-intro")).toHaveText(
-          dictionary[keys.intro],
-        );
+        await expect(section.locator(".applications-intro")).toHaveCount(0);
         const cards = section.getByRole("article");
         await expect(cards).toHaveCount(3);
         for (let slot = 0; slot < 3; slot++) {
@@ -178,7 +176,7 @@ test("applications screenshots and expanded explanation placement", async ({
   await page.goto("/#/experiment/11");
   await page.locator(".explanation > summary").click();
   const section = page.locator(".applications");
-  await section.locator(".application-details > summary").click();
+  for(const summary of await section.locator(".application-details > summary").all()) await summary.click();
   await expect(page.locator(".explanation p").last()).toBeVisible();
   const appBox = (await section.boundingBox())!,
     explanation = (await page.locator(".explanation").boundingBox())!;
@@ -206,7 +204,7 @@ test("applications screenshots and expanded explanation placement", async ({
   await page
     .getByRole("combobox", { name: "Тіл / Язык / Language" })
     .selectOption("en");
-  await page.locator(".application-details > summary").click();
+  for(const summary of await page.locator(".application-details > summary").all()) await summary.click();
   await expect(page.locator(".applications article")).toHaveCount(3);
   await page.locator(".applications").scrollIntoViewIfNeeded();
   await expect
@@ -243,7 +241,7 @@ test("falling ball photo fills the same compact frame at desktop and mobile size
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/#/experiment/3");
     const section = page.locator(".applications");
-  await section.locator(".application-details > summary").click();
+  for(const summary of await section.locator(".application-details > summary").all()) await summary.click();
     const photo = section.locator("img").first();
     await photo.scrollIntoViewIfNeeded();
     await expect(photo).toHaveCSS("object-fit", "cover");

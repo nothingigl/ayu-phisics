@@ -1,3 +1,4 @@
+import {useCompact} from "../../i18n/compact";
 import {lampState} from "../../rendering/lamp";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
@@ -8,6 +9,7 @@ import { preset, type Circuit, type Part } from "./presets";
 import { CircuitSimulation } from "./runtime";
 import { CircuitError, terminals, type Kind } from "./solver";
 export default function CircuitLab() {
+  const c=useCompact();
   const { t } = useI18n(),
     { common: m } = useExtension();
   const [circuit, setCircuit] = useState<Circuit>(() => preset(0)),
@@ -156,7 +158,7 @@ export default function CircuitLab() {
     });
   const result = sim.result;
   return (
-    <StudyShell id={15} formula="ΣI = 0; ΣU = 0; I = U/R; q = CU; I = C·dU/dt">
+    <StudyShell id={15} formula="ΣI = 0; ΣU = 0; I = U/R; q = CU; I = C·dU/dt" notes={<><p>{m.topologyReset}</p><p>{m.loadModel} {m.lampIndicatorNote}</p><p>{m.boardHint}</p><p>{m.currentNote}</p></>}>
       <div className="science-toolbar">
         <label>
           {m.preset}
@@ -214,8 +216,7 @@ export default function CircuitLab() {
         </button>
         <span className="timer">t = {sim.engine.s.t.toFixed(2)} s</span>
       </div>
-      <p className="notice">{m.topologyReset}</p>
-      <p className="model-note">{m.loadModel} {m.lampIndicatorNote}</p>
+      <p className="compact-hint">↺ {c.resetHint}</p>
       {error && (
         <p role="alert" className="notice">
           {m[error as "invalidCircuit"] || m.invalidCircuit}
@@ -256,7 +257,7 @@ export default function CircuitLab() {
           ? m[adding] + " · " + m.moveHint
           : placing
             ? m.moveHint
-            : m.boardHint}
+            : ""}
       </p>
       <div className="science-grid">
         <section>
@@ -332,7 +333,7 @@ export default function CircuitLab() {
               →
             </button>
           </div>
-          <p className="science-caption">{m.currentNote}</p>
+
         </section>
         <aside className="controls-panel">
           <label>

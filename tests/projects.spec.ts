@@ -23,6 +23,9 @@ for (const lang of ["kk", "ru", "en"] as Lang[]) {
       await page.locator(`.project-card a[href="#/project/${p.id}"]`).click();
       await expect(page.locator("h1")).toHaveText(p.translations[lang].title);
       await expect(page.locator(".project-badges")).toContainText(m[p.status]);
+      await expect(page.locator(".project-flow li")).toHaveCount(3);
+      await expect(page.locator(".project-full-details")).not.toHaveAttribute("open");
+      await page.locator(".project-full-details > summary").click();
       for (const key of ["problem", "goal", "steps", "connection", "tools", "phases", "verification", "expected", "limits"] as const)
         await expect(page.getByRole("heading", { name: m[key], exact: true })).toBeVisible();
       await expect(page.locator(".project-related a")).toHaveCount(p.relatedExperiments.length);

@@ -1,3 +1,4 @@
+import {useCompact} from "../../i18n/compact";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
 import { useExtension } from "../../i18n/extension";
@@ -6,6 +7,7 @@ import { StudyShell, NumberControl } from "../../components/StudyShell";
 import { drawOptics, type OpticalParams } from "./render";
 import { imageFor } from "./model";
 export default function OpticsLab({ id }: { id: 17 | 18 }) {
+  const c=useCompact();
   const { t, lang } = useI18n(),
     { common: m } = useExtension(),
     { theme } = useTheme(),
@@ -56,7 +58,7 @@ export default function OpticsLab({ id }: { id: 17 | 18 }) {
     ix !== null &&
     (Math.abs(ix) > 1.1 || Math.abs((result.m ?? 0) * p.height) > 0.58);
   return (
-    <StudyShell id={id} formula="1/f = 1/do + 1/di; m = −di/do">
+    <StudyShell id={id} formula="1/f = 1/do + 1/di; m = −di/do" notes={<><p>{m.rayLegend}</p><p>{m.signs}</p></>}>
       <div className="science-grid">
         <section className="scene-panel">
           <canvas
@@ -118,7 +120,7 @@ export default function OpticsLab({ id }: { id: 17 | 18 }) {
             </button>
             <button onClick={() => setP(initial)}>{t.reset}</button>
           </div>
-          <p className="science-caption">{m.rayLegend}</p>
+          <div className="ray-legend"><span><i/> {c.realRay}</span><span><i className="dashed"/> {c.virtualRay}</span></div>
         </section>
         <aside className="controls-panel">
           <label>
@@ -214,7 +216,7 @@ export default function OpticsLab({ id }: { id: 17 | 18 }) {
           </p>
         )}
       </section>
-      <p>{m.signs}</p>
+
     </StudyShell>
   );
 }

@@ -1,3 +1,4 @@
+import {ActionGuide,ConceptDiagram,ModelChip} from "./VisualGuide";
 import { useExtension } from "../i18n/extension";
 import { canonicalExperiment } from "../experiments/routes";
 import { useTheme } from "../app/Theme";
@@ -5,7 +6,6 @@ import { Accordion } from "./Accordion";
 import { FavoriteButton } from "./FavoriteButton";
 import {
   shortTitles,
-  summaries,
   relatedExperiments,
 } from "../experiments/reading";
 import { RealLifeApplications } from "./RealLifeApplications";
@@ -103,7 +103,7 @@ export default function Experiment({
             </a>
           ))}
         </div>
-        {[1, 13].includes(canonicalId) && <p>{m.modeReset}</p>}
+
       </div>
       <Lab key={id} model={model} />
     </>
@@ -359,7 +359,7 @@ function Lab({ model }: { model: Model }) {
             {t[cat]} / {String(id).padStart(2, "0")}
           </span>
           <h1>{titles[lang][canonicalExperiment(id) - 1]}</h1>
-          <p>{descriptions[lang][id - 1]}</p>
+
         </div>
         <div className="lab-actions">
           <FavoriteButton id={canonicalExperiment(id)} />
@@ -430,10 +430,7 @@ function Lab({ model }: { model: Model }) {
               <span className="timer">t = {s.t.toFixed(2)} s</span>
             </div>
           </div>
-          <p className="scene-instruction">
-            <strong>{t.drag}</strong> {dragInstructions[lang][id - 1]}
-          </p>
-          {id >= 13 && <p className="model-note aero-flow-note">{t.wakeNote}</p>}
+          <ActionGuide id={id}/>
           {hidden && (
             <p className="notice" role="status">
               {t.hidden}
@@ -472,7 +469,7 @@ function Lab({ model }: { model: Model }) {
         </section>
         <aside className="controls-panel">
           <span className="eyebrow">{t.parameters}</span>
-          <p className="control-help">{t.restartNote}</p>
+
           {([false, true] as const).map((isLive) => {
             const group = model.params.filter((def) => !!def.live === isLive);
             return group.length > 0 ? (
@@ -530,41 +527,22 @@ function Lab({ model }: { model: Model }) {
                         />
                       </>
                     )}
-                    <small>
-                      {def.live
-                        ? t.live
-                        : s.t > 0
-                          ? t.initial
-                          : `${def.min} – ${def.max} ${def.unit}`}
-                    </small>
+
                   </div>
                 ))}
               </fieldset>
             ) : null;
           })}
-          <div className="model-note">
-            {id >= 13
-              ? t.qualitative
-              : id >= 11
-                ? t.ideal
-                : id === 9
-                  ? t.smallAngle
-                  : id === 6
-                    ? t.staticFriction
-                    : [3, 4].includes(id)
-                      ? t.noAir
-                      : t.units}
-          </div>
+          <ModelChip id={id}/>
         </aside>
       </div>
-      <section className="lab-summary">
-        <h2>{t.quickSummary}</h2>
-        <p>{summaries[lang][id - 1]}</p>
-      </section>
+      <ConceptDiagram id={id}/>
       <div className="lab-notes">
         <Accordion className="drag-instruction" title={t.drag}>
           <div className="instruction-content">
+            <p>{dragInstructions[lang][id-1]}</p>
             <p>{t.dragHint}</p>
+            <p>{t.restartNote}</p>
             <small>{t.keyboard}</small>
           </div>
         </Accordion>
@@ -579,7 +557,7 @@ function Lab({ model }: { model: Model }) {
               <p>{t.densityNote}</p>
             </>
           )}
-          {id >= 13 && <p>{t.qualitative}</p>}
+          {id >= 13 && <><p>{t.qualitative}</p><p>{t.wakeNote}</p></>}
         </Accordion>
         {formulas[id - 1] && (
           <Accordion className="formula-details" title={t.formulaHeading}>
