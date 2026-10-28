@@ -9,10 +9,11 @@ test('bulb preset lights from actual current, rheostat dims it and open switch r
  await page.goto('/#/experiment/15');await page.getByRole('combobox',{name:m.preset,exact:true}).selectOption('5');
  for(const name of [m.lamp,m.heater,m.rheostat])await expect(page.getByRole('button',{name:'+ '+name,exact:true})).toBeVisible();
  const lamp=page.locator('.reading').filter({has:page.locator('span',{hasText:'L · '+m.lamp})});
- await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(lamp).toContainText('25%');
+ await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(lamp).toContainText('25%');await expect(lamp.locator('[data-lamp-state]')).toHaveAttribute('data-lamp-state','on');
+ const bulbPixel=()=>page.locator('.circuit-board canvas').evaluate(el=>{const c=el as HTMLCanvasElement,k=c.width/720;return Array.from(c.getContext('2d')!.getImageData(Math.round(550*k),Math.round(312*k),1,1).data).slice(0,3)});const onPixel=await bulbPixel();expect(onPixel[0]).toBeGreaterThan(240);expect(onPixel[2]).toBeLessThan(190);
  await page.getByRole('button',{name:'Кідірту',exact:true}).click();const heat=await lamp.locator('strong').last().innerText();await page.waitForTimeout(100);expect(await lamp.locator('strong').last().innerText()).toBe(heat);
  await page.getByRole('combobox',{name:m.selected,exact:true}).selectOption('R1');await page.getByRole('spinbutton',{name:m.value,exact:true}).fill('100');await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(lamp).toContainText('1%');
- await page.getByRole('button',{name:'Кідірту',exact:true}).click();await page.getByRole('combobox',{name:m.selected,exact:true}).selectOption('S');await page.getByRole('checkbox',{name:m.closed,exact:true}).uncheck();await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(lamp).toContainText('0%');await page.getByRole('button',{name:'Кідірту',exact:true}).click();
+ await page.getByRole('button',{name:'Кідірту',exact:true}).click();await page.getByRole('combobox',{name:m.selected,exact:true}).selectOption('S');await page.getByRole('checkbox',{name:m.closed,exact:true}).uncheck();await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(lamp).toContainText('0%');await expect(lamp.locator('[data-lamp-state]')).toHaveAttribute('data-lamp-state','off');expect(await bulbPixel()).not.toEqual(onPixel);await page.locator('.board-viewport').screenshot({path:info.outputPath('lamp-off.png')});await page.getByRole('button',{name:'Кідірту',exact:true}).click();
  await page.getByRole('checkbox',{name:m.closed,exact:true}).check();await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(lamp).toContainText('1%');await page.getByRole('button',{name:'Кідірту',exact:true}).click();
  await page.locator('.board-viewport').screenshot({path:info.outputPath('lamp-rheostat.png')});
  await page.getByRole('combobox',{name:m.preset,exact:true}).selectOption('6');await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(page.locator('.reading').filter({hasText:'H · '+m.heater})).toContainText('0.6666');
@@ -25,16 +26,26 @@ test('all new loads can be placed and wired using taps and accessible terminal b
  const r=await terms.nth(0).boundingBox();expect(r!.width).toBeGreaterThanOrEqual(44);expect(r!.height).toBeGreaterThanOrEqual(44);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
 });
-test('pulley model, manual drag, keyboard, mode reset and state retention',async({page})=>{
- await page.goto('/#/experiment/22');await page.getByRole('button',{name:m.movingPulley,exact:true}).click();await page.getByRole('spinbutton',{name:m.ropePull,exact:true}).fill('1');
- const reading=(name:string)=>page.locator('.reading').filter({has:page.locator('span',{hasText:name})});await expect(reading(m.liftHeight)).toContainText('0.50');await expect(reading(m.pullForce)).toContainText('49.05');
- const canvas=page.locator('canvas');await canvas.scrollIntoViewIfNeeded();const b=(await canvas.boundingBox())!;
- const view=pulleyViewport(b.width,b.height);const x=b.x+view.x+360*view.scale,y=b.y+view.y+235*view.scale;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y+27.5*view.scale,{steps:4});await page.mouse.up();await expect(page.getByRole('spinbutton',{name:m.ropePull,exact:true})).toHaveValue('1.5');
- await canvas.focus();await page.keyboard.press('ArrowDown');await expect(page.getByRole('spinbutton',{name:m.ropePull,exact:true})).toHaveValue('1.55');
- await page.locator('.pulley-start').click();await expect.poll(async()=>Number(await page.getByRole('spinbutton',{name:m.ropePull,exact:true}).inputValue())).toBeGreaterThan(1.56);await page.locator('.pulley-start').click();
+test('both pulley masses, dynamic balance, direct drag, pause and preserved state',async({page},info)=>{
+ await page.goto('/#/experiment/22');await page.getByRole('button',{name:m.movingPulley,exact:true}).click();
+ const left=page.getByRole('spinbutton',{name:m.leftMass,exact:true}),right=page.getByRole('spinbutton',{name:m.rightMass,exact:true}),position=page.getByRole('spinbutton',{name:m.leftPosition,exact:true});
+ const reading=(name:string)=>page.locator('.reading').filter({has:page.locator('span',{hasText:name})});
+ await left.fill('14');await expect(right).toHaveValue('7');await expect(reading(m.pulleyAcceleration)).toContainText('0.00');
+ await right.fill('9');await expect(left).toHaveValue('14');expect(Number((await reading(m.pulleyAcceleration).locator('strong').innerText()).split(' ')[0])).toBeGreaterThan(0);
+ await left.fill('10');await right.fill('7');await position.fill('0.2');await expect(reading(m.rightTravel)).toContainText('0.40');
+ const canvas=page.locator('canvas');await canvas.scrollIntoViewIfNeeded();const b=(await canvas.boundingBox())!,view=pulleyViewport(b.width,b.height);
+ const x=b.x+view.x+330*view.scale,y=b.y+view.y+(240+36+29)*view.scale;
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y+36*view.scale,{steps:4});await page.mouse.up();await expect(position).toHaveValue('0.4');
+ await canvas.focus();await page.keyboard.press('ArrowUp');await expect(position).toHaveValue('0.45');
+ await page.locator('.pulley-start').click();await expect.poll(async()=>Number(await position.inputValue())).toBeGreaterThan(.451);await page.locator('.pulley-start').click();
  const values=await page.locator('.pulley-readings strong').allTextContents(),time=await page.locator('.timer').innerText(),graph=await page.locator('.graph-panel polyline').getAttribute('points');
+ await page.locator('.pulley-scene').screenshot({path:info.outputPath('two-masses-moving.png')});
  await page.locator('.theme-toggle').click();await page.getByRole('combobox',{name:'Тіл / Язык / Language'}).selectOption('en');expect(await page.locator('.pulley-readings strong').allTextContents()).toEqual(values);expect(await page.locator('.timer').innerText()).toBe(time);expect(await page.locator('.graph-panel polyline').getAttribute('points')).toBe(graph);
  await page.getByRole('button',{name:extensionDictionaries.en.common.fixedPulley,exact:true}).click();await expect(page.locator('.timer')).toContainText('0.00');await expect(page.locator('.graph-panel polyline')).toHaveCount(0);
+ const en=extensionDictionaries.en.common;
+ await page.getByRole('spinbutton',{name:en.leftMass,exact:true}).fill('1');await page.getByRole('spinbutton',{name:en.rightMass,exact:true}).fill('50');await page.locator('.pulley-start').click();
+ await expect(page.locator('.pulley-start')).toBeDisabled();await expect(page.getByRole('spinbutton',{name:en.leftPosition,exact:true})).toHaveValue('0.8');
+ const ended=await page.locator('.timer').innerText();await page.waitForTimeout(120);await expect(page.locator('.timer')).toHaveText(ended);
 });
 test('pulley is translated, readable in both themes and touch-draggable on mobile',async({page,context},info)=>{
  test.setTimeout(90000);
@@ -44,6 +55,6 @@ test('pulley is translated, readable in both themes and touch-draggable on mobil
  }
  }
  await page.setViewportSize({width:360,height:900});await page.goto('/#/experiment/22');await page.getByRole('combobox',{name:'Тіл / Язык / Language'}).selectOption('kk');const canvas=page.locator('canvas');await canvas.scrollIntoViewIfNeeded();const b=(await canvas.boundingBox())!;
- const cdp=await context.newCDPSession(page);await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true});const view=pulleyViewport(b.width,b.height);const x=b.x+view.x+300*view.scale,y=b.y+view.y+180*view.scale,scroll=await page.evaluate(()=>scrollY);
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+55*view.scale}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});expect(Number(await page.getByRole('spinbutton',{name:m.ropePull,exact:true}).inputValue())).toBeCloseTo(1,2);expect(await page.evaluate(()=>scrollY)).toBe(scroll);await cdp.detach();
+ const cdp=await context.newCDPSession(page);await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true});const view=pulleyViewport(b.width,b.height);const x=b.x+view.x+310*view.scale,y=b.y+view.y+269*view.scale,scroll=await page.evaluate(()=>scrollY);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+27*view.scale}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});expect(Number(await page.getByRole('spinbutton',{name:m.leftPosition,exact:true}).inputValue())).toBeCloseTo(.3,2);expect(await page.evaluate(()=>scrollY)).toBe(scroll);await cdp.detach();
 });

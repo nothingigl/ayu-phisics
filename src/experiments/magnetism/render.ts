@@ -1,3 +1,5 @@
+import {drawLamp,lampState} from "../../rendering/lamp";
+import {rotorPoint,rotorNormal} from "./geometry";
 import { fieldVector } from './model';
 import type { MagneticSimulation } from './runtime';
 import type { ExtensionMessages } from '../../i18n/extension';
@@ -20,7 +22,7 @@ export class MagneticRenderer {
         this.background.width = this.canvas.width;
         this.background.height = this.canvas.height;
         const css = getComputedStyle(document.documentElement);
-        for (const key of ['bg', 'text', 'grid', 'edge', 'teal', 'warmInk', 'blue', 'flow', 'handle'])
+        for (const key of ['bg', 'fill', 'text', 'grid', 'edge', 'teal', 'warmInk', 'blue', 'flow', 'handle'])
             this.colors[key] = css.getPropertyValue('--scene-' + key).trim();
         const b = this.background.getContext('2d')!;
         b.fillStyle = this.colors.bg;
@@ -61,13 +63,6 @@ export class MagneticRenderer {
             const copper=c.createLinearGradient(cx-rx,cy-ry,cx+rx,cy+ry);copper.addColorStop(0,'#b6743f');copper.addColorStop(.25,'#e2a76e');copper.addColorStop(.55,'#855027');copper.addColorStop(.8,'#c98b51');copper.addColorStop(1,'#8f542e');
             c.strokeStyle=copper;c.lineWidth=Math.max(2,this.scale*.006);c.beginPath();c.ellipse(cx,cy,rx,ry,0,front?Math.PI/2:-Math.PI/2,front?Math.PI*1.5:Math.PI/2);c.stroke();
         }
-    }
-    meter(x:number,y:number,value:number){
-        const c=this.c,r=Math.max(16,.047*this.scale),cx=this.X(x),cy=this.Y(y);
-        c.fillStyle=this.colors.bg;c.strokeStyle=this.colors.edge;c.lineWidth=3;c.beginPath();c.arc(cx,cy,r,0,2*Math.PI);c.fill();c.stroke();
-        c.lineWidth=1;c.strokeStyle=this.colors.edge;
-        for(let i=0;i<=6;i++){const a=Math.PI+(i/6)*Math.PI;c.beginPath();c.moveTo(cx+Math.cos(a)*r*.68,cy+Math.sin(a)*r*.68);c.lineTo(cx+Math.cos(a)*r*.82,cy+Math.sin(a)*r*.82);c.stroke();}
-        const angle=-Math.PI/2+Math.max(-1,Math.min(1,value))*1.1;c.strokeStyle=this.colors.blue;c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(angle)*r*.66,cy+Math.sin(angle)*r*.66);c.stroke();c.fillStyle=this.colors.blue;c.beginPath();c.arc(cx,cy,2,0,2*Math.PI);c.fill();
     }
     apparatusBase(){
         const c=this.c;
@@ -116,10 +111,10 @@ export class MagneticRenderer {
             this.magnet(sim);
             this.coil(0,0,true);
             this.plate(-.12,-.16,.24,.025,this.colors.edge);
-            this.meter(.61,-.19,sim.emf*3);
+            drawLamp(c,this.X(.61),this.Y(-.21),Math.max(19,.055*this.scale),sim.power,this.colors,.002);
             this.text(m.coil+' · N = '+sim.p.turns,0,.23);
             this.text(sim.p.resistance+' Ω',.60,-.36);
-            this.text('I',.61,-.19-.025,'center',this.colors.blue);
+
             if(Math.abs(sim.current)>1e-6){
                 const sign=Math.sign(sim.current);
                 this.arrow(.29-sign*.065,-.30,sign*.13,0,this.colors.teal);
@@ -137,15 +132,29 @@ export class MagneticRenderer {
                 this.text(label,x,.015,'center','#fff');
             }
             for(const y of [-.12,0,.12])this.arrow(sim.p.polarity>0?-.5:.5,y,sim.p.polarity*.95,0);
-            // Vertical shaft and rotating frame in perspective. At zero angle the frame is edge-on.
-            this.line([[0,.29],[0,-.33]],this.colors.edge,7);
             const a=sim.angle*Math.PI/180;
-            const frame=[[-.21,-.16],[.21,-.16],[.21,.16],[-.21,.16],[-.21,-.16]];
-            for(let turn=0;turn<4;turn++){
-                const inset=1-turn*.05;
-                const points=frame.map(([u,v])=>[u*inset*Math.sin(a),v*inset+.20*u*Math.cos(a)]);
-                this.line(points,this.colors.warmInk,Math.max(1.5,this.scale*.006));
+            // Metal shaft, insulating rotor former and the same 3D rotation for all winding corners.
+            this.line([[0,.30],[0,-.33]],this.colors.edge,8);
+            const metal=c.createLinearGradient(this.X(-.025),0,this.X(.025),0);
+            metal.addColorStop(0,this.colors.edge);metal.addColorStop(.45,this.colors.handle);metal.addColorStop(1,this.colors.edge);
+            c.fillStyle=metal;c.fillRect(this.X(-.025),this.Y(.19),.05*this.scale,.38*this.scale);
+            const corners=[[-.02,-.16],[-.24,-.16],[-.24,.16],[.24,.16],[.24,-.16],[.02,-.16]];
+            const outline=corners.map(([u,y])=>rotorPoint(a,u,y));
+            c.beginPath();outline.forEach(([x,y],i)=>i?c.lineTo(this.X(x),this.Y(y)):c.moveTo(this.X(x),this.Y(y)));c.fillStyle=this.colors.handle;c.globalAlpha=.22;c.fill();c.globalAlpha=1;
+            for(let turn=0;turn<5;turn++){
+                const inset=1-turn*.045;
+                const points=corners.map(([u,y])=>rotorPoint(a,u*inset,y*inset));
+                this.line(points,turn%2?'#cd8b4d':this.colors.warmInk,Math.max(1.7,this.scale*.005));
             }
+            this.line([rotorPoint(a,-.02,-.16),[-.035,-.205],[0,-.235]],this.colors.warmInk,2);
+            this.line([rotorPoint(a,.02,-.16),[.035,-.245],[0,-.28]],this.colors.warmInk,2);
+            // A crank and shaft marking make rotation visible even when the winding is edge-on.
+            const tip=rotorNormal(a,.17);
+            this.line([[0,.30],[tip[0],.30+tip[1]]],this.colors.edge,5);
+            c.fillStyle=this.colors.warmInk;c.beginPath();c.arc(this.X(tip[0]),this.Y(.30+tip[1]),Math.max(4,.014*this.scale),0,Math.PI*2);c.fill();
+            const normal=rotorNormal(a);
+            this.arrow(0,0,normal[0],normal[1],this.colors.blue);
+            this.text('n',normal[0]*1.15,normal[1]*1.15,'center',this.colors.blue);
             // Two independent slip rings with brushes keep the alternating connection (not a split-ring commutator).
             for(const [y,x] of [[-.235,-.055],[-.28,.055]]){
                 c.strokeStyle=this.colors.warmInk;c.lineWidth=4;c.beginPath();c.ellipse(this.X(0),this.Y(y),.042*this.scale,.014*this.scale,0,0,2*Math.PI);c.stroke();
@@ -153,16 +162,21 @@ export class MagneticRenderer {
                 const wire = x < 0 ? [[x,y],[-.12,y],[-.12,-.19],[.55,-.19],[.55,-.21]] : [[x,y],[x,-.36],[.55,-.36],[.55,-.304]];
                 this.line(wire,this.colors.warmInk,2);
             }
-            this.plate(.25,-.344,.12,.032,this.colors.bg);
-            this.line([[.25,-.344],[.37,-.344],[.37,-.376],[.25,-.376],[.25,-.344]],this.colors.warmInk,2);
-            this.meter(.55,-.257,sim.emf*3);
+            drawLamp(c,this.X(.55),this.Y(-.257),Math.max(18,.047*this.scale),sim.power,this.colors,.002);
             this.text(m.loadLabel+' · '+sim.p.resistance+' Ω',.43,-.505);
-            this.arrow(0,0,.25*Math.cos(a),.25*Math.sin(a),this.colors.blue);
-            c.beginPath();c.arc(this.X(.25*Math.cos(a)),this.Y(.25*Math.sin(a)),6,0,2*Math.PI);c.fillStyle=this.colors.blue;c.fill();
-            this.text('n',.30*Math.cos(a),.30*Math.sin(a),'center',this.colors.blue);
+            // Blue knob is a manipulation aid, not the field normal or a physical rotor part.
+            c.setLineDash([3,6]);c.strokeStyle=this.colors.grid;c.lineWidth=1;c.beginPath();c.arc(this.X(0),this.Y(0),.29*this.scale,0,Math.PI*2);c.stroke();c.setLineDash([]);
+            c.beginPath();c.arc(this.X(.29*Math.cos(a)),this.Y(.29*Math.sin(a)),Math.max(6,.016*this.scale),0,2*Math.PI);c.fillStyle=this.colors.blue;c.fill();
+            this.text(m.rotor+' · N = '+sim.p.turns,0,.47);
             this.text('θ = '+sim.angle.toFixed(1)+'°',-.36,-.32);
             this.plate(-.06,.31,.12,.045,this.colors.edge);
             this.text(m.shaft,0,.37);
+        }
+        if(sim.id!==19){
+            const state=lampState(sim.power,.002);
+            this.canvas.dataset.lampState=state.on?'on':'off';
+            this.canvas.dataset.lampPower=state.power.toFixed(9);
+            this.canvas.dataset.rotorAngle=sim.angle.toFixed(3);
         }
         c.restore();
         c.fillStyle = this.colors.text;

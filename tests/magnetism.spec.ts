@@ -74,3 +74,29 @@ test('apparatus canvas survives a temporarily collapsed layout without changing 
   await expect(canvas).toBeVisible();expect(await page.locator('.magnetic-readings strong').allTextContents()).toEqual(before);
  }
 });
+
+
+test('coil bulb lights only while flux changes, then visibly goes dark',async({page},info)=>{
+ await page.goto('/#/experiment/20');const canvas=page.locator('canvas'),status=page.locator('.induction-lamp-status');
+ await expect(status).toHaveAttribute('data-lamp-state','off');
+ await page.getByRole('spinbutton',{name:m.magnetPosition,exact:true}).fill('0.4');
+ await expect(status).toHaveAttribute('data-lamp-state','on');await expect.poll(async()=>Number(await canvas.getAttribute('data-lamp-power'))).toBeGreaterThan(.00001);
+ await page.locator('.magnetic-scene').screenshot({path:info.outputPath('coil-lamp-on.png')});
+ await expect.poll(async()=>Number(await page.getByRole('spinbutton',{name:m.magnetPosition,exact:true}).inputValue())).toBeCloseTo(.4,3);
+ await expect(status).toHaveAttribute('data-lamp-state','off');await expect(canvas).toHaveAttribute('data-lamp-state','off');
+ await page.locator('.magnetic-scene').screenshot({path:info.outputPath('coil-lamp-off.png')});
+ await page.locator('.theme-toggle').click();await expect(status).toHaveAttribute('data-lamp-state','off');
+});
+
+test('generator winding rotates through four orientations without replacing the scene or physics',async({page},info)=>{
+ await page.goto('/#/experiment/21');const angle=page.getByRole('spinbutton',{name:m.frameAngle,exact:true}),canvas=page.locator('canvas');
+ const node=await canvas.elementHandle();
+ for(const target of [0,90,180,270]){
+  if(target)await angle.fill(String(target));await expect.poll(async()=>Number(await angle.inputValue())).toBe(target);
+  await expect(page.locator('.induction-lamp-status')).toHaveAttribute('data-lamp-state','off');
+  await canvas.screenshot({path:info.outputPath('generator-angle-'+target+'.png')});
+  expect(await node!.evaluate(el=>el.isConnected)).toBe(true);
+ }
+ await page.locator('.magnetic-transport .primary').click();await expect(page.locator('.induction-lamp-status')).toHaveAttribute('data-lamp-state','on');await expect(page.locator('[data-current-marker]')).toBeVisible();
+ await page.locator('.magnetic-transport .primary').click();await expect(page.locator('.induction-lamp-status')).toHaveAttribute('data-lamp-state','off');
+});

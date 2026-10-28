@@ -11,32 +11,53 @@ export const enPulley = {
     "potentialGain": "Potential energy gain",
     "advantage": "Mechanical advantage",
     "pullHandle": "Rope end",
-    "pulleyGuide": "Pull the rope end down or drag the load up. Use the number field or arrow keys as alternatives. Changing mass or system resets the experiment.",
-    "pulleyLimit": "Ideal slow, uniform lifting: the rope is inextensible; pulley mass and friction are neglected. Forces during acceleration and stopping are not calculated. A fixed pulley only redirects the force; two strands support the movable pulley. A smaller force requires a longer rope displacement: there is no energy gain.",
-    "pulleyGraph": "Lift height h(t)",
+    "pulleyGuide": "Drag either load. Adjust m₁ and m₂ separately, then press Start. The position field and arrow keys provide alternatives to dragging.",
+    "pulleyLimit": "An ideal rope and massless, frictionless pulleys. Two strands support the left load on the movable pulley: the right load travels twice as far. Balance occurs at m₁ = nm₂ (n = 1 or 2). Motion stops without bouncing at the travel limit; lost energy is shown separately.",
+    "pulleyGraph": "Left load displacement q(t)",
     "shaft": "Shaft",
     "brushes": "Brushes",
     "loadLabel": "Load",
-    "apparatusNote": "The dimensional view is a teaching illustration; the coil and frame calculations remain idealized. Contacts and supports are shown, but their losses are not calculated."
+    "apparatusNote": "The dimensional view is a teaching illustration; the coil and frame calculations remain idealized. Contacts and supports are shown, but their losses are not calculated.",
+    "leftMass": "Left load mass m₁",
+    "rightMass": "Right load mass m₂",
+    "leftPosition": "Initial left load position",
+    "pulleyAcceleration": "Left load acceleration (up +)",
+    "ropeTension": "Rope tension T",
+    "leftSupport": "Support force on left load nT",
+    "leftSpeed": "Left load velocity",
+    "rightTravel": "Right displacement (down +)",
+    "kineticLabel": "Kinetic energy",
+    "potentialChange": "Potential energy change",
+    "stopLoss": "Energy lost at the stop",
+    "massReset": "Changing mass, mode or starting position stops motion and clears time and history. Language and theme preserve state.",
+    "lampOn": "Lit",
+    "lampOff": "Off",
+    "lampIndicatorNote": "The lamp state follows calculated electrical power. Glow is deliberately boosted so small powers remain visible; this is not a photometric light-output model.",
+    "inductionLampNote": "The bulb is the resistive load on the coil. Power is P = ε²/R; illustrative brightness reaches 100% at 2 mW. This is a sensitive teaching indicator: an ordinary bulb may need much higher voltage and power. A stationary magnet does not light the bulb; at the coil centre flux is largest, but glow decreases as the rate of change approaches zero.",
+    "rotorCaption": "The shaft turns the winding → flux changes → alternating current flows in the load. The blue circular handle adjusts the angle.",
+    "rotationHandle": "Rotation angle handle",
+    "rotor": "Rotating winding",
+    "generatorLampNote": "The generator bulb is a resistive teaching indicator: P = ε²/R. Illustrative brightness reaches 100% at 2 mW; an ordinary bulb may require more power. Stopping the shaft turns it off. Current reverses each half turn, but the bulb responds to both directions.",
+    "pulleyStopped": "A load reached the travel stop. Reset or change the starting position. Stop contact forces are not calculated, so acceleration and tension are hidden after impact."
   },
   "experiments": {
     "22": {
-      "title": "Pulley systems: lifting a load",
-      "goal": "Compare fixed and movable pulleys: pulling force, rope displacement and lifting work.",
-      "guide": "Drag the rope end or the load. One strand supports the load with a fixed pulley; two strands support the movable pulley.",
-      "explanation": "For slow, uniform lifting, nF = mg and s = nh. A fixed pulley redirects the force; two supporting strands halve the force but double the rope displacement. An ideal frictionless system obeys Fs = mgh. Here n counts strands supporting the load, not simply all pulleys. Rope and pulley mass, friction, elasticity and acceleration are neglected. Work is measured from the initial level h = 0.",
+      "title": "Pulley system with two loads",
+      "goal": "Change the masses on both sides of the rope and explore the direction of motion and the pulley arrangement.",
+      "guide": "Drag either load. Adjust m₁ and m₂ separately, then press Start. The position field and arrow keys provide alternatives to dragging.",
+      "explanation": "With a fixed pulley the loads move equal distances in opposite directions. With a movable pulley n = 2 strands support the left load, while the right load travels twice as far. Taking upward left motion as positive gives nT − m₁g = m₁a₁ and m₂g − T = m₂na₁, so a₁ = (nm₂ − m₁)g/(m₁ + n²m₂). Tension is not simply either weight because both loads accelerate. Dragging selects a new starting state without adding velocity. Potential energy is measured relative to that state. At the travel stop, kinetic energy is recorded as stopping loss.",
       "applications": [
         {
-          "title": "Construction crane",
-          "text": "A tackle supports the load with several rope strands, reducing the required pulling force. Real cranes also account for pulley and rope weight and friction."
+          "title": "Elevator counterweight",
+          "text": "A counterweight balances part of the cabin and payload mass. This model has no drive or friction and only illustrates mass balance."
         },
         {
-          "title": "Manual lifting tackle",
-          "text": "A longer rope displacement trades for a shorter rise of a heavy load. The experiment illustrates this through s = nh."
+          "title": "Crane hoist",
+          "text": "Several rope strands jointly support a load on a movable pulley. The experiment compares support force and counterweight travel."
         },
         {
-          "title": "Flagpole",
-          "text": "A fixed pulley lets you pull down on the rope to lift a flag. Ideally it provides no force advantage."
+          "title": "Atwood machine",
+          "text": "Varying two masses lets students study gravitational acceleration of a coupled system. A real apparatus also has pulley inertia and friction."
         }
       ]
     }

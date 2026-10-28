@@ -1,3 +1,4 @@
+import {drawLamp,lampState} from "../../rendering/lamp";
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { useTheme } from "../../app/Theme";
 import { useExtension } from "../../i18n/extension";
@@ -121,12 +122,8 @@ export const Board = forwardRef<
         c.stroke();
         c.beginPath();
         if (p.kind === "lamp") {
-          const power = result ? Math.max(0,result.voltage[p.id]*result.current[p.id]) : 0;
-          const brightness = Math.min(1,power/3);
-          c.arc(0,0,26,0,Math.PI*2);
-          c.fillStyle = brightness > .005 ? `rgba(239,185,67,${.22+.65*brightness})` : colors.fill;
-          c.fill();c.stroke();c.beginPath();c.moveTo(-17,-17);c.lineTo(17,17);c.moveTo(-17,17);c.lineTo(17,-17);c.stroke();
-          if (brightness>.01) { c.save();c.globalAlpha=.35+.65*brightness; for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo(33*Math.cos(a),33*Math.sin(a));c.lineTo(40*Math.cos(a),40*Math.sin(a));c.stroke();}c.restore(); }
+          const power=result ? result.voltage[p.id]*result.current[p.id] : 0;
+          drawLamp(c,0,0,26,power,colors);
         } else if (p.kind === "heater") {
           c.rect(-28,-20,56,40);c.fill();c.stroke();c.beginPath();
           for(let i=0;i<=8;i++) { const x=-24+i*6,y=i===0||i===8?0:(i%2?12:-12);if(i===0)c.moveTo(x,y);else c.lineTo(x,y); } c.stroke();
@@ -168,6 +165,10 @@ export const Board = forwardRef<
         c.font = "13px system-ui";
         c.textAlign = "center";
         c.fillText(p.id + " · " + m[p.kind], p.x, p.y + 52);
+        if(p.kind === "lamp"){
+          const on=lampState(result ? result.voltage[p.id]*result.current[p.id] : 0).on;
+          c.font="bold 13px system-ui";c.fillStyle=colors.bg;c.fillRect(p.x-50,p.y+58,100,21);c.fillStyle=colors.text;c.fillText(on?m.lampOn:m.lampOff,p.x,p.y+73);
+        }
         c.fillText("+", ...point(p.id + ":a"));
         c.fillText("−", ...point(p.id + ":b"));
       }

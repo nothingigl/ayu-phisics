@@ -1,3 +1,4 @@
+import {lampState} from "../../rendering/lamp";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n';
 import { useExtension } from '../../i18n/extension';
@@ -122,6 +123,8 @@ export default function MagnetismLab({ id }: {
                 action(() => sim.move(id === 21 ? sim.angle + sign * 5 : sim.x + ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') ? sign * .02 : 0), id === 19 ? sim.y + ((e.key === 'ArrowUp' || e.key === 'ArrowDown') ? sign * .02 : 0) : 0));
             }}/>
     <p className="magnetic-caption">{id === 19 ? m.fieldGuide : m.energyGuide}</p>
+    {id !== 19 && <div className={"lamp-status induction-lamp-status "+(lampState(sim.power,.002).on?'is-on':'is-off')} data-lamp-state={lampState(sim.power,.002).on?'on':'off'}>{m.lamp}: {lampState(sim.power,.002).on?'◉ '+m.lampOn:'○ '+m.lampOff}</div>}
+    {id === 21 && <p className="rotor-caption">{m.rotorCaption}</p>}
     {!!entries.length && <div className="reading-grid magnetic-readings">{entries.map(([label, value, unit]) => <div className="reading" key={label}><span>{label}</span><strong data-measure={label}>{value.toFixed(4)} <small>{unit}</small></strong></div>)}</div>}
    </section>
    <aside className="controls-panel magnetic-controls">
@@ -134,7 +137,7 @@ export default function MagnetismLab({ id }: {
     {id === 20 && controls(m.travelSpeed, sim.p.speed, .05, .8, .05, 'm/s', value => set('speed', value))}
     {id === 21 && controls(m.angularSpeed, sim.p.omega, -180, 180, 5, '°/s', value => set('omega', value))}
     {id !== 19 && controls(m.fieldStrength, sim.p.field, .005, .2, .005, 'T', value => set('field', value))}
-    {id !== 19 && controls(m.loadResistance, sim.p.resistance, 1, 100, 1, 'Ω', value => set('resistance', value))}
+    {id !== 19 && controls(m.loadResistance + ' · ' + m.lamp, sim.p.resistance, 1, 100, 1, 'Ω', value => set('resistance', value))}
     {id === 21 && controls(m.frameAngle, Number(sim.angle.toFixed(1)), 0, 360, 1, '°', position)}
     {id === 19 ? (sim.p.electromagnetic && <p className="control-help">L = 0.24 m</p>) : <p className="control-help">A = 0.008 m²</p>}
     <div className="science-toolbar magnetic-transport">
@@ -146,6 +149,7 @@ export default function MagnetismLab({ id }: {
   </div>
   {id === 19 ? <p className="model-note">{m.fieldLimits}</p> : <>
    <p className="model-note">{m.apparatusNote}</p>
+   <p className="model-note">{id === 20 ? m.inductionLampNote : m.generatorLampNote} {m.lampIndicatorNote}</p>
    {id === 21 && <p className="model-note">{m.angleConvention}</p>}
    <Plot points={curve} label={id === 21 ? m.emfAngle : m.emfTime} xLabel={id === 21 ? '°' : m.seconds} unit="V" marker={id === 21 && sim.engine.running && sim.automatic ? [sim.angle, generator(sim.angle * Math.PI / 180, sim.p).emf] : undefined}/>
   </>}

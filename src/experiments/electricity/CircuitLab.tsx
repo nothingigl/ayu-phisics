@@ -1,3 +1,4 @@
+import {lampState} from "../../rendering/lamp";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
 import { useExtension } from "../../i18n/extension";
@@ -76,6 +77,7 @@ export default function CircuitLab() {
   const edit = (next: Circuit) => {
     sim.reset(next);
     setCircuit(next);
+    board.current?.draw(0,null);
     setError(null);
     setPending(null);
     setFrom("");
@@ -213,7 +215,7 @@ export default function CircuitLab() {
         <span className="timer">t = {sim.engine.s.t.toFixed(2)} s</span>
       </div>
       <p className="notice">{m.topologyReset}</p>
-      <p className="model-note">{m.loadModel}</p>
+      <p className="model-note">{m.loadModel} {m.lampIndicatorNote}</p>
       {error && (
         <p role="alert" className="notice">
           {m[error as "invalidCircuit"] || m.invalidCircuit}
@@ -532,6 +534,7 @@ export default function CircuitLab() {
                 {["lamp", "heater", "rheostat"].includes(p.kind) && <>
                   <strong>{m.power}: {result ? Math.max(0,result.voltage[p.id]*result.current[p.id]).toFixed(4) : "—"} W</strong>
                   <strong>{m.heatEnergy}: {(sim.heat[p.id] ?? 0).toFixed(4)} J</strong>
+                  {p.kind === "lamp" && <span className={"lamp-status "+(lampState(result ? result.voltage[p.id]*result.current[p.id] : 0).on?"is-on":"is-off")} data-lamp-state={lampState(result ? result.voltage[p.id]*result.current[p.id] : 0).on?"on":"off"}>{lampState(result ? result.voltage[p.id]*result.current[p.id] : 0).on?"◉ "+m.lampOn:"○ "+m.lampOff}</span>}
                   {p.kind === "lamp" && <span>{m.brightness}: {result ? Math.round(100 * Math.min(1, Math.abs(result.voltage[p.id]*result.current[p.id])/3)) : 0}%</span>}
                 </>}
                 {p.kind === "capacitor" && (
