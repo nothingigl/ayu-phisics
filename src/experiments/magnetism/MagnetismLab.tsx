@@ -145,6 +145,7 @@ export default function MagnetismLab({ id }: {
    </aside>
   </div>
   {id === 19 ? <p className="model-note">{m.fieldLimits}</p> : <>
+   <p className="model-note">{m.apparatusNote}</p>
    {id === 21 && <p className="model-note">{m.angleConvention}</p>}
    <Plot points={curve} label={id === 21 ? m.emfAngle : m.emfTime} xLabel={id === 21 ? '°' : m.seconds} unit="V" marker={id === 21 && sim.engine.running && sim.automatic ? [sim.angle, generator(sim.angle * Math.PI / 180, sim.p).emf] : undefined}/>
   </>}

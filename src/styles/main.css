@@ -716,3 +716,7 @@ button, .button {transition:border-color .15s, box-shadow .15s}
 .magnetic-readings .reading {min-width:0;}
 .magnetic-readings .reading strong {font-size:1rem;}
 @media(max-width:900px){.magnetic-canvas{height:400px}.magnetic-readings{grid-template-columns:repeat(2,minmax(0,1fr))}.magnetic-controls{width:100%}}
+
+.pulley-canvas { display:block; width:100%; height:480px; touch-action:none; }
+.pulley-readings { margin:24px 0; grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media(max-width:700px){.pulley-canvas{height:460px}.pulley-readings{grid-template-columns:repeat(2,minmax(0,1fr))}.pulley-grid{grid-template-columns:1fr}}

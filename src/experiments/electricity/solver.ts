@@ -4,7 +4,10 @@ export type Kind =
   | "capacitor"
   | "switch"
   | "ammeter"
-  | "voltmeter";
+  | "voltmeter"
+  | "lamp"
+  | "rheostat"
+  | "heater";
 export interface Branch {
   id: string;
   kind: Kind;
@@ -85,7 +88,7 @@ export function solveCircuit(
       ids.has(b.id) ||
       !Number.isFinite(b.value) ||
       Math.abs(b.value) > 1e7 ||
-      (b.kind === "resistor" && b.value < 1) ||
+      (["resistor", "lamp", "rheostat", "heater"].includes(b.kind) && b.value < 1) ||
       (b.kind === "capacitor" && (b.value < 1e-6 || b.value > 0.01)) ||
       (b.kind === "source" && Math.abs(b.value) > 24) ||
       !Number.isFinite(previous[b.id] ?? b.initial ?? 0)

@@ -1,10 +1,11 @@
-﻿export function Illustration({
+export function Illustration({
   id,
   hero = false,
 }: {
   id: number;
   hero?: boolean;
 }) {
+  if(id===22)return <svg className="illustration" viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="var(--scene-bg)"/><g fill="none" stroke="var(--scene-edge)" strokeWidth="4"><path d="M70 25H290M125 25V60M210 25V60"/><circle cx="210" cy="65" r="25"/><circle cx="150" cy="125" r="25"/><path d="M125 30V125a25 25 0 0 0 50 0V65a35 35 0 0 1 70 0V160"/><path d="M150 150V165"/></g><rect x="123" y="164" width="54" height="25" rx="5" fill="var(--scene-teal)"/><path d="M245 150v30m-8-8 8 8 8-8" fill="none" stroke="var(--scene-warmInk)" strokeWidth="4"/></svg>;
   if(id>=19)return <svg className="illustration" viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="var(--scene-bg)"/><g fill="none" stroke="var(--scene-teal)" strokeWidth="2"><path d="M50 100C50 10 310 10 310 100M50 100C50 190 310 190 310 100M50 100H310"/>{[85,150,220,280].map(x=><path key={x} d={"M"+x+" 96l6 4-6 4"}/>)}</g><rect x="105" y="78" width="75" height="44" rx="6" fill="#b23d55"/><rect x="180" y="78" width="75" height="44" rx="6" fill="#295fa5"/><text x="139" y="108" fill="white" fontSize="22">N</text><text x="210" y="108" fill="white" fontSize="22">S</text>{id>=20&&<g stroke="var(--scene-warmInk)" fill="none" strokeWidth="3">{[0,1,2,3,4,5].map(i=><ellipse key={i} cx={169+i*8} cy="100" rx="13" ry="60"/>)}</g>}</svg>;
   if(id>=15)return <svg className="illustration" viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="var(--scene-bg)"/>{id<17?<g fill="none" stroke="var(--scene-edge)" strokeWidth="3"><path d="M60 95V45H140M220 45H300V155H60V115M170 30V65m15-40v45M140 45h30m15 0h35"/><path d="M130 140h100v30H130zM60 95h0M45 95h30m-30 20h30"/><path d="M60 155H130M230 155H300"/></g>:<g fill="none" strokeWidth="3"><path d="M20 110H340M180 30V170" stroke="var(--scene-edge)"/><path d="M70 110V55l-8 10m8-10 8 10M70 55H180L285 145M70 55 285 145" stroke="var(--scene-blue)"/><path d={id===17?'M190 25Q150 100 190 175':'M180 25Q215 100 180 175Q145 100 180 25'} stroke="var(--scene-teal)"/></g>}</svg>;
   return (

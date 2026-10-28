@@ -120,10 +120,21 @@ export const Board = forwardRef<
         c.lineTo(62, 0);
         c.stroke();
         c.beginPath();
-        if (p.kind === "resistor") {
+        if (p.kind === "lamp") {
+          const power = result ? Math.max(0,result.voltage[p.id]*result.current[p.id]) : 0;
+          const brightness = Math.min(1,power/3);
+          c.arc(0,0,26,0,Math.PI*2);
+          c.fillStyle = brightness > .005 ? `rgba(239,185,67,${.22+.65*brightness})` : colors.fill;
+          c.fill();c.stroke();c.beginPath();c.moveTo(-17,-17);c.lineTo(17,17);c.moveTo(-17,17);c.lineTo(17,-17);c.stroke();
+          if (brightness>.01) { c.save();c.globalAlpha=.35+.65*brightness; for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo(33*Math.cos(a),33*Math.sin(a));c.lineTo(40*Math.cos(a),40*Math.sin(a));c.stroke();}c.restore(); }
+        } else if (p.kind === "heater") {
+          c.rect(-28,-20,56,40);c.fill();c.stroke();c.beginPath();
+          for(let i=0;i<=8;i++) { const x=-24+i*6,y=i===0||i===8?0:(i%2?12:-12);if(i===0)c.moveTo(x,y);else c.lineTo(x,y); } c.stroke();
+        } else if (p.kind === "resistor" || p.kind === "rheostat") {
           c.rect(-28, -13, 56, 26);
           c.fill();
           c.stroke();
+          if(p.kind==="rheostat") {c.beginPath();c.moveTo(-18,29);c.lineTo(19,-28);c.lineTo(9,-23);c.moveTo(19,-28);c.lineTo(18,-17);c.stroke();}
         } else if (p.kind === "capacitor") {
           c.moveTo(-6, -24);
           c.lineTo(-6, 24);

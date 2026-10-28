@@ -77,7 +77,7 @@ test("favourites and last experiment persist without promising simulation state"
   await page.locator(".experiment-card .favorite-button").click();
   await expect(page.locator(".experiment-card")).toHaveCount(0);
   await page.getByRole("button", { name: dictionaries.en.clearFilters }).click();
-  await expect(page.locator(".experiment-card")).toHaveCount(17);
+  await expect(page.locator(".experiment-card")).toHaveCount(18);
 });
 
 test("mobile filters and progressive explanations support keyboard and expanded state", async ({ page }) => {

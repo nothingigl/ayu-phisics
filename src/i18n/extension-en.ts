@@ -1,6 +1,17 @@
+import { enPulley } from "./pulley-en";
 import { enMagnetism } from "./magnetism-en";
 export const enExtension = {
   common: {
+    ...enPulley.common,
+    lamp: "Light bulb",
+    rheostat: "Rheostat",
+    heater: "Heater",
+    lampPreset: "Bulb and rheostat",
+    heaterPreset: "Heater and rheostat",
+    heatEnergy: "Dissipated heat energy",
+    brightness: "Illustrative brightness",
+    loadModel: "The bulb and heater are constant-resistance teaching models; temperature-dependent resistance is not calculated. Illustrative brightness follows P = UI (100% at 3 W), not a photometric measurement. The rheostat is a two-terminal variable resistance. Heat energy accumulates as E = ∫Pdt; temperature is not calculated.",
+
     ...enMagnetism.common,
     electricity: "Electric circuits",
     optics: "Geometrical optics",
@@ -43,7 +54,7 @@ export const enExtension = {
     terminal: "Terminal",
     none: "Not selected",
     topologyReset:
-      "Circuit or parameter edits stop the simulation and restore initial charge. Moving a component only pauses.",
+      "Circuit or parameter edits stop the simulation, restore initial charge and clear accumulated heat and graph history. Moving a component only pauses.",
     boardHint:
       "Choose a component → tap an empty location. Tap two terminals to wire them. Component and terminal lists provide keyboard alternatives.",
     moveHint: "Tap an empty location to place it.",
@@ -99,6 +110,7 @@ export const enExtension = {
     positionReset: "Measurements and charge restored to initial state.",
   },
   experiments: {
+    ...enPulley.experiments,
     ...enMagnetism.experiments,
     "15": {
       title: "Build an electric circuit",

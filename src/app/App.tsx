@@ -27,6 +27,7 @@ import { LearningProvider, useLearning } from "./Learning";
 import { FavoriteButton } from "../components/FavoriteButton";
 import { FilterPanel } from "../components/FilterPanel";
 import { shortTitles } from "../experiments/reading";
+const PulleyLab = lazy(() => import("../experiments/mechanics/PulleyLab"));
 const MagnetismLab = lazy(() => import("../experiments/magnetism/MagnetismLab"));
 const CircuitLab = lazy(() => import("../experiments/electricity/CircuitLab"));
 const OpticsLab = lazy(() => import("../experiments/optics/OpticsLab"));
@@ -89,7 +90,7 @@ function Site() {
         <SiteHeader route={route} lang={lang} setLang={setLang} />
         <Suspense fallback={<div className="empty">{t.loading}</div>}>
           {experiments.some((e) => e.id === id) ? (
-            id === 19 || id === 20 || id === 21 ? (
+            id === 22 ? <PulleyLab key={id}/> : id === 19 || id === 20 || id === 21 ? (
               <MagnetismLab key={id} id={id} />
             ) : id === 15 ? (
               <CircuitLab key={id} />

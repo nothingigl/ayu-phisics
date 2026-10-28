@@ -253,7 +253,7 @@ export const projects: Project[] = [
     "translations": {
       "kk": {
         "title": "Интерактивті физика зертханасы",
-        "intro": "PhysicsMind — физиканың алты бөлімі бойынша 17 интерактивті тәжірибесі бар қолданыстағы сайт.",
+        "intro": "PhysicsMind — физиканың алты бөлімі бойынша 18 интерактивті тәжірибесі бар қолданыстағы сайт.",
         "problem": "Физикалық заң мен көрінетін қозғалыстың байланысын бақылау керек.",
         "goal": "Бастапқы шарттарды өзгертіп, модельдің жауабын салыстыруға мүмкіндік беру.",
         "steps": [
@@ -286,7 +286,7 @@ export const projects: Project[] = [
       },
       "ru": {
         "title": "Интерактивная лаборатория физики",
-        "intro": "PhysicsMind — действующий сайт с 17 интерактивными опытами по шести разделам физики.",
+        "intro": "PhysicsMind — действующий сайт с 18 интерактивными опытами по шести разделам физики.",
         "problem": "При изучении физики важно наблюдать связь закона с видимым движением.",
         "goal": "Дать возможность менять начальные условия и сравнивать отклик модели.",
         "steps": [
@@ -319,7 +319,7 @@ export const projects: Project[] = [
       },
       "en": {
         "title": "Interactive physics laboratory",
-        "intro": "PhysicsMind is an existing site with 17 interactive experiments across six branches of physics.",
+        "intro": "PhysicsMind is an existing site with 18 interactive experiments across six branches of physics.",
         "problem": "Learners need to observe how a physical law relates to visible motion.",
         "goal": "Allow learners to change initial conditions and compare model responses.",
         "steps": [

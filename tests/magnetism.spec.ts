@@ -61,3 +61,16 @@ test('touch drag on a 360px screen moves the magnetic block without scrolling th
  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+.2*scale,y:y-.05*scale}]});await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  expect(Number(await page.getByRole('spinbutton',{name:m.magnetPosition,exact:true}).inputValue())).toBeCloseTo(-.22,2);expect(await page.evaluate(()=>scrollY)).toBe(scroll);await session.detach();
 });
+
+
+test('apparatus canvas survives a temporarily collapsed layout without changing paused state',async({page})=>{
+ for(const id of [20,21]){
+  await page.goto('/#/experiment/'+id);const canvas=page.locator('canvas');await expect(canvas).toBeVisible();
+  const before=await page.locator('.magnetic-readings strong').allTextContents();
+  await canvas.evaluate(el=>{el.style.width='0px';el.style.height='0px';});
+  await page.waitForTimeout(80);
+  await page.locator('.theme-toggle').click();
+  await canvas.evaluate(el=>{el.style.removeProperty('width');el.style.removeProperty('height');});
+  await expect(canvas).toBeVisible();expect(await page.locator('.magnetic-readings strong').allTextContents()).toEqual(before);
+ }
+});

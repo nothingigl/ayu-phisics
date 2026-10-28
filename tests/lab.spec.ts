@@ -1,4 +1,4 @@
-﻿import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 const errors: string[] = [];
 test.beforeEach(async ({ page }) => {
   errors.length = 0;
@@ -27,7 +27,7 @@ test("home, category navigation, multilingual search and persistence", async ({
     animations: "disabled",
   });
   await page.getByRole("link", { name: "Тәжірибені бастау" }).click();
-  await expect(page.locator(".experiment-card")).toHaveCount(17);
+  await expect(page.locator(".experiment-card")).toHaveCount(18);
   await page.getByRole("searchbox").fill("pendulum");
   await expect(page.locator(".experiment-card")).toHaveCount(1);
   await page.getByRole("searchbox").fill("свободное");

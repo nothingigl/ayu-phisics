@@ -23,7 +23,7 @@ export function StudyShell({
       <div className="lab-heading">
         <div>
           <span className="eyebrow">
-            {id >= 19 ? extension.common.magnetism : id < 17
+            {id === 22 ? t.mechanics : id >= 19 ? extension.common.magnetism : id < 17
               ? extension.common.electricity
               : extension.common.optics}
           </span>
@@ -53,7 +53,7 @@ export function StudyShell({
       <section className="next-lab">
         <h2>{t.relatedExperiments}</h2>
         <div className="related-experiment-links">
-          {(id >= 19 ? [19,20,21,15].filter(other=>other!==id).slice(0,3) : id < 17
+          {(id === 22 ? [6,8,1] : id >= 19 ? [19,20,21,15].filter(other=>other!==id).slice(0,3) : id < 17
             ? [10, 17, 18]
             : [id === 17 ? 18 : 17, 4, 15]
           ).map((other) => (

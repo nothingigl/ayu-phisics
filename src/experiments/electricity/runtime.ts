@@ -6,6 +6,7 @@ export class CircuitSimulation {
   engine: Engine;
   voltage: Record<string, number> = {};
   result: Solution | null = null;
+  heat: Record<string, number> = {};
   history: [number, number][] = [];
   constructor(public circuit: Circuit) {
     this.engine = new Engine({
@@ -20,6 +21,9 @@ export class CircuitSimulation {
           dt,
         );
         this.voltage = { ...this.result.capacitor };
+        for (const p of this.circuit.parts) if (["lamp","heater","rheostat"].includes(p.kind)) {
+          this.heat[p.id] = (this.heat[p.id] ?? 0) + Math.max(0, this.result.voltage[p.id] * this.result.current[p.id]) * dt;
+        }
         if (this.engine.sample + dt >= 0.08) {
           const c = this.circuit.parts.find((b) => b.kind === "capacitor");
           this.history.push([this.engine.s.t + dt, c ? this.voltage[c.id] : 0]);
@@ -41,5 +45,6 @@ export class CircuitSimulation {
     );
     this.result = null;
     this.history = [];
+    this.heat = {};
   }
 }

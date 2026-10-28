@@ -9,4 +9,4 @@ export const extensionDictionaries = {
 };
 export const useExtension = () => extensionDictionaries[useI18n().lang];
 export type ExtensionMessages = typeof kkExtension.common;
-export type NewExperimentId = 15 | 17 | 18 | 19 | 20 | 21;
+export type NewExperimentId = 15 | 17 | 18 | 19 | 20 | 21 | 22;

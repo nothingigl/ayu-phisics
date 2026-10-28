@@ -180,9 +180,9 @@ test("converging lens inside F is virtual; focus singularity has no infinite coo
     assert.ok(ray!.flat().every(Number.isFinite));
   }
 });
-test("17 canonical cards, old routes and saved favourites migrate without duplicates", () => {
-  assert.equal(experiments.length, 17);
-  assert.equal(new Set(catalogueIds).size, 17);
+test("18 canonical cards, old routes and saved favourites migrate without duplicates", () => {
+  assert.equal(experiments.length, 18);
+  assert.equal(new Set(catalogueIds).size, 18);
   assert.equal(
     normalizeRoute("/experiment/2"),
     "/experiment/1?mode=accelerated",
@@ -223,7 +223,7 @@ test("new educational content and common controls have matching full translation
       Object.keys(extensionDictionaries.kk.common),
     );
     assert.ok(Object.values(d.common).every((v) => v.trim()));
-    for (const id of [15, 17, 18, 19, 20, 21] as const) {
+    for (const id of [15, 17, 18, 19, 20, 21, 22] as const) {
       const e = d.experiments[id];
       assert.equal(e.applications.length, 3);
       for (const v of [

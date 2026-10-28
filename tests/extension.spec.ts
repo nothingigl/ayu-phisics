@@ -11,21 +11,21 @@ test.beforeEach(async ({ page }) => {
   });
 });
 test.afterEach(() => expect(errors).toEqual([]));
-test("17 unique cards, six categories, all pages in three languages and two themes", async ({
+test("18 unique cards, six categories, all pages in three languages and two themes", async ({
   page,
 }, info) => {
   test.setTimeout(120000);
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/experiments");
-    await expect(page.locator(".experiment-card")).toHaveCount(17);
+    await expect(page.locator(".experiment-card")).toHaveCount(18);
     expect(
       new Set(
         await page
           .locator(".experiment-card-link")
           .evaluateAll((es) => es.map((e) => e.getAttribute("href"))),
       ).size,
-    ).toBe(17);
+    ).toBe(18);
     for (const lang of ["kk", "ru", "en"] as const) {
       await page
         .getByRole("combobox", { name: "Тіл / Язык / Language" })

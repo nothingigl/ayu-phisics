@@ -131,7 +131,7 @@ export default function CircuitLab() {
       x: Math.max(70, Math.min(650, x)),
       y: Math.max(70, Math.min(450, y)),
       rotation: 0,
-      value: adding === "source" ? 6 : adding === "capacitor" ? 0.001 : 1000,
+      value: adding === "source" ? 6 : adding === "capacitor" ? 0.001 : ["lamp", "rheostat", "heater"].includes(adding) ? 12 : 1000,
       initial: 0,
       closed: true,
     };
@@ -169,7 +169,7 @@ export default function CircuitLab() {
               setAdding(null);
             }}
           >
-            {[m.simple, m.series, m.parallel, m.charge, m.discharge].map(
+            {[m.simple, m.series, m.parallel, m.charge, m.discharge, m.lampPreset, m.heaterPreset].map(
               (label, i) => (
                 <option key={i} value={i}>
                   {label}
@@ -213,6 +213,7 @@ export default function CircuitLab() {
         <span className="timer">t = {sim.engine.s.t.toFixed(2)} s</span>
       </div>
       <p className="notice">{m.topologyReset}</p>
+      <p className="model-note">{m.loadModel}</p>
       {error && (
         <p role="alert" className="notice">
           {m[error as "invalidCircuit"] || m.invalidCircuit}
@@ -227,6 +228,9 @@ export default function CircuitLab() {
             "switch",
             "ammeter",
             "voltmeter",
+            "lamp",
+            "rheostat",
+            "heater",
           ] as Kind[]
         ).map((kind) => (
           <button
@@ -398,7 +402,7 @@ export default function CircuitLab() {
           </div>
           {part && (
             <>
-              {["source", "resistor", "capacitor"].includes(part.kind) && (
+              {["source", "resistor", "capacitor", "lamp", "rheostat", "heater"].includes(part.kind) && (
                 <NumberControl
                   label={m.value}
                   value={part.value}
@@ -504,7 +508,7 @@ export default function CircuitLab() {
           {circuit.parts
             .filter(
               (p) =>
-                ["ammeter", "voltmeter", "capacitor"].includes(p.kind) ||
+                ["ammeter", "voltmeter", "capacitor", "lamp", "rheostat", "heater"].includes(p.kind) ||
                 p.id === selected,
             )
             .map((p) => (
@@ -525,6 +529,11 @@ export default function CircuitLab() {
                   {m.current}:{" "}
                   {result ? result.current[p.id].toPrecision(4) : "—"} A
                 </strong>
+                {["lamp", "heater", "rheostat"].includes(p.kind) && <>
+                  <strong>{m.power}: {result ? Math.max(0,result.voltage[p.id]*result.current[p.id]).toFixed(4) : "—"} W</strong>
+                  <strong>{m.heatEnergy}: {(sim.heat[p.id] ?? 0).toFixed(4)} J</strong>
+                  {p.kind === "lamp" && <span>{m.brightness}: {result ? Math.round(100 * Math.min(1, Math.abs(result.voltage[p.id]*result.current[p.id])/3)) : 0}%</span>}
+                </>}
                 {p.kind === "capacitor" && (
                   <strong>
                     {m.chargeQ}:{" "}
