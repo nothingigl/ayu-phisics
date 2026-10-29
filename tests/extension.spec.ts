@@ -1,3 +1,4 @@
+import {boardPoint} from "./helpers/board";
 import { test, expect } from "@playwright/test";
 import { experiments } from "../src/experiments/catalog";
 import { extensionDictionaries } from "../src/i18n/extension";
@@ -115,7 +116,7 @@ test("build a real circuit using tap terminals, drag, rotation, short circuit an
     await page
       .getByRole("button", { name: "+ " + m[kind], exact: true })
       .click();
-    await board.click({ position: { x, y } });
+    await board.click({ position: await boardPoint(board,x,y) });
   }
   await expect(board.locator(".part-target")).toHaveCount(3);
   for (const [a, b] of [
@@ -128,11 +129,12 @@ test("build a real circuit using tap terminals, drag, rotation, short circuit an
   }
   const body = board.getByRole("button", { name: "E2 Резистор", exact: true });
   const box = (await body.boundingBox())!;
+  const scale=Number(await board.getAttribute("data-scale"));
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
   await page.mouse.move(
-    box.x + box.width / 2 + 30,
-    box.y + box.height / 2 + 15,
+    box.x + box.width / 2 + 30*scale,
+    box.y + box.height / 2 + 15*scale,
     { steps: 4 },
   );
   await page.mouse.up();
@@ -209,15 +211,16 @@ test("mobile placement and terminal connection has keyboard alternatives", async
   await page.locator(".board-viewport").evaluate((el) => (el.scrollLeft = 0));
   await page.locator(".circuit-board").scrollIntoViewIfNeeded();
   const b = (await page.locator(".circuit-board").boundingBox())!;
+  const start=await boardPoint(page.locator(".circuit-board"),120,260),end=await boardPoint(page.locator(".circuit-board"),140,275);
   const session = await page.context().newCDPSession(page);
   await session.send("Emulation.setTouchEmulationEnabled", { enabled: true });
   await session.send("Input.dispatchTouchEvent", {
     type: "touchStart",
-    touchPoints: [{ x: b.x + 120, y: b.y + 260 }],
+    touchPoints: [{ x: b.x + start.x, y: b.y + start.y }],
   });
   await session.send("Input.dispatchTouchEvent", {
     type: "touchMove",
-    touchPoints: [{ x: b.x + 140, y: b.y + 275 }],
+    touchPoints: [{ x: b.x + end.x, y: b.y + end.y }],
   });
   await session.send("Input.dispatchTouchEvent", {
     type: "touchEnd",

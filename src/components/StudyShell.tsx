@@ -37,11 +37,11 @@ export function StudyShell({
         </div>
         <FavoriteButton id={id} />
       </div>
-      <ActionGuide id={id}/>
       <ModelChip id={id}/>
       {children}
       <ConceptDiagram id={id}/>
       <Accordion title={t.howItWorks} className="explanation">
+        <ActionGuide id={id}/>
         <p>{d.guide}</p>
         <p>{d.explanation}</p>
         {notes}

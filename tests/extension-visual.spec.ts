@@ -45,9 +45,9 @@ test("paused circuit stops painting and theme change still repaints immediately"
   await page.goto("/#/experiment/15");
   await expect(page.locator("canvas")).toBeVisible();
   await page.evaluate(() => {
-    const native = CanvasRenderingContext2D.prototype.clearRect;
+    const native = CanvasRenderingContext2D.prototype.fillRect;
     (window as any).boardPaints = 0;
-    CanvasRenderingContext2D.prototype.clearRect = function (
+    CanvasRenderingContext2D.prototype.fillRect = function (
       ...args: Parameters<typeof native>
     ) {
       if (this.canvas.closest(".circuit-board")) (window as any).boardPaints++;

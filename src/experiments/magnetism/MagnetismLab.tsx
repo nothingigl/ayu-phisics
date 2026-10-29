@@ -1,3 +1,4 @@
+import {Workspace,ControlsPanel} from "../../components/Workspace";
 import {lampState} from "../../rendering/lamp";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n';
@@ -95,7 +96,7 @@ export default function MagnetismLab({ id }: {
     return <StudyShell id={id} formula={id === 19 ? 'B ≈ μ₀NI/L' : id === 20 ? 'ε = −N·dΦ/dt; I = ε/R; P = ε²/R; Wmech = Eload' : 'Φ = BA·cos θ; ε = NBAω·sin θ; I = ε/R'} notes={<><p>{m.manualGuide}</p><p>{id===19?m.fieldGuide:m.energyGuide}</p><p>{id===19?m.fieldLimits:m.apparatusNote}</p>{id!==19&&<p>{id===20?m.inductionLampNote:m.generatorLampNote} {m.lampIndicatorNote}</p>}{id===21&&<><p>{m.angleConvention}</p><p>{m.rotorCaption}</p></>}<p>{m.resetNote}</p></>}>
 
   {error ? <div role="alert" className="notice">{t.error}<button onClick={() => location.reload()}>{t.retry}</button></div> : <>
-  <div className="science-grid magnetic-grid">
+  <Workspace className="science-grid magnetic-grid">
    <section className="scene-panel magnetic-scene">
     <canvas ref={canvas} className="magnetic-canvas" role="img" tabIndex={0} aria-label={copy[id].guide} onPointerDown={e => {
                 if (e.button !== 0 || !renderer.current)
@@ -123,11 +124,17 @@ export default function MagnetismLab({ id }: {
                 action(() => sim.move(id === 21 ? sim.angle + sign * 5 : sim.x + ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') ? sign * .02 : 0), id === 19 ? sim.y + ((e.key === 'ArrowUp' || e.key === 'ArrowDown') ? sign * .02 : 0) : 0));
             }}/>
 
+    <div className="science-toolbar magnetic-transport">
+     {id !== 19 && <button className="primary" onClick={() => action(() => sim.engine.running ? sim.pause() : sim.start())}>{sim.engine.running ? t.pause : t.start}</button>}
+     <button className="button" onClick={() => action(() => sim.reset())}>{t.reset}</button>
+    </div>
+    {id !== 19 && <div><p className="timer">t = {sim.engine.s.t.toFixed(2)} s</p><p className="control-help">{sim.engine.running ? (sim.automatic ? m.autoMotion : m.manualMotion) : t.ready}</p></div>}
+
     {id !== 19 && <div className={"lamp-status induction-lamp-status "+(lampState(sim.power,.002).on?'is-on':'is-off')} data-lamp-state={lampState(sim.power,.002).on?'on':'off'}>{m.lamp}: {lampState(sim.power,.002).on?'◉ '+m.lampOn:'○ '+m.lampOff}</div>}
 
     {!!entries.length && <div className="reading-grid magnetic-readings">{entries.map(([label, value, unit]) => <div className="reading" key={label}><span>{label}</span><strong data-measure={label}>{value.toFixed(4)} <small>{unit}</small></strong></div>)}</div>}
    </section>
-   <aside className="controls-panel magnetic-controls">
+   <ControlsPanel className="magnetic-controls">
     {id === 19 && <div className="science-toolbar" role="group" aria-label={m.mode}>{[false, true].map(value => <button key={String(value)} aria-pressed={sim.p.electromagnetic === value} className={sim.p.electromagnetic === value ? 'primary' : ''} onClick={() => set('electromagnetic', value)}>{value ? m.electromagnet : m.permanent}</button>)}</div>}
     {id !== 21 && controls(m.magnetPosition, Number(sim.x.toFixed(3)), -.65, .65, .01, 'm', position)}
     {id === 19 && controls(m.blockHeight, Number(sim.y.toFixed(3)), -.28, .28, .01, 'm', value => action(() => sim.move(sim.x, value)))}
@@ -140,13 +147,8 @@ export default function MagnetismLab({ id }: {
     {id !== 19 && controls(m.loadResistance + ' · ' + m.lamp, sim.p.resistance, 1, 100, 1, 'Ω', value => set('resistance', value))}
     {id === 21 && controls(m.frameAngle, Number(sim.angle.toFixed(1)), 0, 360, 1, '°', position)}
     {id === 19 ? (sim.p.electromagnetic && <p className="control-help">L = 0.24 m</p>) : <p className="control-help">A = 0.008 m²</p>}
-    <div className="science-toolbar magnetic-transport">
-     {id !== 19 && <button className="primary" onClick={() => action(() => sim.engine.running ? sim.pause() : sim.start())}>{sim.engine.running ? t.pause : t.start}</button>}
-     <button className="button" onClick={() => action(() => sim.reset())}>{t.reset}</button>
-    </div>
-    {id !== 19 && <div><p className="timer">t = {sim.engine.s.t.toFixed(2)} s</p><p className="control-help">{sim.engine.running ? (sim.automatic ? m.autoMotion : m.manualMotion) : t.ready}</p></div>}
-   </aside>
-  </div>
+   </ControlsPanel>
+  </Workspace>
   {id !== 19 && <>
    <Plot points={curve} label={id === 21 ? m.emfAngle : m.emfTime} xLabel={id === 21 ? '°' : m.seconds} unit="V" marker={id === 21 && sim.engine.running && sim.automatic ? [sim.angle, generator(sim.angle * Math.PI / 180, sim.p).emf] : undefined}/>
   </>}

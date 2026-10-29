@@ -93,5 +93,11 @@ export default {
       "Ағын",
       "Із"
     ]
-  ]
+  ],
+  "controls": "Басқару",
+  "expandScene": "Толық экран",
+  "restoreScene": "Экраннан шығу",
+  "zoomIn": "Үлкейту",
+  "zoomOut": "Кішірейту",
+  "fitScene": "Сыйғызу"
 };

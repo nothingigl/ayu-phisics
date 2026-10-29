@@ -1,3 +1,4 @@
+import {Workspace,ControlsPanel} from "./Workspace";
 import {ActionGuide,ConceptDiagram,ModelChip} from "./VisualGuide";
 import { useExtension } from "../i18n/extension";
 import { canonicalExperiment } from "../experiments/routes";
@@ -9,7 +10,7 @@ import {
   relatedExperiments,
 } from "../experiments/reading";
 import { RealLifeApplications } from "./RealLifeApplications";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useI18n } from "../i18n";
 import {
   titles,
@@ -69,7 +70,7 @@ export default function Experiment({
     );
   return model && model.id === id ? (
     <>
-      <div className="mode-bar">
+      <Lab key={id} model={model} modeControls={<div className="mode-bar">
         <div className="science-toolbar" role="group" aria-label={m.mode}>
           {(canonicalId === 1
             ? [
@@ -104,8 +105,8 @@ export default function Experiment({
           ))}
         </div>
 
-      </div>
-      <Lab key={id} model={model} />
+      </div>} />
+
     </>
   ) : (
     <div className="empty" role="status">
@@ -113,7 +114,7 @@ export default function Experiment({
     </div>
   );
 }
-function Lab({ model }: { model: Model }) {
+function Lab({ model,modeControls }: { model: Model;modeControls?:ReactNode }) {
   const { theme } = useTheme();
   const { lang, t } = useI18n(),
     id = model.id;
@@ -363,20 +364,10 @@ function Lab({ model }: { model: Model }) {
         </div>
         <div className="lab-actions">
           <FavoriteButton id={canonicalExperiment(id)} />
-          <label className="quality">
-            {t.quality}
-            <select
-              value={quality}
-              onChange={(e) => setQuality(e.target.value)}
-            >
-              <option value="auto">{t.auto}</option>
-              <option value="low">{t.low}</option>
-              <option value="high">{t.high}</option>
-            </select>
-          </label>
+
         </div>
       </div>
-      <div className="lab-grid">
+      <Workspace className="lab-grid">
         <section className="experiment-main">
           <div className="scene-panel">
             <div className="scene-top">
@@ -430,7 +421,7 @@ function Lab({ model }: { model: Model }) {
               <span className="timer">t = {s.t.toFixed(2)} s</span>
             </div>
           </div>
-          <ActionGuide id={id}/>
+
           {hidden && (
             <p className="notice" role="status">
               {t.hidden}
@@ -467,8 +458,19 @@ function Lab({ model }: { model: Model }) {
             />
           )}
         </section>
-        <aside className="controls-panel">
-          <span className="eyebrow">{t.parameters}</span>
+        <ControlsPanel>
+          {modeControls}
+          <label className="quality">
+            {t.quality}
+            <select
+              value={quality}
+              onChange={(e) => setQuality(e.target.value)}
+            >
+              <option value="auto">{t.auto}</option>
+              <option value="low">{t.low}</option>
+              <option value="high">{t.high}</option>
+            </select>
+          </label>
 
           {([false, true] as const).map((isLive) => {
             const group = model.params.filter((def) => !!def.live === isLive);
@@ -534,12 +536,13 @@ function Lab({ model }: { model: Model }) {
             ) : null;
           })}
           <ModelChip id={id}/>
-        </aside>
-      </div>
+        </ControlsPanel>
+      </Workspace>
       <ConceptDiagram id={id}/>
       <div className="lab-notes">
         <Accordion className="drag-instruction" title={t.drag}>
           <div className="instruction-content">
+            <ActionGuide id={id}/>
             <p>{dragInstructions[lang][id-1]}</p>
             <p>{t.dragHint}</p>
             <p>{t.restartNote}</p>

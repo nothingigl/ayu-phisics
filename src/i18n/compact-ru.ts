@@ -93,5 +93,11 @@ export default {
       "Поток",
       "След"
     ]
-  ]
+  ],
+  "controls": "Управление",
+  "expandScene": "На весь экран",
+  "restoreScene": "Выйти из полного экрана",
+  "zoomIn": "Увеличить",
+  "zoomOut": "Уменьшить",
+  "fitScene": "Вместить"
 };

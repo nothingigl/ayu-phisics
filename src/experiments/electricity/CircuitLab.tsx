@@ -1,3 +1,4 @@
+import {Workspace,ControlsPanel} from "../../components/Workspace";
 import {useCompact} from "../../i18n/compact";
 import {lampState} from "../../rendering/lamp";
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +11,7 @@ import { CircuitSimulation } from "./runtime";
 import { CircuitError, terminals, type Kind } from "./solver";
 export default function CircuitLab() {
   const c=useCompact();
+  const [zoom,setZoom]=useState<number|null>(null);
   const { t } = useI18n(),
     { common: m } = useExtension();
   const [circuit, setCircuit] = useState<Circuit>(() => preset(0)),
@@ -94,8 +96,8 @@ export default function CircuitLab() {
         p.id === id
           ? {
               ...p,
-              x: Math.max(70, Math.min(650, x)),
-              y: Math.max(70, Math.min(450, y)),
+              x: Math.round(Math.max(70, Math.min(650, x))*10)/10,
+              y: Math.round(Math.max(70, Math.min(450, y))*10)/10,
             }
           : p,
       ),
@@ -159,111 +161,12 @@ export default function CircuitLab() {
   const result = sim.result;
   return (
     <StudyShell id={15} formula="ΣI = 0; ΣU = 0; I = U/R; q = CU; I = C·dU/dt" notes={<><p>{m.topologyReset}</p><p>{m.loadModel} {m.lampIndicatorNote}</p><p>{m.boardHint}</p><p>{m.currentNote}</p></>}>
-      <div className="science-toolbar">
-        <label>
-          {m.preset}
-          <select
-            aria-label={m.preset}
-            value={chosen}
-            onChange={(e) => {
-              const n = +e.target.value;
-              setChosen(n);
-              edit(preset(n));
-              setSelected("R1");
-              setAdding(null);
-            }}
-          >
-            {[m.simple, m.series, m.parallel, m.charge, m.discharge, m.lampPreset, m.heaterPreset].map(
-              (label, i) => (
-                <option key={i} value={i}>
-                  {label}
-                </option>
-              ),
-            )}
-          </select>
-        </label>
-        <button
-          className="primary"
-          disabled={!circuit.parts.length}
-          onClick={() => {
-            if (sim.engine.running) pause();
-            else {
-              setError(null);
-              sim.engine.start();
-              refresh();
-            }
-          }}
-        >
-          {sim.engine.running ? t.pause : t.start}
-        </button>
-        <button
-          onClick={() => {
-            sim.reset();
-            setError(null);
-            refresh();
-          }}
-        >
-          {t.reset}
-        </button>
-        <button
-          onClick={() => {
-            edit({ parts: [], wires: [] });
-            setSelected(null);
-            setAdding(null);
-          }}
-        >
-          {m.clear}
-        </button>
-        <span className="timer">t = {sim.engine.s.t.toFixed(2)} s</span>
-      </div>
-      <p className="compact-hint">↺ {c.resetHint}</p>
-      {error && (
-        <p role="alert" className="notice">
-          {m[error as "invalidCircuit"] || m.invalidCircuit}
-        </p>
-      )}
-      <div className="component-palette" role="group" aria-label={m.add}>
-        {(
-          [
-            "source",
-            "resistor",
-            "capacitor",
-            "switch",
-            "ammeter",
-            "voltmeter",
-            "lamp",
-            "rheostat",
-            "heater",
-          ] as Kind[]
-        ).map((kind) => (
-          <button
-            key={kind}
-            aria-pressed={adding === kind}
-            onClick={() => {
-              pause();
-              setAdding(kind);
-              setPlacing(false);
-            }}
-          >
-            + {m[kind]}
-          </button>
-        ))}
-        <button disabled={!adding} onClick={() => addAt(360, 260)}>
-          {m.add}
-        </button>
-      </div>
-      <p>
-        {adding
-          ? m[adding] + " · " + m.moveHint
-          : placing
-            ? m.moveHint
-            : ""}
-      </p>
-      <div className="science-grid">
-        <section>
+      <Workspace className="science-grid circuit-workspace">
+        <section className="scene-panel circuit-scene">
           <div className="board-viewport" ref={viewport}>
             <Board
               ref={board}
+              zoom={zoom}
               circuit={circuit}
               selected={selected}
               pending={pending}
@@ -309,7 +212,50 @@ export default function CircuitLab() {
               }}
             />
           </div>
-          <div className="science-toolbar">
+      <div className="science-toolbar circuit-transport">
+
+        <button
+          className="primary"
+          disabled={!circuit.parts.length}
+          onClick={() => {
+            if (sim.engine.running) pause();
+            else {
+              setError(null);
+              sim.engine.start();
+              refresh();
+            }
+          }}
+        >
+          {sim.engine.running ? t.pause : t.start}
+        </button>
+        <button
+          onClick={() => {
+            sim.reset();
+            setError(null);
+            refresh();
+          }}
+        >
+          {t.reset}
+        </button>
+        <button
+          onClick={() => {
+            edit({ parts: [], wires: [] });
+            setSelected(null);
+            setAdding(null);
+          }}
+        >
+          {m.clear}
+        </button>
+        <span className="timer">t = {sim.engine.s.t.toFixed(2)} s</span>
+      </div>
+      {error && (
+        <p role="alert" className="notice">
+          {m[error as "invalidCircuit"] || m.invalidCircuit}
+        </p>
+      )}
+          <div className="science-toolbar board-navigation">
+            <button aria-label={c.zoomOut} onClick={()=>setZoom(Math.max(.4,(board.current?.scale()??1)*.8))}>−</button>
+            <button aria-label={c.zoomIn} onClick={()=>setZoom(Math.min(2,(board.current?.scale()??1)*1.25))}>+</button>
             <button
               aria-label={m.viewReset + " ←"}
               onClick={() =>
@@ -322,9 +268,9 @@ export default function CircuitLab() {
               ←
             </button>
             <button
-              onClick={() => viewport.current!.scrollTo({ left: 0, top: 0 })}
+              onClick={() => {setZoom(null);viewport.current!.scrollTo({ left: 0, top: 0 });}}
             >
-              {m.viewReset}
+              {c.fitScene}
             </button>
             <button
               aria-label={m.viewReset + " →"}
@@ -335,7 +281,69 @@ export default function CircuitLab() {
           </div>
 
         </section>
-        <aside className="controls-panel">
+        <ControlsPanel className="circuit-controls">
+          <div className="workspace-setup">
+        <label>
+          {m.preset}
+          <select
+            aria-label={m.preset}
+            value={chosen}
+            onChange={(e) => {
+              const n = +e.target.value;
+              setChosen(n);
+              edit(preset(n));
+              setSelected("R1");
+              setAdding(null);
+            }}
+          >
+            {[m.simple, m.series, m.parallel, m.charge, m.discharge, m.lampPreset, m.heaterPreset].map(
+              (label, i) => (
+                <option key={i} value={i}>
+                  {label}
+                </option>
+              ),
+            )}
+          </select>
+        </label>      <p className="compact-hint">↺ {c.resetHint}</p>
+      <div className="component-palette" role="group" aria-label={m.add}>
+        {(
+          [
+            "source",
+            "resistor",
+            "capacitor",
+            "switch",
+            "ammeter",
+            "voltmeter",
+            "lamp",
+            "rheostat",
+            "heater",
+          ] as Kind[]
+        ).map((kind) => (
+          <button
+            key={kind}
+            aria-pressed={adding === kind}
+            onClick={() => {
+              pause();
+              setAdding(kind);
+              setPlacing(false);
+            }}
+          >
+            + {m[kind]}
+          </button>
+        ))}
+        <button disabled={!adding} onClick={() => addAt(360, 260)}>
+          {m.add}
+        </button>
+      </div>
+      <p>
+        {adding
+          ? m[adding] + " · " + m.moveHint
+          : placing
+            ? m.moveHint
+            : ""}
+      </p>
+          </div>
+
           <label>
             {m.selected}
             <select
@@ -502,8 +510,8 @@ export default function CircuitLab() {
           >
             {m.connect}
           </button>
-        </aside>
-      </div>
+        </ControlsPanel>
+      </Workspace>
       <section className="readings">
         <h2>{t.measurements}</h2>
         {!result && <p>{m.startReading}</p>}

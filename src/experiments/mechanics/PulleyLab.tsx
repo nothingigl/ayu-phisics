@@ -1,3 +1,4 @@
+import {Workspace,ControlsPanel} from "../../components/Workspace";
 import {useCompact} from "../../i18n/compact";
 import {useEffect,useRef,useState} from 'react';
 import {useI18n} from '../../i18n';
@@ -27,7 +28,7 @@ export default function PulleyLab(){
  const v=sim.values;
  const entries:[string,number,string][]=[[m.pulleyAcceleration,v.acceleration,'m/s²'],[m.ropeTension,v.tension,'N'],[m.leftSupport,v.leftSupport,'N'],[m.leftSpeed,sim.velocity,'m/s'],[m.rightTravel,v.rightDisplacement,'m'],[m.kineticLabel,v.kinetic,'J'],[m.potentialChange,v.potential,'J'],[m.stopLoss,sim.dissipated,'J']];
  return <StudyShell id={22} formula="a₁ = (nm₂ − m₁)g/(m₁ + n²m₂); a₂ = na₁; T = m₂(g − na₁)" notes={<><p>{m.pulleyGuide}</p><p>{m.pulleyLimit}</p><p>{m.massReset}</p><p>{m.pulleyStopped}</p></>}>
-  <div className="science-grid pulley-grid">
+  <Workspace className="science-grid pulley-grid">
    <section className="scene-panel pulley-scene">
     <canvas ref={canvas} className="pulley-canvas" role="img" tabIndex={0} aria-label={copy[22].guide}
       onPointerDown={e=>{if(e.button!==0)return;const p=point(e),q=pulleyGeometry(sim),hitWidth=Math.max(30,22/p.scale),hitHeight=Math.max(26,22/p.scale);const load=Math.abs(p.x-q.loadX)<Math.max(38,hitWidth)&&p.y>q.loadY-8&&p.y<q.loadY+65;const handle=Math.abs(p.x-q.handleX)<hitWidth&&p.y>q.handleY-8&&p.y<q.handleY+65;if(!load&&!handle)return;e.preventDefault();act(()=>sim.pause());drag.current={id:e.pointerId,y:p.y,pull:sim.pull,load};e.currentTarget.setPointerCapture(e.pointerId);}}
@@ -35,17 +36,18 @@ export default function PulleyLab(){
       onPointerUp={release} onPointerCancel={release} onLostPointerCapture={()=>{drag.current=null;}}
       onKeyDown={e=>{if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();act(()=>sim.move(sim.pull+(['ArrowUp','ArrowRight'].includes(e.key)?.05:-.05)));}}/>
 
+    <div className="science-toolbar"><button className="primary pulley-start" disabled={sim.engine.s.ended} onClick={()=>act(()=>sim.engine.running?sim.pause():sim.engine.start())}>{sim.engine.running?t.pause:t.start}</button><button onClick={()=>act(()=>sim.reset())}>{t.reset}</button></div>
+    <p className="control-help">{sim.engine.s.ended ? c.stopped : c.resetHint}</p>
+    <p className="timer">t = {sim.engine.s.t.toFixed(2)} s</p>
+
    </section>
-   <aside className="controls-panel">
+   <ControlsPanel>
     <div className="science-toolbar" role="group" aria-label={m.mode}>{([1,2] as const).map(n=><button key={n} className={n===sim.strands?'primary':''} aria-pressed={n===sim.strands} onClick={()=>act(()=>sim.configure(sim.mass,n))}>{n===1?m.fixedPulley:m.movingPulley}</button>)}</div>
     <NumberControl label={m.leftMass} value={sim.mass} min={1} max={50} unit="kg" onChange={mass=>act(()=>sim.configure(mass,sim.strands))}/>
     <NumberControl label={m.rightMass} value={sim.rightMass} min={1} max={50} unit="kg" onChange={mass=>act(()=>sim.configure(sim.mass,sim.strands,mass))}/>
     <NumberControl label={m.leftPosition} value={Number(sim.pull.toFixed(3))} min={-.8} max={.8} step={.01} unit="m" onChange={pull=>act(()=>sim.move(pull))}/>
-    <div className="science-toolbar"><button className="primary pulley-start" disabled={sim.engine.s.ended} onClick={()=>act(()=>sim.engine.running?sim.pause():sim.engine.start())}>{sim.engine.running?t.pause:t.start}</button><button onClick={()=>act(()=>sim.reset())}>{t.reset}</button></div>
-    <p className="control-help">{sim.engine.s.ended ? c.stopped : c.resetHint}</p>
-    <p className="timer">t = {sim.engine.s.t.toFixed(2)} s</p>
-   </aside>
-  </div>
+   </ControlsPanel>
+  </Workspace>
   <div className="reading-grid pulley-readings">{entries.map(([label,value,unit])=><div className="reading" key={label}><span>{label}</span><strong data-measure={label}>{sim.engine.s.ended && [m.pulleyAcceleration,m.ropeTension,m.leftSupport].includes(label) ? '—' : value.toFixed(2)} {unit}</strong></div>)}</div>
 
   <Plot label={m.pulleyGraph} points={sim.engine.s.history} xLabel="t / s" unit="m"/>

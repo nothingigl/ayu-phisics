@@ -93,5 +93,11 @@ export default {
       "Flow",
       "Wake"
     ]
-  ]
+  ],
+  "controls": "Controls",
+  "expandScene": "Full screen",
+  "restoreScene": "Exit full screen",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "fitScene": "Fit to view"
 };

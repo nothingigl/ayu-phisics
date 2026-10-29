@@ -1,5 +1,6 @@
+import {boardView,boardWorld} from "./geometry";
 import {drawLamp,lampState} from "../../rendering/lamp";
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useImperativeHandle, useRef, useState } from "react";
 import { useTheme } from "../../app/Theme";
 import { useExtension } from "../../i18n/extension";
 import type { Circuit, Part } from "./presets";
@@ -11,11 +12,13 @@ export function terminalPoint(p: Part, end: string): [number, number] {
 }
 export interface BoardHandle {
   draw: (time: number, result: Solution | null) => void;
+  scale: () => number;
 }
 export const Board = forwardRef<
   BoardHandle,
   {
     readOnly?: boolean;
+    zoom?: number | null;
     circuit: Circuit;
     selected: string | null;
     pending: string | null;
@@ -29,6 +32,7 @@ export const Board = forwardRef<
   (
     {
       readOnly,
+      zoom = null,
       circuit,
       selected,
       pending,
@@ -40,6 +44,8 @@ export const Board = forwardRef<
     },
     ref,
   ) => {
+    const [view,setView]=useState(()=>boardView(720,520));
+    const viewRef=useRef(view),boardRoot=useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null),
       { theme } = useTheme(),
       { common: m } = useExtension(),
@@ -59,23 +65,14 @@ export const Board = forwardRef<
       const c = canvas.current?.getContext("2d");
       if (!c) return;
       const colors = palette.current;
-      c.clearRect(0, 0, 720, 520);
-      c.fillStyle = colors.bg;
-      c.fillRect(0, 0, 720, 520);
-      c.strokeStyle = colors.grid;
-      c.lineWidth = 1;
-      for (let x = 20; x < 720; x += 40) {
-        c.beginPath();
-        c.moveTo(x, 0);
-        c.lineTo(x, 520);
-        c.stroke();
-      }
-      for (let y = 20; y < 520; y += 40) {
-        c.beginPath();
-        c.moveTo(0, y);
-        c.lineTo(720, y);
-        c.stroke();
-      }
+      const v=viewRef.current,dpr=Math.min(devicePixelRatio||1,1.5);
+      const width=Math.max(1,Math.round(v.width*dpr)),height=Math.max(1,Math.round(v.height*dpr));
+      if(c.canvas.width!==width||c.canvas.height!==height){c.canvas.width=width;c.canvas.height=height;}
+      c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=colors.bg;c.fillRect(0,0,v.width,v.height);
+      c.strokeStyle=colors.grid;c.lineWidth=1;const spacing=Math.max(16,40*v.scale);
+      for(let x=(v.offsetX%spacing<2?v.offsetX%spacing+spacing:v.offsetX%spacing);x<v.width;x+=spacing){c.beginPath();c.moveTo(x,0);c.lineTo(x,v.height);c.stroke();}
+      for(let y=(v.offsetY%spacing<2?v.offsetY%spacing+spacing:v.offsetY%spacing);y<v.height;y+=spacing){c.beginPath();c.moveTo(0,y);c.lineTo(v.width,y);c.stroke();}
+      c.setTransform(dpr*v.scale,0,0,dpr*v.scale,dpr*v.offsetX,dpr*v.offsetY);
       const point = (term: string) => {
         const part = circuit.parts.find((p) => term.startsWith(p.id + ":"));
         return part ? terminalPoint(part, term) : ([0, 0] as [number, number]);
@@ -173,7 +170,13 @@ export const Board = forwardRef<
         c.fillText("−", ...point(p.id + ":b"));
       }
     };
-    useImperativeHandle(ref, () => ({ draw }));
+    const drawRef=useRef(draw);drawRef.current=draw;
+    useImperativeHandle(ref, () => ({ draw,scale:()=>viewRef.current.scale }));
+    useLayoutEffect(()=>{
+      const parent=boardRoot.current!.parentElement!;
+      const resize=()=>{const next=boardView(parent.clientWidth,parent.clientHeight,zoom);viewRef.current=next;setView(old=>Object.keys(next).every(key=>old[key as keyof typeof old]===next[key as keyof typeof next])?old:next);drawRef.current(last.current.time,last.current.result);};
+      const observer=new ResizeObserver(resize);observer.observe(parent);resize();return()=>observer.disconnect();
+    },[zoom]);
     useEffect(() => {
       const css = getComputedStyle(document.documentElement);
       palette.current = Object.fromEntries(
@@ -182,11 +185,6 @@ export const Board = forwardRef<
           css.getPropertyValue("--scene-" + k).trim(),
         ]),
       );
-      const c = canvas.current!;
-      const dpr = Math.min(devicePixelRatio || 1, 1.5);
-      c.width = 720 * dpr;
-      c.height = 520 * dpr;
-      c.getContext("2d")!.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw(last.current.time, last.current.result);
     }, [theme, circuit, selected, m]);
     const release = (e: React.PointerEvent<HTMLElement>) => {
@@ -196,12 +194,15 @@ export const Board = forwardRef<
     };
     return (
       <div
+        ref={boardRoot}
         className="circuit-board"
+        style={{width:view.width,height:view.height}}
+        data-scale={view.scale} data-offset-x={view.offsetX} data-offset-y={view.offsetY}
         onPointerDown={(e) => {
           if (e.target !== e.currentTarget && e.target !== canvas.current)
             return;
           const r = e.currentTarget.getBoundingClientRect();
-          onPlace(e.clientX - r.left, e.clientY - r.top);
+          const [x,y]=boardWorld(viewRef.current,e.clientX-r.left,e.clientY-r.top);onPlace(x,y);
         }}
       >
         <canvas ref={canvas} role="img" aria-label={m.boardHint} />
@@ -210,7 +211,7 @@ export const Board = forwardRef<
             <div key={p.id}>
               <button
                 className="part-target"
-                style={{ left: p.x, top: p.y }}
+                style={{ left: view.offsetX+p.x*view.scale, top: view.offsetY+p.y*view.scale,width:Math.max(44,82*view.scale),height:Math.max(44,54*view.scale) }}
                 aria-label={p.id + " " + m[p.kind]}
                 aria-pressed={selected === p.id}
                 onClick={() => onSelect(p.id)}
@@ -221,11 +222,12 @@ export const Board = forwardRef<
                   onSelect(p.id);
                   const r =
                     e.currentTarget.parentElement!.parentElement!.getBoundingClientRect();
+                  const [x,y]=boardWorld(viewRef.current,e.clientX-r.left,e.clientY-r.top);
                   drag.current = {
                     id: p.id,
                     pointer: e.pointerId,
-                    dx: e.clientX - r.left - p.x,
-                    dy: e.clientY - r.top - p.y,
+                    dx: x - p.x,
+                    dy: y - p.y,
                   };
                   e.currentTarget.setPointerCapture(e.pointerId);
                 }}
@@ -234,11 +236,8 @@ export const Board = forwardRef<
                   if (!d || d.pointer !== e.pointerId) return;
                   const r =
                     e.currentTarget.parentElement!.parentElement!.getBoundingClientRect();
-                  onMove(
-                    d.id,
-                    e.clientX - r.left - d.dx,
-                    e.clientY - r.top - d.dy,
-                  );
+                  const [x,y]=boardWorld(viewRef.current,e.clientX-r.left,e.clientY-r.top);
+                  onMove(d.id,x-d.dx,y-d.dy);
                 }}
                 onPointerUp={release}
                 onPointerCancel={release}
@@ -256,7 +255,7 @@ export const Board = forwardRef<
                     className={
                       "terminal-target" + (pending === term ? " pending" : "")
                     }
-                    style={{ left: x, top: y }}
+                    style={{ left: view.offsetX+x*view.scale, top: view.offsetY+y*view.scale }}
                     key={term}
                     aria-label={
                       p.id + " " + m.terminal + " " + (end === "a" ? "+" : "−")

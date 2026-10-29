@@ -90,7 +90,7 @@ test("mobile filters and progressive explanations support keyboard and expanded 
   await page.locator(".filters").getByRole("button", { name: /Механика/ }).click();
   await expect(page.locator(".experiment-card")).toHaveCount(9);
   await page.goto("/#/experiment/7");
-  await expect(page.locator(".scene-instruction")).toBeVisible();
+  await expect(page.locator(".workspace-controls > summary")).toBeVisible();
   await expect(page.locator(".model-note")).toBeVisible();
   for (const selector of [".explanation", ".formula-details", ".application-details"]) {
     const details=page.locator(selector).first();
