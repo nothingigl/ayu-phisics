@@ -8,11 +8,11 @@ import {boardPoint} from './helpers/board';
 const m=extensionDictionaries.kk.common,c=compactDictionaries.kk;
 test.beforeEach(async({page})=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});(page as any).workspaceErrors=errors;});
 test.afterEach(async({page})=>expect((page as any).workspaceErrors).toEqual([]));
-test('all eighteen scenes fill the page width with controls underneath and a working fold',async({page},info)=>{
+test('all eighteen scenes align with site content with controls underneath and a working fold',async({page},info)=>{
  test.setTimeout(120000);
  for(const width of [360,1440,1920]){await page.setViewportSize({width,height:900});for(const id of catalogueIds){
   await page.goto('/#/experiment/'+id);await expect(page.locator('h1')).toHaveText(titles.kk[id-1]);const canvas=page.locator('canvas'),scene=page.locator('.experiment-workspace .scene-panel'),panel=page.locator('.workspace-controls');await expect(canvas).toBeVisible();
-  const s=(await scene.boundingBox())!,p=(await panel.boundingBox())!,b=(await canvas.boundingBox())!;expect(s.width).toBeGreaterThan(width*.88);expect(p.y).toBeGreaterThanOrEqual(s.y+s.height-1);expect(b.height).toBeGreaterThanOrEqual(300);
+  const s=(await scene.boundingBox())!,p=(await panel.boundingBox())!,b=(await canvas.boundingBox())!;const bounds=await page.locator('main.lab-page').evaluate(el=>{const r=el.getBoundingClientRect(),css=getComputedStyle(el);return{left:r.left+parseFloat(css.paddingLeft),right:r.right-parseFloat(css.paddingRight),width:r.width}});expect(Math.abs(s.x-bounds.left)).toBeLessThanOrEqual(1);expect(Math.abs(s.x+s.width-bounds.right)).toBeLessThanOrEqual(1);expect(bounds.width).toBeLessThanOrEqual(1320);expect(p.y).toBeGreaterThanOrEqual(s.y+s.height-1);expect(b.height).toBeGreaterThanOrEqual(300);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
   const summary=panel.locator(':scope > summary');await summary.focus();await page.keyboard.press('Enter');await expect(summary).toHaveAttribute('aria-expanded','false');await expect(canvas).toBeVisible();await page.keyboard.press('Enter');await expect(summary).toHaveAttribute('aria-expanded','true');
   if([15,20,22].includes(id)&&width!==1920)await page.screenshot({path:info.outputPath(width+'-'+id+'.png'),fullPage:true});
