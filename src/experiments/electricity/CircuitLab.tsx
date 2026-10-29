@@ -163,7 +163,7 @@ export default function CircuitLab() {
     <StudyShell id={15} formula="ΣI = 0; ΣU = 0; I = U/R; q = CU; I = C·dU/dt" notes={<><p>{m.topologyReset}</p><p>{m.loadModel} {m.lampIndicatorNote}</p><p>{m.boardHint}</p><p>{m.currentNote}</p></>}>
       <Workspace className="science-grid circuit-workspace">
         <section className="scene-panel circuit-scene">
-          <div className="board-viewport" ref={viewport}>
+          <div className={"board-viewport"+(zoom===null?" is-fit":"")} ref={viewport}>
             <Board
               ref={board}
               zoom={zoom}

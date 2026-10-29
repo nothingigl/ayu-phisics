@@ -174,7 +174,7 @@ export const Board = forwardRef<
     useImperativeHandle(ref, () => ({ draw,scale:()=>viewRef.current.scale }));
     useLayoutEffect(()=>{
       const parent=boardRoot.current!.parentElement!;
-      const resize=()=>{const next=boardView(parent.clientWidth,parent.clientHeight,zoom);viewRef.current=next;setView(old=>Object.keys(next).every(key=>old[key as keyof typeof old]===next[key as keyof typeof next])?old:next);drawRef.current(last.current.time,last.current.result);};
+      const resize=()=>{const rect=parent.getBoundingClientRect();const next=boardView(zoom===null?rect.width:parent.clientWidth,zoom===null?rect.height:parent.clientHeight,zoom);viewRef.current=next;setView(old=>Object.keys(next).every(key=>old[key as keyof typeof old]===next[key as keyof typeof next])?old:next);drawRef.current(last.current.time,last.current.result);};
       const observer=new ResizeObserver(resize);observer.observe(parent);resize();return()=>observer.disconnect();
     },[zoom]);
     useEffect(() => {

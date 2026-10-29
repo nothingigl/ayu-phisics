@@ -17,3 +17,10 @@ The circuit board fits its logical 720 × 520 drawing into the available area. Z
 The full 110-test run was not repeated after the final CSS containment fix; the final eight workspace tests cover that change. Firefox, Safari, real phones and the target older hardware were not tested. This is not a claim of measured performance on those devices. No dependencies were added, and no deployment was performed.
 
 Follow-up: restored the shared site container and header spacing at the user’s request. Production build and all eight workspace tests were repeated; the layout assertion now compares each scene with the actual main-content edges instead of the viewport width.
+
+
+## Circuit scrollbar fix — 2026-10-30
+
+The fit view now measures fractional CSS bounds rather than rounded client dimensions, floors the backing layout size to stay within those bounds, and uses non-scrolling overflow only in fit mode. Manual zoom retains native scrolling. This avoids scrollbar feedback when fractional viewport heights round upward. Topology, parameters, paused state and simulation time are unchanged.
+
+Validation: 68 calculation/geometry tests passed, production build passed (initial JS gzip 164,476 bytes), and all 10 workspace browser tests passed in installed Chrome and Edge. The new regression covers fractional dimensions, both themes, manual zoom followed by fit, unchanged component position, and no vertical or horizontal overflow in fit mode. Dark-theme screenshot reviewed. Real devices and Safari/Firefox were not tested.

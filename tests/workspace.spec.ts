@@ -62,3 +62,25 @@ test('fullscreen fallback supports keyboard, themes and translated names on mobi
  }
 
 });
+
+
+test('circuit fit avoids native scrollbar feedback at fractional sizes and after zoom',async({page},info)=>{
+ await page.setViewportSize({width:1393,height:893});await page.goto('/#/experiment/15');
+ const viewport=page.locator('.board-viewport'),board=page.locator('.circuit-board');
+ for(const theme of ['dark','light']){
+  if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('.theme-toggle').click();
+  for(const [width,height] of [[1115.5,535.5],[1115.98,536.4],[328.25,431.8]]){
+   await viewport.evaluate((el,size)=>{(el as HTMLElement).style.width=size[0]+'px';(el as HTMLElement).style.height=size[1]+'px';},[width,height]);
+   await page.getByRole('button',{name:c.fitScene,exact:true}).click();
+   await expect.poll(()=>viewport.evaluate(el=>{const v=el.getBoundingClientRect(),b=el.querySelector('.circuit-board')!.getBoundingClientRect();return b.width<=v.width+.01&&b.height<=v.height+.01&&el.scrollHeight<=el.clientHeight&&el.scrollWidth<=el.clientWidth;})).toBe(true);
+   await expect(viewport).toHaveCSS('overflow','hidden');
+   const before=await page.getByRole('spinbutton',{name:m.xPosition,exact:true}).inputValue();
+   await page.getByRole('button',{name:c.zoomIn,exact:true}).click();await expect(viewport).toHaveCSS('overflow','auto');
+   await page.getByRole('button',{name:c.fitScene,exact:true}).click();await expect(viewport).toHaveClass(/is-fit/);
+   await expect(page.getByRole('spinbutton',{name:m.xPosition,exact:true})).toHaveValue(before);
+  }
+  await viewport.evaluate(el=>{(el as HTMLElement).style.width='';(el as HTMLElement).style.height='';});
+  await expect.poll(()=>board.evaluate(el=>el.getBoundingClientRect().width<=el.parentElement!.getBoundingClientRect().width)).toBe(true);
+  await viewport.screenshot({path:info.outputPath('fit-no-scrollbars-'+theme+'.png')});
+ }
+});
