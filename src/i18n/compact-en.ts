@@ -1,4 +1,8 @@
 export default {
+  "homeAboutTitle": "About us",
+  "homeAboutText": "PhysicsMind is a virtual laboratory for learning physics through experiments. Change the conditions, observe the results and explore projects with photographed prototypes.",
+  "homeAboutLink": "More about the project",
+
   "move": "Drag",
   "adjust": "Adjust",
   "run": "Start",

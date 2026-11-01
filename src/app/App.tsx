@@ -224,6 +224,13 @@ function Home() {
         </div>
       </section>
       <FeaturedProjects />
+      <section className="home-about" aria-labelledby="home-about-title">
+        <div>
+          <h2 id="home-about-title">{c.homeAboutTitle}</h2>
+          <p>{c.homeAboutText}</p>
+        </div>
+        <a className="button" href="#/about">{c.homeAboutLink}<span aria-hidden="true">↗</span></a>
+      </section>
     </main>
   );
 }
