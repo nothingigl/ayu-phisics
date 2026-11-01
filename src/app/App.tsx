@@ -210,7 +210,16 @@ function Home() {
       <section className="featured">
         <div className="section-heading"><h2>{t.featured}</h2></div>
         <Card id={4} prominent />
-        <div className="featured-secondary">
+        <div className="featured-secondary" role="region" aria-label={c.moreExperiments} tabIndex={0} onFocusCapture={event=>{
+          const row=event.currentTarget,item=(event.target as Element).closest<HTMLElement>('.experiment-card,.featured-all');
+          if(!item||!row.contains(item))return;
+          requestAnimationFrame(()=>{
+            if(!row.isConnected||!item.isConnected)return;
+            const r=row.getBoundingClientRect(),b=item.getBoundingClientRect();
+            if(b.left<r.left+4)row.scrollTo({left:row.scrollLeft+b.left-r.left-4,behavior:'instant'});
+            else if(b.right>r.right-4)row.scrollTo({left:row.scrollLeft+b.right-r.right+4,behavior:'instant'});
+          });
+        }}>
           <Card id={9}/>
           <Card id={11}/>
           <a className="featured-all" href="#/experiments"><span>{t.explore}</span><span aria-hidden="true">↗</span></a>

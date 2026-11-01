@@ -1,4 +1,5 @@
 export default {
+  "moreExperiments": "More experiments",
   "circuitAdvanced": "Precise placement and wires",
   "circuitQuickGuide": ["Add components, connect their terminals and start the experiment. Current flows only in a closed circuit.", "Change resistance and compare voltage, current and power. Editing the circuit resets time and charge.", "Connect the ammeter in series (0.01 Ω) and voltmeter in parallel (10 MΩ). This idealised model does not change resistance with heating."],
 

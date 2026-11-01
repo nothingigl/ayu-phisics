@@ -882,3 +882,12 @@ main.lab-page{width:100%;}.lab-page .lab-heading{margin:8px 0 14px;align-items:c
 .experiment-info .related-experiment-links a{max-width:100%;min-width:0;overflow-wrap:anywhere}
 @media(max-width:900px){.experiment-dashboard{grid-template-columns:minmax(0,1fr)}.experiment-dashboard:not(.circuit-dashboard)>.workspace-controls[open],.experiment-dashboard>.instrument-panel{height:auto}.experiment-dashboard:not(.circuit-dashboard) .workspace-controls>.controls-panel{max-height:none;overflow:visible}}
 @media(max-width:520px){.experiment-dashboard:not(.circuit-dashboard) .workspace-controls>.controls-panel,.experiment-dashboard .parameter-group{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep the desktop featured hierarchy on a phone without shrinking its cards. */
+@media(max-width:760px){
+ .home-page .featured-secondary{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,80%);gap:16px;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-padding-inline:4px;padding:4px 4px 14px;scrollbar-width:thin}
+ .featured-secondary>*{min-width:0}
+ .featured-secondary .card-content{padding:18px}
+ .featured-secondary .card-content h3{font-size:1.125rem;line-height:1.35}
+ .featured-secondary .featured-all{min-height:96px;padding:20px;font-size:1.25rem}
+}
