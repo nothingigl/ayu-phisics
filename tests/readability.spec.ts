@@ -10,7 +10,7 @@ test("hierarchy, readable type and text zoom at four widths in all languages", a
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   const issues: unknown[] = [];
-  const routes = ["/", "/experiments", "/experiment/7", "/projects", "/project/mini-wind-tunnel"];
+  const routes = ["/", "/experiments", "/experiment/7", "/projects", "/project/sensor-gripper-robot"];
   for (const width of [360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const lang of ["kk", "ru", "en"] as Lang[]) {
@@ -62,9 +62,8 @@ test("favourites and last experiment persist without promising simulation state"
   await page.reload();
   await expect(page.locator(".lab-actions .favorite-button")).toHaveAttribute("aria-pressed", "true");
   await page.goto("/");
-  await expect(page.locator(".resume-panel")).toContainText(dictionaries.en.resumeNote);
-  await expect(page.locator(".resume-panel a")).toHaveAttribute("href", "#/experiment/7");
-  await page.locator(".resume-panel a").click();
+  await expect(page.locator(".resume-panel")).toHaveCount(0);
+  await page.goto("/#/experiment/7");
   await expect(page.locator(".timer")).toContainText("0.00");
   await expect(page.locator(".next-lab a")).toHaveCount(3);
   await page.goto("/#/experiments");
@@ -111,7 +110,8 @@ test("unavailable storage does not break exploration", async ({ page }) => {
   await page.locator(".favorite-button").click();
   await expect(page.locator(".favorite-button")).toHaveAttribute("aria-pressed", "true");
   await page.goto("/#/");
-  await expect(page.locator(".resume-panel a")).toHaveAttribute("href", "#/experiment/1");
+  await expect(page.locator(".resume-panel")).toHaveCount(0);
+  await expect(page.locator(".featured .experiment-card")).toHaveCount(3);
 });
 
 test("all short card titles are searchable in every language", async ({ page }) => {

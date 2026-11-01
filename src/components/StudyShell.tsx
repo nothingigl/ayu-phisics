@@ -1,4 +1,4 @@
-import {ActionGuide,ConceptDiagram,ModelChip} from "./VisualGuide";
+import {ConceptDiagram,ModelChip} from "./VisualGuide";
 import {useCompact} from "../i18n/compact";
 import type { ReactNode } from "react";
 import { useI18n } from "../i18n";
@@ -41,7 +41,7 @@ export function StudyShell({
       {children}
       <ConceptDiagram id={id}/>
       <Accordion title={t.howItWorks} className="explanation">
-        <ActionGuide id={id}/>
+
         <p>{d.guide}</p>
         <p>{d.explanation}</p>
         {notes}

@@ -1,7 +1,6 @@
 import {useCompact} from "../i18n/compact";
-import {ActionGuide} from "../components/VisualGuide";
 import {Accordion} from "../components/Accordion";
-import { normalizeRoute, experimentRoute } from "../experiments/routes";
+import { normalizeRoute } from "../experiments/routes";
 import {
   Component,
   lazy,
@@ -157,7 +156,6 @@ function Card({ id }: { id: number }) {
 function Home() {
   const c=useCompact();
   const { t, lang } = useI18n();
-  const { last, lastMode } = useLearning();
   return (
     <main className="home-page">
       <section className="hero">
@@ -209,36 +207,6 @@ function Home() {
           </div>
         </div>
       </section>
-      {last && (
-        <aside className="resume-panel">
-          <div>
-            <span>{shortTitles[lang][last - 1]}</span>
-            <p>{t.resumeNote}</p>
-          </div>
-          <a className="button" href={"#" + experimentRoute(last, lastMode)}>
-            {t.resume} →
-          </a>
-        </aside>
-      )}
-      <section className="disciplines">
-        {(
-          ["mechanics", "hydro", "aero", "electricity", "optics", "magnetism"] as Category[]
-        ).map((c, i) => (
-          <a key={c} href={`#/experiments?category=${c}`}>
-            <span className={`discipline-icon ${c}`}>
-              <Icon name={c} />
-            </span>
-            <div>
-              <h2>{t[c]}</h2>
-              <span>
-                {experiments.filter((e) => e.category === c).length}{" "}
-                {t.experiments}
-              </span>
-            </div>
-            <span className="arrow">↗</span>
-          </a>
-        ))}
-      </section>
       <section className="featured">
         <div className="section-heading">
           <div>
@@ -256,7 +224,6 @@ function Home() {
         </div>
       </section>
       <FeaturedProjects />
-      <section className="how"><ActionGuide/></section>
     </main>
   );
 }
@@ -381,7 +348,6 @@ function About() {
       <span className="eyebrow">PhysicsMind</span>
       <h1>{t.about}</h1>
       <p className="lead">{c.aboutIntro}</p>
-      <ActionGuide/>
       <Illustration id={9} />
       <Accordion title={t.limits}><p>{t.aboutText}</p><p>{t.limitsText}</p></Accordion>
       <a className="button primary" href="#/experiments">

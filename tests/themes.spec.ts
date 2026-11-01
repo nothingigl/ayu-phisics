@@ -226,7 +226,7 @@ test("all pages and scenes have readable themes, no mobile overflow and stable l
       "/",
       "/experiments",
       "/projects",
-      "/project/mini-wind-tunnel",
+      "/project/sensor-gripper-robot",
       "/about",
       ...Array.from({ length: 14 }, (_, i) => "/experiment/" + (i + 1)),
     ]) {
@@ -278,7 +278,7 @@ test("all pages and scenes have readable themes, no mobile overflow and stable l
           [
             "/",
             "/projects",
-            "/project/mini-wind-tunnel",
+            "/project/sensor-gripper-robot",
             "/experiment/6",
             "/experiment/11",
             "/experiment/14",

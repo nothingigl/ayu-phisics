@@ -5,7 +5,7 @@ import {projects} from '../src/projects/catalog';
 import {projectMessages} from '../src/i18n/projects';
 import {contrastFailures} from './helpers/contrast';
 
-test('five photographed prototypes retain earlier projects and render compact multilingual pages',async({page},info)=>{
+test('only five photographed prototypes render compact multilingual pages',async({page},info)=>{
  test.setTimeout(120000);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  for(const width of [360,1440]){

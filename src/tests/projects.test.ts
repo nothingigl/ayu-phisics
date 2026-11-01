@@ -6,7 +6,8 @@ import { experiments } from "../experiments/catalog";
 import type { Lang } from "../i18n";
 
 test("project content is complete in three languages with honest statuses and valid links", () => {
-  assert.ok(projects.length >= 8);
+  assert.equal(projects.length, 5);
+  assert.ok(projects.every(p=>p.photo));
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
   for (const p of projects) {
     assert.match(p.id, /^[a-z]+(?:-[a-z]+)*$/);
@@ -29,8 +30,7 @@ test("project content is complete in three languages with honest statuses and va
     assert.deepEqual(Object.keys(m).sort(), Object.keys(projectMessages.kk).sort());
     for (const v of Object.values(m)) assert.ok(v.trim() && !v.includes("???"));
   }
-  assert.ok(projects.find(p => p.id === "mini-wind-tunnel")?.relatedExperiments.includes(13));
-  assert.deepEqual(projects.find(p => p.id === "physics-lab")?.relatedExperiments, [1, 11, 13]);
+
 });
 
 test("project search recognises titles, descriptions and tags across languages and composes with category", () => {
@@ -47,13 +47,13 @@ test("project search recognises titles, descriptions and tags across languages a
 });
 
 
-test("five supplied prototype photos have unique local assets and retain all eight earlier projects", async () => {
+test("only five supplied photographed prototypes remain, with unique local assets", async () => {
   const {readFileSync,statSync}=await import('node:fs');
   const photos=projects.filter(p=>p.photo);
   assert.equal(photos.length,5);
   assert.equal(new Set(photos.map(p=>p.photo!.src)).size,5);
   assert.deepEqual(photos.map(p=>p.photo!.source),['IMG_0775.HEIC','IMG_0780.HEIC','IMG_0787.HEIC','IMG_0798.HEIC','IMG_0800.HEIC']);
-  for(const id of ['obstacle-robot','sorting-arm','physics-lab','study-planner','solar-angle','smart-irrigation','insulation','mini-wind-tunnel'])assert.ok(projects.some(p=>p.id===id));
+  for(const id of ['obstacle-robot','sorting-arm','physics-lab','study-planner','solar-angle','smart-irrigation','insulation','mini-wind-tunnel'])assert.ok(!projects.some(p=>p.id===id));
   for(const p of photos) {
     for(const path of [p.photo!.src,p.photo!.thumbnail]) {
       const bytes=readFileSync('public/'+path);

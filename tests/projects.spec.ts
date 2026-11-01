@@ -35,8 +35,7 @@ for (const lang of ["kk", "ru", "en"] as Lang[]) {
       await expect(page.locator(".project-card")).toHaveCount(projects.length);
     }
     await page.goto("/#/project/physics-lab");
-    await page.getByRole("link", { name: m.openLab }).click();
-    await expect(page.locator(".experiment-card")).toHaveCount(18);
+    await expect(page.locator("h1")).toHaveText(m.notFound);
     await page.goto("/#/project/unknown");
     await expect(page.locator("h1")).toHaveText(m.notFound);
   });
@@ -99,14 +98,14 @@ test("responsive layouts, target sizes, keyboard focus and featured cards", asyn
   }
   await page.goto("/#/projects");
   await page.getByRole("searchbox").focus();
-  await page.keyboard.insertText("solar");
+  await page.keyboard.insertText("sensor");
   await expect(page.locator(".project-card")).toHaveCount(1);
   await expect(page.getByRole("searchbox")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.locator(".project-card a")).toBeFocused();
   expect(await page.locator(".project-card a").evaluate(el => getComputedStyle(el).outlineStyle)).toBe("solid");
   await page.keyboard.press("Enter");
-  await expect(page.locator("h1")).toHaveText(projects.find(p => p.id === "solar-angle")!.translations.en.title);
+  await expect(page.locator("h1")).toHaveText(projects[0].translations.en.title);
   await page.screenshot({ path: "test-results/projects-desktop.png", fullPage: true });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.screenshot({ path: "test-results/project-mobile.png", fullPage: true });

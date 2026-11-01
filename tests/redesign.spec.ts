@@ -10,7 +10,7 @@ test("redesign: three-language contrast, layouts, targets and review screenshots
   const errors: string[] = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
-  const routes = ["/", "/experiments", "/experiment/9", "/projects", "/project/solar-angle", "/about"];
+  const routes = ["/", "/experiments", "/experiment/9", "/projects", "/project/sensor-gripper-robot", "/about"];
   for (const width of [360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const lang of ["kk", "ru", "en"] as Lang[]) {
@@ -24,7 +24,7 @@ test("redesign: three-language contrast, layouts, targets and review screenshots
         expect(await contrastFailures(page), `${lang}: ${route}: ${width}`).toEqual([]);
         const small = await page.locator("a:visible, button:visible, input:visible, select:visible, summary:visible").evaluateAll(els => els.filter(el => { const r = el.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).map(el => `${el.tagName} ${el.textContent?.slice(0, 40)}`));
         expect(small, `${lang}: ${route}: ${width}`).toEqual([]);
-        if (lang === "kk" && width !== 768 && ["/", "/experiments", "/experiment/9", "/projects", "/project/solar-angle"].includes(route)) {
+        if (lang === "kk" && width !== 768 && ["/", "/experiments", "/experiment/9", "/projects", "/project/sensor-gripper-robot"].includes(route)) {
           const name = route === "/" ? "home" : route.replaceAll("/", "-").slice(1);
           // Full-page captures do not trigger off-screen lazy images by themselves.
           for (const image of await page.locator("main img").all()) {

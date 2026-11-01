@@ -1,5 +1,5 @@
 import {Workspace,ControlsPanel} from "./Workspace";
-import {ActionGuide,ConceptDiagram,ModelChip} from "./VisualGuide";
+import {ConceptDiagram,ModelChip} from "./VisualGuide";
 import { useExtension } from "../i18n/extension";
 import { canonicalExperiment } from "../experiments/routes";
 import { useTheme } from "../app/Theme";
@@ -542,7 +542,7 @@ function Lab({ model,modeControls }: { model: Model;modeControls?:ReactNode }) {
       <div className="lab-notes">
         <Accordion className="drag-instruction" title={t.drag}>
           <div className="instruction-content">
-            <ActionGuide id={id}/>
+
             <p>{dragInstructions[lang][id-1]}</p>
             <p>{t.dragHint}</p>
             <p>{t.restartNote}</p>

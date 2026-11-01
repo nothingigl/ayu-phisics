@@ -1,10 +1,4 @@
 import {useCompact} from '../i18n/compact';
-const symbols={drag:'M8 3v11m0-7 4-3m-4 3-4-3M3 14l5 6 5-6m4-10v15m-3-3 3 3 3-3',adjust:'M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-6 0v6',play:'m8 4 12 8-12 8V4Z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z'};
-function Glyph({name}:{name:keyof typeof symbols}){return <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d={symbols[name]}/></svg>;}
-export function ActionGuide({id=0}:{id?:number}){
- const c=useCompact(),staticScene=[17,18,19].includes(id);
- return <ol className="action-guide scene-instruction" aria-label={c.help}>{([['drag',c.move],['adjust',c.adjust],[staticScene?'eye':'play',staticScene?c.observe:c.run]] as const).map(([icon,label],i)=><li key={icon}><Glyph name={icon}/><span>{label}</span>{i<2&&<b aria-hidden="true">→</b>}</li>)}</ol>;
-}
 export function ModelChip({id}:{id:number}){const c=useCompact();return <span className="model-chip model-note">{[3,4].includes(id)?c.noAir:[13,14].includes(id)?c.qualitative:[11,12].includes(id)?c.fluid:id===6?c.friction:[17,18].includes(id)?c.paraxial:id===19?c.field:id===22?c.massless:c.ideal}</span>;}
 export function ConceptDiagram({id}:{id:number}){
  const c=useCompact();const tokens:Record<number,string[]>={1:['v × Δt','→','Δx'],2:['a × Δt','→','Δv'],3:['h₀, g','→','t'],4:['v₀, θ, g','→','x, y'],5:['F ÷ m','→','a'],6:['α, μ','F','a'],7:['p₁ + p₂','=','const'],8:['mgh','⇄','½mv²'],9:['L ↑','→','T ↑'],10:['−kx','→','F'],11:['A ↓','→','v ↑'],12:['h ↓','→','v ↓'],13:[c.shape,'→',c.flow],14:['α','→',c.flow],15:['U','I','P'],17:['d₀, f','→','dᵢ, m'],18:['d₀, f','→','dᵢ, m'],19:['N','→','S'],20:['ΔΦ/Δt','ε','I'],21:['ω','ε','P'],22:['m₁, m₂','a','T']};

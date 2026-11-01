@@ -73,10 +73,8 @@ test("legacy routes, mode reset and stored ID migration", async ({ page }) => {
     ),
   );
   await page.goto("/");
-  await expect(page.locator(".resume-panel a")).toHaveAttribute(
-    "href",
-    "#/experiment/13?mode=wing",
-  );
+  await expect(page.locator(".resume-panel")).toHaveCount(0);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("ayu-learning-v1")!).last)).toBe(13);
   expect(
     await page.evaluate(
       () => JSON.parse(localStorage.getItem("ayu-learning-v1")!).favorites,
