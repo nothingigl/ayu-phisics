@@ -1,4 +1,5 @@
 export default {
+  "indicators": "Readings",
   "projectExperimentsTitle": "How do experiments explain this project?",
   "explorePrinciple": "Explore the principle",
 

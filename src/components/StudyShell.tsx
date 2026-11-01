@@ -11,11 +11,13 @@ export function StudyShell({
   children,
   formula,
   notes,
+  compactInfo=false,
 }: {
   id: NewExperimentId;
   children: ReactNode;
   formula: string;
   notes?: ReactNode;
+  compactInfo?:boolean;
 }) {
   const c=useCompact();
   const { t, lang } = useI18n(),
@@ -39,7 +41,8 @@ export function StudyShell({
       </div>
       <ModelChip id={id}/>
       {children}
-      <ConceptDiagram id={id}/>
+      {!compactInfo&&<ConceptDiagram id={id}/>}
+      <div className={compactInfo?"experiment-info":undefined}>
       <Accordion title={t.howItWorks} className="explanation">
 
         <p>{d.guide}</p>
@@ -47,8 +50,7 @@ export function StudyShell({
         {notes}
         <div className="formula">{formula}</div>
       </Accordion>
-      <section className="applications" data-experiment-id={id}>
-        <h2>{t.applicationsHeading}</h2>
+      <InfoPanel experimentId={id} compact={compactInfo} className="applications" title={t.applicationsHeading}>
 
         <div className="application-cards">
           {d.applications.map((example) => (
@@ -58,9 +60,8 @@ export function StudyShell({
             </article>
           ))}
         </div>
-      </section>
-      <section className="next-lab">
-        <h2>{t.relatedExperiments}</h2>
+      </InfoPanel>
+      <InfoPanel compact={compactInfo} className="next-lab" title={t.relatedExperiments}>
         <div className="related-experiment-links">
           {(id === 22 ? [6,8,1] : id >= 19 ? [19,20,21,15].filter(other=>other!==id).slice(0,3) : id < 17
             ? [10, 17, 18]
@@ -71,9 +72,13 @@ export function StudyShell({
             </a>
           ))}
         </div>
-      </section>
+      </InfoPanel>
+      </div>
     </main>
   );
+}
+function InfoPanel({compact,title,className,children,experimentId}:{compact:boolean;title:string;className:string;children:ReactNode;experimentId?:number}){
+ return compact?<Accordion className={className} title={title}>{children}</Accordion>:<section data-experiment-id={experimentId} className={className}><h2>{title}</h2>{children}</section>;
 }
 export function NumberControl({
   label,

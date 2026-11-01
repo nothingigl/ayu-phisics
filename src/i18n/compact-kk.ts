@@ -1,4 +1,5 @@
 export default {
+  "indicators": "Көрсеткіштер",
   "projectExperimentsTitle": "Жоба мен тәжірибелер қалай байланысты?",
   "explorePrinciple": "Тәжірибеде тексеру",
 

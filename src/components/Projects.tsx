@@ -1,5 +1,4 @@
 import {useCompact} from "../i18n/compact";
-import {Accordion} from "./Accordion";
 import {projectExperimentNotes} from "../i18n/project-links";
 import { FilterPanel } from "./FilterPanel";
 import { Icon } from "./Icon";
@@ -63,12 +62,12 @@ export function ProjectDetail({ route }: { route: string }) {
   const p = projects.find(p => p.id === id);
   if (!p) return <main className="empty"><h1>{m.notFound}</h1><a className="button" href={catalogLink(route)}>{m.back}</a></main>;
   const text = p.translations[lang];
-  const sections = ["problem", "steps", "connection", "tools", "phases", "verification", "expected", "limits", "safety"] as const;
   return <main className="project-detail">
     <a className="back" href={catalogLink(route)}>← {m.back}</a>
-    <header className="project-heading"><ProjectIcon category={p.category} /><div><span className="category">{m[p.category]}</span><h1>{text.title}</h1><div className="project-badges"><span>{m[p.difficulty]}</span><span>{m[p.status]}</span></div></div></header>
     <div className={p.photo ? "project-overview" : undefined}>
-      <div>
+      <div className="project-summary">
+    <header className="project-heading"><ProjectIcon category={p.category} /><div><span className="category">{m[p.category]}</span><h1>{text.title}</h1><div className="project-badges"><span>{m[p.difficulty]}</span><span>{m[p.status]}</span></div></div></header>
+
         <p className="project-intro">{text.goal}</p>
         {p.status === "idea" && <p className="project-notice">{c.idea}</p>}
         {p.status === "prototype" && <p className="project-notice">{c.prototype}</p>}
@@ -78,17 +77,6 @@ export function ProjectDetail({ route }: { route: string }) {
         <figcaption className="sr-only">{m.photoCaption}</figcaption>
       </figure>}
     </div>
-    <Accordion title={c.projectDetails} className="project-full-details">
-    <p>{text.intro}</p>
-    {p.status === "prototype" && <p>{m.prototypeNote}</p>}
-    {p.status === "idea" && <p>{m.ideaNote}</p>}
-    <section className="project-section"><h2>{m.goal}</h2><p>{text.goal}</p></section>
-    <div className="project-sections">{sections.map(key => {
-      const value = text[key];
-      if (!value) return null;
-      return <section key={key} className={`project-section project-section-${key}`}><h2>{m[key]}</h2>{Array.isArray(value) ? key === "tools" ? <ul>{value.map(v => <li key={v}>{v}</li>)}</ul> : <ol>{value.map(v => <li key={v}>{v}</li>)}</ol> : <p>{value}</p>}</section>;
-    })}</div>
-    </Accordion>
     {p.relatedExperiments.length > 0 && <section className="project-related" aria-labelledby="project-related-title">
       <h2 id="project-related-title">{c.projectExperimentsTitle}</h2>
       <div className="project-related-links">{p.relatedExperiments.map(id => <article className="project-experiment" key={id}>

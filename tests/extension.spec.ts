@@ -161,7 +161,7 @@ test("build a real circuit using tap terminals, drag, rotation, short circuit an
   await page.getByRole("button", { name: "Бастау", exact: true }).click();
   await expect(page.locator(".graph-panel polyline")).toBeVisible();
   await page.getByRole("button", { name: /Кідірту/ }).click();
-  const pausedReadings = await page.locator(".readings").innerText();
+  const pausedReadings = await page.locator(".readings,.circuit-indicators").innerText();
   await page.locator(".theme-toggle").click();
   await page
     .getByRole("combobox", { name: "Тіл / Язык / Language" })
@@ -169,7 +169,7 @@ test("build a real circuit using tap terminals, drag, rotation, short circuit an
   await page
     .getByRole("combobox", { name: "Тіл / Язык / Language" })
     .selectOption("kk");
-  expect(await page.locator(".readings").innerText()).toBe(pausedReadings);
+  expect(await page.locator(".readings,.circuit-indicators").innerText()).toBe(pausedReadings);
   const graph = await page
     .locator(".graph-panel polyline")
     .getAttribute("points");
@@ -246,9 +246,9 @@ test("optical focus, virtual image and theme preserve parameters", async ({
       .getByRole("spinbutton", { name: m.objectDistance, exact: true })
       .fill("0.1");
     await expect(page.locator(".readings")).toContainText(m.virtual);
-    const before = await page.locator(".readings").innerText();
+    const before = await page.locator(".readings,.circuit-indicators").innerText();
     await page.locator(".theme-toggle").click();
-    expect(await page.locator(".readings").innerText()).toBe(before);
+    expect(await page.locator(".readings,.circuit-indicators").innerText()).toBe(before);
     if (id === 18) {
       await expect(page.locator("[data-screen-status]")).toHaveText(m.noScreen);
       await page

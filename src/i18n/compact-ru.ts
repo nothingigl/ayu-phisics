@@ -1,4 +1,5 @@
 export default {
+  "indicators": "Показатели",
   "projectExperimentsTitle": "Что связывает проект с опытами?",
   "explorePrinciple": "Проверить в опыте",
 

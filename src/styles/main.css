@@ -801,3 +801,46 @@ main.lab-page{width:100%;}.lab-page .lab-heading{margin:8px 0 14px;align-items:c
 .featured-all>span[aria-hidden],.project-experiment>.button>span[aria-hidden]{flex-shrink:0}
 .project-experiment>.button{max-width:100%;white-space:normal;flex-wrap:wrap}
 @media(max-width:1000px){.home-page .hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Project photo and copy occupy separate columns, including the heading. */
+.project-overview{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:40px;align-items:center;margin-top:24px}
+.project-overview .project-heading{align-items:start;margin:0 0 24px;gap:16px}
+.project-overview .project-heading>div{min-width:0}
+.project-overview .project-heading h1{font-size:clamp(28px,2.8vw,40px);line-height:1.2;margin:12px 0 20px;max-width:none;overflow-wrap:anywhere}
+.project-overview .project-icon{width:44px;height:44px;flex-shrink:0}
+.project-overview .project-photo{width:100%;max-width:none;justify-self:stretch}
+.project-overview .project-photo img{width:100%;height:auto}
+/* Circuit controls and a separate display-only instrument panel. */
+.circuit-dashboard{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px;align-items:start;order:2;min-width:0}
+.circuit-dashboard .workspace-controls>.circuit-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.circuit-dashboard .workspace-setup{border-bottom:1px solid var(--border);padding-bottom:16px}
+.circuit-dashboard .workspace-setup>label{max-width:none}
+.circuit-dashboard .component-palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.circuit-dashboard .component-palette button{min-width:0;min-height:44px;padding:10px;white-space:normal;overflow-wrap:anywhere}
+.circuit-dashboard .component-palette button:last-child{grid-column:1/-1}
+.circuit-dashboard .circuit-controls>label:first-of-type,.circuit-dashboard .circuit-controls>.science-toolbar,.circuit-dashboard .circuit-controls>button{grid-column:1/-1}
+.circuit-dashboard .circuit-controls>.science-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.circuit-dashboard .science-toolbar button{padding:10px;white-space:normal;min-width:0;overflow-wrap:anywhere}
+.circuit-indicators{min-width:0;padding:20px;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;max-height:900px;overflow:auto}
+.circuit-indicators h2{font-size:1.25rem;margin:0 0 20px}
+.circuit-indicators .reading-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.circuit-indicators .reading{display:flex;flex-direction:column;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--border);min-width:0;overflow-wrap:anywhere}
+.circuit-indicators .reading:last-child{border:0;padding-bottom:0}.circuit-indicators .reading strong{font-size:1rem}
+/* Three compact information panels, with content available on demand. */
+.experiment-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin:24px 0}
+.experiment-info>details{min-width:0;margin:0;padding:0;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px}
+.experiment-info>details>summary{padding:16px;font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+.experiment-info>details>.accordion-content{padding:0 16px 16px}
+.experiment-info .application-cards,.experiment-info .related-experiment-links{grid-template-columns:minmax(0,1fr);gap:12px}
+.experiment-info .application-card{padding:14px}.experiment-info .application-card h3{font-size:1.125rem}
+.experiment-info .formula{overflow-wrap:anywhere}
+@media(max-width:900px){.circuit-dashboard{grid-template-columns:minmax(0,1fr)}.circuit-indicators{max-height:none}.circuit-indicators .reading-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.project-overview{grid-template-columns:minmax(0,1fr);gap:24px}.project-overview .project-heading h1{font-size:28px}.project-overview .project-photo{max-width:none}.experiment-info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.circuit-dashboard .workspace-controls>.circuit-controls{grid-template-columns:minmax(0,1fr)}.circuit-dashboard .component-palette{grid-template-columns:repeat(2,minmax(0,1fr))}.circuit-indicators .reading-grid{grid-template-columns:minmax(0,1fr)}}
+
+.circuit-dashboard{width:100%;align-self:stretch}
+.circuit-parameters{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;min-width:0}
+.extended-lab .experiment-info>details{margin:0;padding:0}
+.experiment-info>details>summary{min-height:80px}
+@media(max-width:1100px){.circuit-parameters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.circuit-parameters{grid-template-columns:minmax(0,1fr)}}

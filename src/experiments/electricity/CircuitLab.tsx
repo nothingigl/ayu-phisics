@@ -160,7 +160,7 @@ export default function CircuitLab() {
     });
   const result = sim.result;
   return (
-    <StudyShell id={15} formula="ΣI = 0; ΣU = 0; I = U/R; q = CU; I = C·dU/dt" notes={<><p>{m.topologyReset}</p><p>{m.loadModel} {m.lampIndicatorNote}</p><p>{m.boardHint}</p><p>{m.currentNote}</p></>}>
+    <StudyShell id={15} compactInfo formula="ΣI = 0; ΣU = 0; I = U/R; q = CU; I = C·dU/dt" notes={<><p>{m.topologyReset}</p><p>{m.loadModel} {m.lampIndicatorNote}</p><p>{m.boardHint}</p><p>{m.currentNote}</p></>}>
       <Workspace className="science-grid circuit-workspace">
         <section className="scene-panel circuit-scene">
           <div className={"board-viewport"+(zoom===null?" is-fit":"")} ref={viewport}>
@@ -281,6 +281,7 @@ export default function CircuitLab() {
           </div>
 
         </section>
+        <div className="circuit-dashboard">
         <ControlsPanel className="circuit-controls">
           <div className="workspace-setup">
         <label>
@@ -412,7 +413,7 @@ export default function CircuitLab() {
             </button>
           </div>
           {part && (
-            <>
+            <div className="circuit-parameters">
               {["source", "resistor", "capacitor", "lamp", "rheostat", "heater"].includes(part.kind) && (
                 <NumberControl
                   label={m.value}
@@ -476,7 +477,7 @@ export default function CircuitLab() {
                   {m.closed}
                 </label>
               )}
-            </>
+            </div>
           )}
           <label>
             {m.from}
@@ -511,10 +512,8 @@ export default function CircuitLab() {
             {m.connect}
           </button>
         </ControlsPanel>
-      </Workspace>
-      <section className="readings">
-        <h2>{t.measurements}</h2>
-        {!result && <p>{m.startReading}</p>}
+      <aside className="circuit-indicators" aria-labelledby="circuit-indicators-title">
+        <h2 id="circuit-indicators-title">{c.indicators}</h2>
         <div className="reading-grid">
           {circuit.parts
             .filter(
@@ -555,7 +554,9 @@ export default function CircuitLab() {
               </div>
             ))}
         </div>
-      </section>
+      </aside>
+        </div>
+      </Workspace>
       {circuit.parts.some((p) => p.kind === "capacitor") && (
         <Plot
           label={
