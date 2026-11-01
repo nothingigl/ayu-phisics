@@ -844,3 +844,24 @@ main.lab-page{width:100%;}.lab-page .lab-heading{margin:8px 0 14px;align-items:c
 .experiment-info>details>summary{min-height:80px}
 @media(max-width:1100px){.circuit-parameters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.circuit-parameters{grid-template-columns:minmax(0,1fr)}}
+
+/* Short, readable circuit help and two matching instrument panels. */
+.circuit-quick-guide{margin:0;padding-left:22px;font-size:1rem;line-height:1.65}.circuit-quick-guide li+li{margin-top:14px}
+.circuit-dashboard{--circuit-panel-height:clamp(380px,52svh,480px)}
+.circuit-dashboard>.workspace-controls[open],.circuit-dashboard>.circuit-indicators{height:var(--circuit-panel-height);min-height:0;max-height:none}
+.circuit-dashboard>.workspace-controls{overflow:hidden}
+.circuit-dashboard .workspace-controls>.circuit-controls{max-height:calc(var(--circuit-panel-height) - 50px);overflow:auto;align-content:start;gap:12px;padding:14px}
+.circuit-dashboard .workspace-setup{padding:0;border:0}.component-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px}
+.component-picker>label{display:flex;flex-direction:column;gap:6px;min-width:0}.component-picker>button{min-height:44px}
+.circuit-dashboard .circuit-parameters{grid-template-columns:minmax(0,1fr);gap:12px}
+.circuit-advanced{grid-column:1/-1;min-width:0;border-top:1px solid var(--border);margin:0}.circuit-advanced>summary{padding:12px 0;font-size:1rem}
+.circuit-wire-fields,.circuit-position-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}.circuit-position-fields{margin-bottom:16px}.circuit-wire-fields>button{grid-column:1/-1}
+.circuit-dashboard .circuit-indicators{overflow:auto}
+@media(max-width:900px){.circuit-dashboard>.workspace-controls[open],.circuit-dashboard>.circuit-indicators{height:auto}.circuit-dashboard .workspace-controls>.circuit-controls{max-height:none;overflow:visible}}
+@media(max-width:520px){.component-picker,.circuit-wire-fields,.circuit-position-fields{grid-template-columns:minmax(0,1fr)}}
+
+.circuit-dashboard .workspace-setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.circuit-dashboard .component-picker{margin-top:0}.circuit-dashboard .workspace-setup>p{grid-column:1/-1;margin:0}
+.circuit-dashboard .circuit-controls:has(>.science-toolbar)>label:first-of-type{grid-column:auto}
+.circuit-dashboard .circuit-controls>.science-toolbar{grid-column:auto;align-self:end}
+@media(max-width:700px){.circuit-dashboard .workspace-setup{grid-template-columns:minmax(0,1fr)}.circuit-dashboard .circuit-controls:has(>.science-toolbar)>label:first-of-type,.circuit-dashboard .circuit-controls>.science-toolbar{grid-column:1/-1}}

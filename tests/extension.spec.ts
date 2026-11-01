@@ -1,3 +1,4 @@
+import {openCircuitAdvanced} from "./helpers/board";
 import {boardPoint} from "./helpers/board";
 import { test, expect } from "@playwright/test";
 import { experiments } from "../src/experiments/catalog";
@@ -102,7 +103,7 @@ test("legacy routes, mode reset and stored ID migration", async ({ page }) => {
 test("build a real circuit using tap terminals, drag, rotation, short circuit and recovery", async ({
   page,
 }) => {
-  await page.goto("/#/experiment/15");
+  await page.goto("/#/experiment/15");await openCircuitAdvanced(page);
   const m = extensionDictionaries.kk.common;
   await page.getByRole("button", { name: m.clear, exact: true }).click();
   const board = page.locator(".circuit-board");
@@ -111,9 +112,7 @@ test("build a real circuit using tap terminals, drag, rotation, short circuit an
     ["resistor", 340, 140],
     ["switch", 550, 320],
   ] as const) {
-    await page
-      .getByRole("button", { name: "+ " + m[kind], exact: true })
-      .click();
+    await page.getByRole("combobox",{name:m.add,exact:true}).selectOption(kind);
     await board.click({ position: await boardPoint(board,x,y) });
   }
   await expect(board.locator(".part-target")).toHaveCount(3);
@@ -186,7 +185,7 @@ test("mobile placement and terminal connection has keyboard alternatives", async
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 900 });
-  await page.goto("/#/experiment/15");
+  await page.goto("/#/experiment/15");await openCircuitAdvanced(page);
   const m = extensionDictionaries.kk.common;
   await page.getByLabel(m.selected, { exact: true }).selectOption("R1");
   await page.getByRole("button", { name: m.rotate, exact: true }).click();

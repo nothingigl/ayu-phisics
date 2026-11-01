@@ -1,3 +1,4 @@
+import {openCircuitAdvanced} from "./helpers/board";
 import {titles} from '../src/experiments/catalog';
 import {test,expect} from '@playwright/test';
 import {catalogueIds} from '../src/experiments/routes';
@@ -36,7 +37,7 @@ test('expansion, Escape, folding and resize preserve paused and running simulati
 });
 test('responsive board fits without horizontal scroll and retains drag and terminal coordinates after zoom',async({page},info)=>{
  for(const width of [360,1440]){
-  await page.setViewportSize({width,height:900});await page.goto('/#/experiment/15');await page.getByRole('combobox',{name:m.preset,exact:true}).selectOption('0');const board=page.locator('.circuit-board'),viewport=page.locator('.board-viewport');await expect(board).toBeVisible();
+  await page.setViewportSize({width,height:900});await page.goto('/#/experiment/15');await openCircuitAdvanced(page);await page.getByRole('combobox',{name:m.preset,exact:true}).selectOption('0');const board=page.locator('.circuit-board'),viewport=page.locator('.board-viewport');await expect(board).toBeVisible();
   await expect.poll(()=>viewport.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   await page.getByRole('combobox',{name:m.selected,exact:true}).selectOption('R1');await page.getByRole('spinbutton',{name:m.xPosition,exact:true}).fill('340');
   for(const zoom of [false,true]){
@@ -65,7 +66,7 @@ test('fullscreen fallback supports keyboard, themes and translated names on mobi
 
 
 test('circuit fit avoids native scrollbar feedback at fractional sizes and after zoom',async({page},info)=>{
- await page.setViewportSize({width:1393,height:893});await page.goto('/#/experiment/15');
+ await page.setViewportSize({width:1393,height:893});await page.goto('/#/experiment/15');await openCircuitAdvanced(page);
  const viewport=page.locator('.board-viewport'),board=page.locator('.circuit-board');
  for(const theme of ['dark','light']){
   if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('.theme-toggle').click();

@@ -45,9 +45,7 @@ export function StudyShell({
       <div className={compactInfo?"experiment-info":undefined}>
       <Accordion title={t.howItWorks} className="explanation">
 
-        <p>{d.guide}</p>
-        <p>{d.explanation}</p>
-        {notes}
+        {compactInfo&&id===15?<ol className="circuit-quick-guide">{c.circuitQuickGuide.map(text=><li key={text}>{text}</li>)}</ol>:<><p>{d.guide}</p><p>{d.explanation}</p>{notes}</>}
         <div className="formula">{formula}</div>
       </Accordion>
       <InfoPanel experimentId={id} compact={compactInfo} className="applications" title={t.applicationsHeading}>

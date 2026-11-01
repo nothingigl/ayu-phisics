@@ -1,3 +1,4 @@
+import {openCircuitAdvanced} from "./helpers/board";
 import {test,expect} from '@playwright/test';
 import {extensionDictionaries} from '../src/i18n/extension';
 import {contrastFailures} from './helpers/contrast';
@@ -6,8 +7,8 @@ const m=extensionDictionaries.kk.common;
 test.beforeEach(async({page})=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});(page as any).loadErrors=errors;});
 test.afterEach(async({page})=>expect((page as any).loadErrors).toEqual([]));
 test('bulb preset lights from actual current, rheostat dims it and open switch removes power',async({page},info)=>{
- await page.goto('/#/experiment/15');await page.getByRole('combobox',{name:m.preset,exact:true}).selectOption('5');
- for(const name of [m.lamp,m.heater,m.rheostat])await expect(page.getByRole('button',{name:'+ '+name,exact:true})).toBeVisible();
+ await page.goto('/#/experiment/15');await openCircuitAdvanced(page);await page.getByRole('combobox',{name:m.preset,exact:true}).selectOption('5');
+ for(const name of [m.lamp,m.heater,m.rheostat])await expect(page.getByRole('combobox',{name:m.add,exact:true}).locator('option').filter({hasText:name})).toHaveCount(1);
  const lamp=page.locator('.reading').filter({has:page.locator('span',{hasText:'L · '+m.lamp})});
  await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(lamp).toContainText('25%');await expect(lamp.locator('[data-lamp-state]')).toHaveAttribute('data-lamp-state','on');
  const bulbPixel=()=>page.locator('.circuit-board canvas').evaluate(el=>{const c=el as HTMLCanvasElement,b=c.parentElement!,k=c.width/c.getBoundingClientRect().width,scale=Number(b.dataset.scale),x=Number(b.dataset.offsetX)+550*scale,y=Number(b.dataset.offsetY)+312*scale;return Array.from(c.getContext('2d')!.getImageData(Math.round(x*k),Math.round(y*k),1,1).data).slice(0,3)});const onPixel=await bulbPixel();expect(onPixel[0]).toBeGreaterThan(240);expect(onPixel[2]).toBeLessThan(190);
@@ -19,8 +20,8 @@ test('bulb preset lights from actual current, rheostat dims it and open switch r
  await page.getByRole('combobox',{name:m.preset,exact:true}).selectOption('6');await page.getByRole('button',{name:'Бастау',exact:true}).click();await expect(page.locator('.reading').filter({hasText:'H · '+m.heater})).toContainText('0.6666');
 });
 test('all new loads can be placed and wired using taps and accessible terminal buttons at 360px',async({page})=>{
- await page.setViewportSize({width:360,height:900});await page.goto('/#/experiment/15');await page.getByRole('button',{name:m.clear,exact:true}).click();
- for(const [i,name] of [m.lamp,m.rheostat,m.heater].entries()){await page.getByRole('button',{name:'+ '+name,exact:true}).click();await page.getByRole('button',{name:m.add,exact:true}).click();await page.getByRole('spinbutton',{name:m.xPosition,exact:true}).fill(String(120+i*210));await page.getByRole('spinbutton',{name:m.yPosition,exact:true}).fill(String(120+i*120));}
+ await page.setViewportSize({width:360,height:900});await page.goto('/#/experiment/15');await openCircuitAdvanced(page);await page.getByRole('button',{name:m.clear,exact:true}).click();
+ for(const [i,kind] of ['lamp','rheostat','heater'].entries()){await page.getByRole('combobox',{name:m.add,exact:true}).selectOption(kind);await page.getByRole('button',{name:m.add,exact:true}).click();await page.getByRole('spinbutton',{name:m.xPosition,exact:true}).fill(String(120+i*210));await page.getByRole('spinbutton',{name:m.yPosition,exact:true}).fill(String(120+i*120));}
  await expect(page.locator('.part-target')).toHaveCount(3);const options=await page.getByRole('combobox',{name:m.selected,exact:true}).locator('option').allTextContents();expect(options.some(v=>v.includes(m.lamp))).toBe(true);
  const terms=page.locator('.terminal-target');await terms.nth(0).click();await terms.nth(3).click();
  const r=await terms.nth(0).boundingBox();expect(r!.width).toBeGreaterThanOrEqual(44);expect(r!.height).toBeGreaterThanOrEqual(44);

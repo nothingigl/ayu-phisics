@@ -14,3 +14,14 @@ Verification:
 - No Node physics tests were rerun for this UI-only change. No new dependency or deployment. Real mobile devices, old target hardware, Firefox and Safari were not tested.
 
 Screenshots: docs/screenshots/project-circuit-layout/.
+
+
+## Short help and matching compact panels — 2026-11-01
+
+Circuit help now has three short translated steps instead of the long technical explanation. The existing formulas remain. The guide keeps closed-circuit behaviour, voltage/current/power, reset semantics, instrument connection/loading and constant resistance assumptions.
+
+Nine always-visible add buttons were replaced by a component selector plus a conditional Add action. Element actions appear only when something is selected. Precise numeric positioning and keyboard-friendly manual wire connections remain inside an advanced disclosure; no component or connection capability was removed. The repeated reset hint was removed from the controls and retained in the short guide.
+
+On desktop, open controls and display-only readings use the same responsive 380–480 px height; longer content scrolls inside either panel. Preset/component selection and selection/actions share compact rows. On mobile both panels use natural height and stack. Readings never contain controls.
+
+Validation: the production build passed; initial JS gzip 151,789 bytes. All 34 related Chrome/Edge checks passed before the final row arrangement, followed by a rebuilt production version and 10 final circuit/layout checks, all passed. Coverage includes three languages, both themes, 360/1440 px, matching panel heights, concise help, all retained loads, real terminal connections, advanced keyboard fields, short-circuit recovery, bulb dimming, paused state preservation, touch/mouse dragging, fullscreen and fit/zoom. Final desktop screenshot reviewed. The full suite, Node physics tests and physical devices were not rerun for this UI-only update.

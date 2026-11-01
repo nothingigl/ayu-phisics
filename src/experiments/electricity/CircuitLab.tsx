@@ -1,3 +1,4 @@
+import {Accordion} from "../../components/Accordion";
 import {Workspace,ControlsPanel} from "../../components/Workspace";
 import {useCompact} from "../../i18n/compact";
 import {lampState} from "../../rendering/lamp";
@@ -160,7 +161,7 @@ export default function CircuitLab() {
     });
   const result = sim.result;
   return (
-    <StudyShell id={15} compactInfo formula="ΣI = 0; ΣU = 0; I = U/R; q = CU; I = C·dU/dt" notes={<><p>{m.topologyReset}</p><p>{m.loadModel} {m.lampIndicatorNote}</p><p>{m.boardHint}</p><p>{m.currentNote}</p></>}>
+    <StudyShell id={15} compactInfo formula="ΣI = 0; ΣU = 0; I = U/R; q = CU; I = C·dU/dt">
       <Workspace className="science-grid circuit-workspace">
         <section className="scene-panel circuit-scene">
           <div className={"board-viewport"+(zoom===null?" is-fit":"")} ref={viewport}>
@@ -305,36 +306,13 @@ export default function CircuitLab() {
               ),
             )}
           </select>
-        </label>      <p className="compact-hint">↺ {c.resetHint}</p>
-      <div className="component-palette" role="group" aria-label={m.add}>
-        {(
-          [
-            "source",
-            "resistor",
-            "capacitor",
-            "switch",
-            "ammeter",
-            "voltmeter",
-            "lamp",
-            "rheostat",
-            "heater",
-          ] as Kind[]
-        ).map((kind) => (
-          <button
-            key={kind}
-            aria-pressed={adding === kind}
-            onClick={() => {
-              pause();
-              setAdding(kind);
-              setPlacing(false);
-            }}
-          >
-            + {m[kind]}
-          </button>
-        ))}
-        <button disabled={!adding} onClick={() => addAt(360, 260)}>
-          {m.add}
-        </button>
+        </label>
+      <div className="component-picker">
+        <label>{m.add}<select aria-label={m.add} value={adding??""} onChange={event=>{pause();setAdding((event.target.value as Kind)||null);setPlacing(false);}}>
+          <option value="">{m.none}</option>
+          {(["source","resistor","capacitor","switch","ammeter","voltmeter","lamp","rheostat","heater"] as Kind[]).map(kind=><option value={kind} key={kind}>{m[kind]}</option>)}
+        </select></label>
+        {adding&&<button onClick={()=>addAt(360,260)}>{m.add}</button>}
       </div>
       <p>
         {adding
@@ -365,6 +343,7 @@ export default function CircuitLab() {
               ))}
             </select>
           </label>
+          {(part||wire)&&<>
           <div className="science-toolbar">
             <button
               disabled={!part}
@@ -412,6 +391,7 @@ export default function CircuitLab() {
               {m.remove}
             </button>
           </div>
+          </>}
           {part && (
             <div className="circuit-parameters">
               {["source", "resistor", "capacitor", "lamp", "rheostat", "heater"].includes(part.kind) && (
@@ -443,20 +423,6 @@ export default function CircuitLab() {
                   onChange={(v) => parameter("value", v)}
                 />
               )}
-              <NumberControl
-                label={m.xPosition}
-                value={part.x}
-                min={70}
-                max={650}
-                onChange={(v) => move(part.id, v, part.y)}
-              />
-              <NumberControl
-                label={m.yPosition}
-                value={part.y}
-                min={70}
-                max={450}
-                onChange={(v) => move(part.id, part.x, v)}
-              />
               {part.kind === "capacitor" && (
                 <NumberControl
                   label={m.initialU}
@@ -479,6 +445,24 @@ export default function CircuitLab() {
               )}
             </div>
           )}
+          <Accordion className="circuit-advanced" title={c.circuitAdvanced}>
+            {part&&<div className="circuit-position-fields">
+              <NumberControl
+                label={m.xPosition}
+                value={part.x}
+                min={70}
+                max={650}
+                onChange={(v) => move(part.id, v, part.y)}
+              />
+              <NumberControl
+                label={m.yPosition}
+                value={part.y}
+                min={70}
+                max={450}
+                onChange={(v) => move(part.id, part.x, v)}
+              />
+            </div>}
+            <div className="circuit-wire-fields">
           <label>
             {m.from}
             <select
@@ -511,6 +495,8 @@ export default function CircuitLab() {
           >
             {m.connect}
           </button>
+            </div>
+          </Accordion>
         </ControlsPanel>
       <aside className="circuit-indicators" aria-labelledby="circuit-indicators-title">
         <h2 id="circuit-indicators-title">{c.indicators}</h2>
