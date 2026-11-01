@@ -41,6 +41,7 @@ test("home, category navigation, multilingual search and persistence", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Experiments",
   );
+  await page.locator(".filter-toggle").click();
   await page.getByRole("button", { name: /Aerodynamics/ }).click();
   await expect(page.locator(".experiment-card")).toHaveCount(1);
 });

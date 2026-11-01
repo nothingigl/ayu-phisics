@@ -1,6 +1,6 @@
 import {useCompact} from "../i18n/compact";
 import {Accordion} from "./Accordion";
-import {ProjectFlow} from "./VisualGuide";
+import {projectExperimentNotes} from "../i18n/project-links";
 import { FilterPanel } from "./FilterPanel";
 import { Icon } from "./Icon";
 import { useI18n } from "../i18n";
@@ -78,7 +78,6 @@ export function ProjectDetail({ route }: { route: string }) {
         <figcaption className="sr-only">{m.photoCaption}</figcaption>
       </figure>}
     </div>
-    <ProjectFlow id={p.id}/>
     <Accordion title={c.projectDetails} className="project-full-details">
     <p>{text.intro}</p>
     {p.status === "prototype" && <p>{m.prototypeNote}</p>}
@@ -90,7 +89,15 @@ export function ProjectDetail({ route }: { route: string }) {
       return <section key={key} className={`project-section project-section-${key}`}><h2>{m[key]}</h2>{Array.isArray(value) ? key === "tools" ? <ul>{value.map(v => <li key={v}>{v}</li>)}</ul> : <ol>{value.map(v => <li key={v}>{v}</li>)}</ol> : <p>{value}</p>}</section>;
     })}</div>
     </Accordion>
-    {p.relatedExperiments.length > 0 && <section className="project-related"><h2>{m.related}</h2><div className="project-related-links">{p.relatedExperiments.map(id => <a className="button" href={`#/experiment/${id}`} key={id}>{titles[lang][id - 1]} ↗</a>)}</div></section>}
+    {p.relatedExperiments.length > 0 && <section className="project-related" aria-labelledby="project-related-title">
+      <h2 id="project-related-title">{c.projectExperimentsTitle}</h2>
+      <div className="project-related-links">{p.relatedExperiments.map(id => <article className="project-experiment" key={id}>
+        <span className="project-experiment-number" aria-hidden="true">{String(id).padStart(2,'0')}</span>
+        <h3>{titles[lang][id-1]}</h3>
+        <p>{projectExperimentNotes[lang][p.id][id]}</p>
+        <a className="button" href={`#/experiment/${id}`}><span>{c.explorePrinciple}</span><span aria-hidden="true">↗</span><span className="sr-only">: {titles[lang][id-1]}</span></a>
+      </article>)}</div>
+    </section>}
     {p.action === "experiments" && <a className="button primary" href="#/experiments">{m.openLab} ↗</a>}
     <div className="project-return"><a className="button" href={catalogLink(route)}>← {m.back}</a></div>
   </main>;

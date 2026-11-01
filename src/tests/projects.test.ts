@@ -68,3 +68,12 @@ test("only five supplied photographed prototypes remain, with unique local asset
     assert.ok(Object.values(p.translations).every(t=>t.photoAlt && t.photoAlt.length>25));
   }
 });
+
+
+test("project experiment explanations cover exactly the linked stable IDs in every language",async()=>{
+ const {projectExperimentNotes}=await import('../i18n/project-links');
+ for(const lang of ['kk','ru','en'] as const){
+  assert.deepEqual(Object.keys(projectExperimentNotes[lang]).sort(),projects.map(p=>p.id).sort());
+  for(const project of projects){const notes=projectExperimentNotes[lang][project.id];assert.deepEqual(Object.keys(notes).map(Number).sort((a,b)=>a-b),[...project.relatedExperiments].sort((a,b)=>a-b));for(const note of Object.values(notes))assert.ok(note.length>35&&!note.includes('???'));}
+ }
+});

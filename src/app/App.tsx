@@ -128,11 +128,11 @@ function Site() {
     </I18n.Provider>
   );
 }
-function Card({ id }: { id: number }) {
+function Card({ id, prominent=false }: { id: number; prominent?:boolean }) {
   const { lang, t } = useI18n(),
     e = experiments.find((e) => e.id === id)!;
   return (
-    <article className="experiment-card">
+    <article className={"experiment-card"+(prominent?" is-prominent":"")}>
       <a className="experiment-card-link" href={`#/experiment/${id}`}>
         <div className="card-art">
           <Illustration id={id} />
@@ -141,6 +141,7 @@ function Card({ id }: { id: number }) {
         <div className="card-content">
           <span className={`category ${e.category}`}>{t[e.category]}</span>
           <h3>{shortTitles[lang][id - 1]}</h3>
+          {prominent&&<p className="featured-description">{descriptions[lang][id-1]}</p>}
 
           <span className="card-link">
             {t.openCard}
@@ -207,19 +208,12 @@ function Home() {
         </div>
       </section>
       <section className="featured">
-        <div className="section-heading">
-          <div>
-            <h2>{t.featured}</h2>
-
-          </div>
-          <a className="text-link" href="#/experiments">
-            {t.explore} →
-          </a>
-        </div>
-        <div className="card-grid">
-          {[4, 9, 11].map((id) => (
-            <Card id={id} key={id} />
-          ))}
+        <div className="section-heading"><h2>{t.featured}</h2></div>
+        <Card id={4} prominent />
+        <div className="featured-secondary">
+          <Card id={9}/>
+          <Card id={11}/>
+          <a className="featured-all" href="#/experiments"><span>{t.explore}</span><span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <FeaturedProjects />
@@ -276,7 +270,7 @@ function Catalogue() {
 
       </div>
       <div className="catalog-tools">
-        <FilterPanel>
+        <FilterPanel compact>
           <div className="filters" role="group" aria-label={t.catalog}>
             {["all", "mechanics", "hydro", "aero", "electricity", "optics", "magnetism"].map(
               (c) => (

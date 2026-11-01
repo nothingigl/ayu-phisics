@@ -768,3 +768,36 @@ main.lab-page{width:100%;}.lab-page .lab-heading{margin:8px 0 14px;align-items:c
 @media(max-width:760px){.home-page{gap:48px}.home-page>.featured-projects{padding-top:28px}.home-page .section-heading{margin-bottom:24px}.home-page .card-grid,.home-page .project-grid{gap:24px}.home-about{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}.home-about>.button{justify-self:start}}
 
 .about-copy p+p{margin-top:18px}.home-about{align-items:start}.home-about>.button{align-self:end}.about-page>.about-copy{margin-bottom:32px}
+
+/* Compact catalogue disclosure, with real buttons inside rather than menu-item roles. */
+.filter-panel.is-compact{position:relative;width:auto;flex:0 0 auto;z-index:12}
+.filter-panel.is-compact .filter-toggle{display:flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:48px;padding:0;font-size:30px;line-height:1;border-radius:var(--radius-sm)}
+.filter-panel.is-compact .filter-content{position:absolute;left:0;top:calc(100% + 10px);width:min(640px,calc(100vw - 48px));max-height:65svh;overflow:auto;padding:16px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);box-shadow:var(--shadow)}
+.filter-panel.is-compact .filter-content[hidden]{display:none}
+.filter-panel.is-compact .filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-panel.is-compact .filters button{width:auto;display:flex;align-items:center;gap:10px}
+.catalog-tools:has(.is-compact){flex-wrap:nowrap}.catalog-tools:has(.is-compact) .search{order:0;flex:1;max-width:640px}
+/* One lead experience followed by two cards and the catalogue action. */
+.featured .is-prominent .experiment-card-link{display:grid;grid-template-columns:1.2fr 1fr;height:100%}
+.featured .is-prominent .card-art{border-bottom:0;border-right:1px solid var(--border)}
+.featured .is-prominent .illustration{height:300px;min-height:0}
+.featured .is-prominent .card-content{padding:36px;justify-content:center}
+.featured .is-prominent h3{font-size:clamp(26px,3vw,36px)}
+.featured .is-prominent .card-link{margin-top:24px}
+.featured .featured-description{font-size:1rem;line-height:1.6;color:var(--muted);margin:4px 0 0}
+.featured-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.featured-all{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--section);font-size:1.375rem;font-weight:600;min-height:140px}
+.featured-all:hover{border-color:var(--accent);background:var(--surface)}
+.project-related-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.project-related h2{font-size:clamp(24px,2.5vw,32px)}
+.project-experiment{display:flex;flex-direction:column;align-items:start;gap:12px;padding:20px;min-width:0;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+.project-experiment-number{font-size:.875rem;color:var(--accent)}
+.project-experiment h3{margin:0;font-size:1.1875rem}.project-experiment p{margin:0 0 8px;font-size:1rem;color:var(--muted)}
+.project-experiment>.button{margin-top:auto;gap:12px}
+@media(max-width:760px){.featured .is-prominent .experiment-card-link{grid-template-columns:minmax(0,1fr)}.featured .is-prominent .card-art{border-right:0;border-bottom:1px solid var(--border)}.featured .is-prominent .illustration{height:240px}.featured .is-prominent .card-content{padding:24px}.project-related-links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.featured-secondary{grid-template-columns:minmax(0,1fr)}.featured-all{min-height:96px;padding:24px}}
+
+.featured-all>span:first-child,.project-experiment>.button>span:first-child{min-width:0;overflow-wrap:anywhere}
+.featured-all>span[aria-hidden],.project-experiment>.button>span[aria-hidden]{flex-shrink:0}
+.project-experiment>.button{max-width:100%;white-space:normal;flex-wrap:wrap}
+@media(max-width:1000px){.home-page .hero{grid-template-columns:minmax(0,1fr)}}

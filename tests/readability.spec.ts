@@ -67,11 +67,13 @@ test("favourites and last experiment persist without promising simulation state"
   await expect(page.locator(".timer")).toContainText("0.00");
   await expect(page.locator(".next-lab a")).toHaveCount(3);
   await page.goto("/#/experiments");
+  if(await page.locator(".filter-toggle").getAttribute("aria-expanded")==="false")await page.locator(".filter-toggle").click();
   await page.getByRole("button", { name: /Favourites/ }).click();
   await expect(page.locator(".experiment-card")).toHaveCount(1);
   await expect(page.locator(".experiment-card h3")).toHaveText(shortTitles.en[6]);
   await page.reload();
   await expect(page.locator(".experiment-card .favorite-button[aria-pressed='true']")).toHaveCount(1);
+  if(await page.locator(".filter-toggle").getAttribute("aria-expanded")==="false")await page.locator(".filter-toggle").click();
   await page.getByRole("button", { name: /Favourites/ }).click();
   await page.locator(".experiment-card .favorite-button").click();
   await expect(page.locator(".experiment-card")).toHaveCount(0);
