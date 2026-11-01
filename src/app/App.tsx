@@ -1,5 +1,4 @@
 import {useCompact} from "../i18n/compact";
-import {Accordion} from "../components/Accordion";
 import { normalizeRoute } from "../experiments/routes";
 import {
   Component,
@@ -227,7 +226,7 @@ function Home() {
       <section className="home-about" aria-labelledby="home-about-title">
         <div>
           <h2 id="home-about-title">{c.homeAboutTitle}</h2>
-          <div className="about-copy">{c.homeAboutText.split("\n\n").map(paragraph=><p key={paragraph}>{paragraph}</p>)}</div>
+          <p>{c.homeAboutSummary}</p>
         </div>
         <a className="button" href="#/about">{c.homeAboutLink}<span aria-hidden="true">↗</span></a>
       </section>
@@ -355,8 +354,6 @@ function About() {
       <span className="eyebrow">PhysicsMind</span>
       <h1>{c.homeAboutTitle}</h1>
       <div className="about-copy">{c.homeAboutText.split("\n\n").map(paragraph=><p key={paragraph}>{paragraph}</p>)}</div>
-      <Illustration id={9} />
-      <Accordion title={t.limits}><p>{t.aboutText}</p><p>{t.limitsText}</p></Accordion>
       <a className="button primary" href="#/experiments">
         {t.open} ↗
       </a>

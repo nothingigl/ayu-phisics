@@ -14,3 +14,10 @@ The complete browser suite, Safari/Firefox and real mobile/older hardware were n
 Replaced the short About text with the user's complete five Russian paragraphs, without shortening or rewriting them. Kazakh and English translations are stored alongside the Russian copy. The same paragraphs now appear in the home About panel and the separate About page; paragraph spacing adapts to both layouts. No people, awards or facts were added beyond the supplied text. Future plans remain described as plans.
 
 Production build and six related Chrome/Edge checks passed. Tests cover the five paragraphs on both routes, all languages, 360/1440 px, both themes, contrast, horizontal overflow, section spacing, keyboard navigation and the detail link. Mobile About screenshot reviewed. Home/About are intentionally excluded from the old word-reduction threshold because the user requested this longer text; other pages retain that check. Initial JS gzip: 150,764 bytes. The full browser suite and real devices were not rerun.
+
+
+## Short home teaser and cleaner About page — 2026-11-01
+
+The home panel now has a separate short translated summary and retains its existing link to the About page. The About page keeps all five user-provided paragraphs; its pendulum illustration and generic model-limit accordion were removed as requested. Experiment-specific model explanations remain available on their own pages.
+
+Production build and all six related Chrome/Edge checks passed at 360/1440 px across three languages and both themes. Tests verify the short summary, retained full paragraphs, working keyboard link, absence of the removed illustration/accordion, spacing, contrast and page overflow. Mobile About screenshot reviewed. Full suite and physical devices were not rerun. Initial JS gzip: 150,736 bytes.
