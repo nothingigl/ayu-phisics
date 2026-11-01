@@ -766,3 +766,5 @@ main.lab-page{width:100%;}.lab-page .lab-heading{margin:8px 0 14px;align-items:c
 .home-about p{margin:0;max-width:60ch;color:var(--muted)}
 .home-about>.button{gap:16px;white-space:normal;justify-content:center}
 @media(max-width:760px){.home-page{gap:48px}.home-page>.featured-projects{padding-top:28px}.home-page .section-heading{margin-bottom:24px}.home-page .card-grid,.home-page .project-grid{gap:24px}.home-about{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}.home-about>.button{justify-self:start}}
+
+.about-copy p+p{margin-top:18px}.home-about{align-items:start}.home-about>.button{align-self:end}.about-page>.about-copy{margin-bottom:32px}

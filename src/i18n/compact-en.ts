@@ -1,6 +1,6 @@
 export default {
   "homeAboutTitle": "About us",
-  "homeAboutText": "PhysicsMind is a virtual laboratory for learning physics through experiments. Change the conditions, observe the results and explore projects with photographed prototypes.",
+  "homeAboutText": "PhysicsMind is a virtual laboratory that helps you understand physics through experiments. Change parameters, control objects and observe results in real time — even without access to real equipment.\n\nThe site is designed for beginners: school pupils, students and adults curious about how the world of physics works. We help you see what lies behind formulas and numbers and connect calculations to understandable phenomena. Our models use simplifications and complement real experiments.\n\nThe site also features projects created at Khoja Akhmet Yassawi International Kazakh-Turkish University. We explain how they work and how they connect to the laboratory experiments.\n\nIn the future, we plan to add new experiments, release an online PhysicsMind app and open a section featuring selected user projects and our own developments.\n\nOur goal is to help you do more than find an answer — to understand what lies behind it.",
   "homeAboutLink": "More about the project",
 
   "move": "Drag",

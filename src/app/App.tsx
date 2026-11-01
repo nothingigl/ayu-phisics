@@ -227,7 +227,7 @@ function Home() {
       <section className="home-about" aria-labelledby="home-about-title">
         <div>
           <h2 id="home-about-title">{c.homeAboutTitle}</h2>
-          <p>{c.homeAboutText}</p>
+          <div className="about-copy">{c.homeAboutText.split("\n\n").map(paragraph=><p key={paragraph}>{paragraph}</p>)}</div>
         </div>
         <a className="button" href="#/about">{c.homeAboutLink}<span aria-hidden="true">↗</span></a>
       </section>
@@ -353,8 +353,8 @@ function About() {
   return (
     <main className="about-page">
       <span className="eyebrow">PhysicsMind</span>
-      <h1>{t.about}</h1>
-      <p className="lead">{c.aboutIntro}</p>
+      <h1>{c.homeAboutTitle}</h1>
+      <div className="about-copy">{c.homeAboutText.split("\n\n").map(paragraph=><p key={paragraph}>{paragraph}</p>)}</div>
       <Illustration id={9} />
       <Accordion title={t.limits}><p>{t.aboutText}</p><p>{t.limitsText}</p></Accordion>
       <a className="button primary" href="#/experiments">
