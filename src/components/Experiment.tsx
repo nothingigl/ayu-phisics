@@ -1,5 +1,5 @@
-import {Workspace,ControlsPanel} from "./Workspace";
-import {ConceptDiagram,ModelChip} from "./VisualGuide";
+import {Workspace,ControlsPanel,InstrumentPanel} from "./Workspace";
+import {ModelChip} from "./VisualGuide";
 import { useExtension } from "../i18n/extension";
 import { canonicalExperiment } from "../experiments/routes";
 import { useTheme } from "../app/Theme";
@@ -427,37 +427,8 @@ function Lab({ model,modeControls }: { model: Model;modeControls?:ReactNode }) {
               {t.hidden}
             </p>
           )}
-          <div className="readings">
-            <h2>{t.measurements}</h2>
-            <div className="reading-grid">
-              {items.map(([label, value, unit]) => (
-                <div className="reading" key={label}>
-                  <span>{label}</span>
-                  <strong>
-                    {Number.isFinite(value) ? value.toFixed(2) : "—"}{" "}
-                    <small>{unit}</small>
-                  </strong>
-                </div>
-              ))}
-            </div>
-            {id === 6 && <p>{Math.abs(s.v) < 0.001 ? t.stopped : t.sliding}</p>}
-          </div>
-          {[1, 2, 5, 9, 10].includes(id) && (
-            <Graph
-              history={s.history}
-              label={
-                id === 2 || id === 5
-                  ? t.velocity
-                  : id === 9
-                    ? t.angle
-                    : id === 10
-                      ? t.displacement
-                      : t.position
-              }
-              unit={id === 2 || id === 5 ? "m/s" : id === 9 ? "°" : "m"}
-            />
-          )}
         </section>
+        <div className="experiment-dashboard">
         <ControlsPanel>
           {modeControls}
           <label className="quality">
@@ -537,8 +508,51 @@ function Lab({ model,modeControls }: { model: Model;modeControls?:ReactNode }) {
           })}
           <ModelChip id={id}/>
         </ControlsPanel>
+          <InstrumentPanel>
+            <div className="reading-grid">
+              {items.map(([label, value, unit]) => (
+                <div className="reading" key={label}>
+                  <span>{label}</span>
+                  <strong>
+                    {Number.isFinite(value) ? value.toFixed(2) : "—"}{" "}
+                    <small>{unit}</small>
+                  </strong>
+                </div>
+              ))}
+            </div>
+            {id === 6 && <p>{Math.abs(s.v) < 0.001 ? t.stopped : t.sliding}</p>}
+          </InstrumentPanel>
+        </div>
       </Workspace>
-      <ConceptDiagram id={id}/>
+          {[1, 2, 5, 9, 10].includes(id) && (
+            <Graph
+              history={s.history}
+              label={
+                id === 2 || id === 5
+                  ? t.velocity
+                  : id === 9
+                    ? t.angle
+                    : id === 10
+                      ? t.displacement
+                      : t.position
+              }
+              unit={id === 2 || id === 5 ? "m/s" : id === 9 ? "°" : "m"}
+            />
+          )}
+
+      {[2, 5].includes(id) && (
+        <Graph
+          history={s.trail.map((point, i) => [
+            s.history[i]?.[0] ?? 0,
+            point[0],
+          ])}
+          label={t.position}
+          unit="m"
+        />
+      )}
+      <div className="experiment-info">
+        <Accordion className="explanation" title={t.howItWorks}>
+          <p>{descriptions[lang][id-1]}</p>
       <div className="lab-notes">
         <Accordion className="drag-instruction" title={t.drag}>
           <div className="instruction-content">
@@ -549,7 +563,7 @@ function Lab({ model,modeControls }: { model: Model;modeControls?:ReactNode }) {
             <small>{t.keyboard}</small>
           </div>
         </Accordion>
-        <Accordion className="explanation" title={t.howItWorks}>
+        <Accordion className="model-details" title={t.limits}>
           <p>{explanations[lang][id - 1]}</p>
           {id === 9 && <p>{t.smallAngle}</p>}
           {id === 6 && <p>{t.staticFriction}</p>}
@@ -574,30 +588,14 @@ function Lab({ model,modeControls }: { model: Model;modeControls?:ReactNode }) {
           </Accordion>
         )}
       </div>
-      {[2, 5].includes(id) && (
-        <Graph
-          history={s.trail.map((point, i) => [
-            s.history[i]?.[0] ?? 0,
-            point[0],
-          ])}
-          label={t.position}
-          unit="m"
-        />
-      )}
-      <RealLifeApplications experimentId={id} />
-      <section className="next-lab">
-        <h2>{t.relatedExperiments}</h2>
+        </Accordion>
+        <Accordion className="applications-panel" title={t.applicationsHeading}><RealLifeApplications experimentId={id} compact /></Accordion>
+        <Accordion className="next-lab" title={t.relatedExperiments}>
         <div className="related-experiment-links">
-          {relatedExperiments[id - 1].map((other) => (
-            <a href={`#/experiment/${other}`} key={other}>
-              <span className="related-title">
-                {shortTitles[lang][other - 1]}
-              </span>
-              <span aria-hidden="true">→</span>
-            </a>
-          ))}
+          {relatedExperiments[id - 1].map(other=><a href={`#/experiment/${other}`} key={other}><span className="related-title">{shortTitles[lang][other-1]}</span><span aria-hidden="true">→</span></a>)}
         </div>
-      </section>
+        </Accordion>
+      </div>
     </main>
   );
 }

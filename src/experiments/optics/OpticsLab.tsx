@@ -1,4 +1,4 @@
-import {Workspace,ControlsPanel} from "../../components/Workspace";
+import {Workspace,ControlsPanel,InstrumentPanel} from "../../components/Workspace";
 import {useCompact} from "../../i18n/compact";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
@@ -123,6 +123,7 @@ export default function OpticsLab({ id }: { id: 17 | 18 }) {
           </div>
           <div className="ray-legend"><span><i/> {c.realRay}</span><span><i className="dashed"/> {c.virtualRay}</span></div>
         </section>
+        <div className="experiment-dashboard">
         <ControlsPanel>
           <label>
             {m.mode}
@@ -180,9 +181,7 @@ export default function OpticsLab({ id }: { id: 17 | 18 }) {
             />
           )}
         </ControlsPanel>
-      </Workspace>
-      <section className="readings" aria-live="polite">
-        <h2>{t.measurements}</h2>
+      <InstrumentPanel>
         <div className="reading-grid">
           {[
             [m.objectDistance, p.distance + " m"],
@@ -216,7 +215,10 @@ export default function OpticsLab({ id }: { id: 17 | 18 }) {
                 : m.notFocused}
           </p>
         )}
-      </section>
+      </InstrumentPanel>
+        </div>
+      </Workspace>
+
 
     </StudyShell>
   );

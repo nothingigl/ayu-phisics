@@ -1,0 +1,17 @@
+# Shared layout for all 18 experiments — 2026-11-01
+
+All 18 canonical experiments now use the same structure: the existing scene/transport, a two-column controls/readings dashboard, existing graphs where relevant, then three information disclosures. On desktop the two panels share the responsive 380–480 px height; long contents scroll internally. Below 900 px the panels stack and use natural height. Readings have no buttons, fields or selectors; the generic reading panel can receive keyboard focus for scrolling.
+
+Mechanics/hydrodynamics/aerodynamics readings were moved from below the scene into the dashboard without changing values or units. Optics retains signed distances, magnification, image classification and screen-focus status in its reading pane. Magnetic readings and the lamp indicator now have their own pane; the static magnet experiment also displays its actual controlled horizontal/vertical position. Pulley tension, acceleration and energy values retain their existing calculations. Circuit behaviour and its advanced controls remain as before.
+
+Every experiment has How it works, real-life applications and related experiments in the same compact row, stacked on mobile. Long model notes and formulas remain reachable inside the explanatory disclosure; purpose and operating guidance appear first. The extra concept strips were removed. All three real-life examples, photos/credits where present, parameter groups, quality controls, modes, histories and graphs remain available. No physics/solver/integrator or animation-loop code was modified.
+
+Validation:
+- Production build passed. Initial JavaScript gzip: 151,795 bytes, within the 250,000-byte budget. Existing uncompressed chunk advisory remains.
+- Broad related browser run in installed Chrome and Edge: 60/64 passed. The four failures were repeated assertions comparing inner rather than outer disclosure borders and expecting the final paragraph of a deliberately closed nested note to be visible. Assertions now compare outer frames and the visible short guidance. Screenshot review also corrected an application-style rule that removed one disclosure border.
+- Final rebuilt production version: all eight all-dashboard/compact tests passed in both browsers. These cover every canonical experiment at 360, 768 and 1440 px, all three languages, both themes, equal desktop heights, mobile stacking, no interactive controls in readings, three framed information disclosures, available application cards, no horizontal page overflow and contrast.
+- A separate final case visits every experiment, starts/pauses dynamic scenes where applicable, folds controls, changes theme/language, operates information summaries with the keyboard, and confirms unchanged readings, time and canvas identity. Static optics/field scenes remain static.
+- Broad-run checks passed for touch/mouse drag, legacy routes, real circuit connections and short-circuit recovery, RC graphs, optics singularities, pulley dynamics, magnetic induction/generator behaviour, hidden-tab pause, fullscreen, fit/zoom, favourites/storage, and 100/200% text readability.
+- Final desktop pendulum/induction and mobile optics screenshots reviewed; captures are in docs/screenshots/all-experiment-dashboards/.
+
+The complete UI suite and Node physics tests were not rerun for this presentation-only update. Real devices, target old hardware, Firefox and Safari were not tested. No dependency added and no deployment performed.

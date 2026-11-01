@@ -9,8 +9,10 @@ import {
 
 export function RealLifeApplications({
   experimentId,
+  compact=false,
 }: {
   experimentId: number;
+  compact?:boolean;
 }) {
   const { t } = useI18n();
   const c=useCompact();
@@ -24,7 +26,7 @@ export function RealLifeApplications({
       aria-labelledby={headingId}
       data-experiment-id={experimentId}
     >
-      <h2 id={headingId}>{t.applicationsHeading}</h2>
+      <h2 className={compact?"sr-only":undefined} id={headingId}>{t.applicationsHeading}</h2>
 
       <div className="application-cards">
         {content.examples.map((example, index) => {

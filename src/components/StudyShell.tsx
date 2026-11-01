@@ -1,4 +1,4 @@
-import {ConceptDiagram,ModelChip} from "./VisualGuide";
+import {ModelChip} from "./VisualGuide";
 import {useCompact} from "../i18n/compact";
 import type { ReactNode } from "react";
 import { useI18n } from "../i18n";
@@ -11,7 +11,7 @@ export function StudyShell({
   children,
   formula,
   notes,
-  compactInfo=false,
+  compactInfo=true,
 }: {
   id: NewExperimentId;
   children: ReactNode;
@@ -41,11 +41,10 @@ export function StudyShell({
       </div>
       <ModelChip id={id}/>
       {children}
-      {!compactInfo&&<ConceptDiagram id={id}/>}
       <div className={compactInfo?"experiment-info":undefined}>
       <Accordion title={t.howItWorks} className="explanation">
 
-        {compactInfo&&id===15?<ol className="circuit-quick-guide">{c.circuitQuickGuide.map(text=><li key={text}>{text}</li>)}</ol>:<><p>{d.guide}</p><p>{d.explanation}</p>{notes}</>}
+        {compactInfo&&id===15?<ol className="circuit-quick-guide">{c.circuitQuickGuide.map(text=><li key={text}>{text}</li>)}</ol>:<><p>{d.guide}</p><p>{d.goal}</p><Accordion title={t.limits} className="model-details"><p>{d.explanation}</p>{notes}</Accordion></>}
         <div className="formula">{formula}</div>
       </Accordion>
       <InfoPanel experimentId={id} compact={compactInfo} className="applications" title={t.applicationsHeading}>

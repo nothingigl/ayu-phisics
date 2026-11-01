@@ -1,4 +1,4 @@
-import {Workspace,ControlsPanel} from "../../components/Workspace";
+import {Workspace,ControlsPanel,InstrumentPanel} from "../../components/Workspace";
 import {useCompact} from "../../i18n/compact";
 import {useEffect,useRef,useState} from 'react';
 import {useI18n} from '../../i18n';
@@ -41,14 +41,19 @@ export default function PulleyLab(){
     <p className="timer">t = {sim.engine.s.t.toFixed(2)} s</p>
 
    </section>
+   <div className="experiment-dashboard">
    <ControlsPanel>
     <div className="science-toolbar" role="group" aria-label={m.mode}>{([1,2] as const).map(n=><button key={n} className={n===sim.strands?'primary':''} aria-pressed={n===sim.strands} onClick={()=>act(()=>sim.configure(sim.mass,n))}>{n===1?m.fixedPulley:m.movingPulley}</button>)}</div>
     <NumberControl label={m.leftMass} value={sim.mass} min={1} max={50} unit="kg" onChange={mass=>act(()=>sim.configure(mass,sim.strands))}/>
     <NumberControl label={m.rightMass} value={sim.rightMass} min={1} max={50} unit="kg" onChange={mass=>act(()=>sim.configure(sim.mass,sim.strands,mass))}/>
     <NumberControl label={m.leftPosition} value={Number(sim.pull.toFixed(3))} min={-.8} max={.8} step={.01} unit="m" onChange={pull=>act(()=>sim.move(pull))}/>
    </ControlsPanel>
-  </Workspace>
+   <InstrumentPanel>
   <div className="reading-grid pulley-readings">{entries.map(([label,value,unit])=><div className="reading" key={label}><span>{label}</span><strong data-measure={label}>{sim.engine.s.ended && [m.pulleyAcceleration,m.ropeTension,m.leftSupport].includes(label) ? '—' : value.toFixed(2)} {unit}</strong></div>)}</div>
+   </InstrumentPanel>
+   </div>
+  </Workspace>
+
 
   <Plot label={m.pulleyGraph} points={sim.engine.s.history} xLabel="t / s" unit="m"/>
  </StudyShell>;

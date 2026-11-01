@@ -282,7 +282,7 @@ export default function CircuitLab() {
           </div>
 
         </section>
-        <div className="circuit-dashboard">
+        <div className="circuit-dashboard experiment-dashboard">
         <ControlsPanel className="circuit-controls">
           <div className="workspace-setup">
         <label>

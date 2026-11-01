@@ -1,4 +1,4 @@
-import {Workspace,ControlsPanel} from "../../components/Workspace";
+import {Workspace,ControlsPanel,InstrumentPanel} from "../../components/Workspace";
 import {lampState} from "../../rendering/lamp";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n';
@@ -85,7 +85,7 @@ export default function MagnetismLab({ id }: {
         string,
         number,
         string
-    ][] = id === 19 ? (sim.p.electromagnetic ? [[m.centreField + ' |B|', Math.abs(centreField(sim.p)) * 1000, 'mT']] : []) : [
+    ][] = id === 19 ? [[m.magnetPosition,sim.x,'m'],[m.blockHeight,sim.y,'m'],...(sim.p.electromagnetic ? [[m.centreField + ' |B|', Math.abs(centreField(sim.p)) * 1000, 'mT']] as [string,number,string][] : [])] : [
         [m.flux, sim.flux * 1000, 'mWb'], [m.emf, sim.emf, 'V'], [m.loadCurrent, sim.current, 'A'], [m.power, sim.power, 'W'], [m.loadEnergy, sim.energy, 'J'], [m.mechanicalWork, sim.work, 'J']
     ];
     const theory = useMemo<[
@@ -130,10 +130,8 @@ export default function MagnetismLab({ id }: {
     </div>
     {id !== 19 && <div><p className="timer">t = {sim.engine.s.t.toFixed(2)} s</p><p className="control-help">{sim.engine.running ? (sim.automatic ? m.autoMotion : m.manualMotion) : t.ready}</p></div>}
 
-    {id !== 19 && <div className={"lamp-status induction-lamp-status "+(lampState(sim.power,.002).on?'is-on':'is-off')} data-lamp-state={lampState(sim.power,.002).on?'on':'off'}>{m.lamp}: {lampState(sim.power,.002).on?'◉ '+m.lampOn:'○ '+m.lampOff}</div>}
-
-    {!!entries.length && <div className="reading-grid magnetic-readings">{entries.map(([label, value, unit]) => <div className="reading" key={label}><span>{label}</span><strong data-measure={label}>{value.toFixed(4)} <small>{unit}</small></strong></div>)}</div>}
    </section>
+   <div className="experiment-dashboard">
    <ControlsPanel className="magnetic-controls">
     {id === 19 && <div className="science-toolbar" role="group" aria-label={m.mode}>{[false, true].map(value => <button key={String(value)} aria-pressed={sim.p.electromagnetic === value} className={sim.p.electromagnetic === value ? 'primary' : ''} onClick={() => set('electromagnetic', value)}>{value ? m.electromagnet : m.permanent}</button>)}</div>}
     {id !== 21 && controls(m.magnetPosition, Number(sim.x.toFixed(3)), -.65, .65, .01, 'm', position)}
@@ -148,6 +146,12 @@ export default function MagnetismLab({ id }: {
     {id === 21 && controls(m.frameAngle, Number(sim.angle.toFixed(1)), 0, 360, 1, '°', position)}
     {id === 19 ? (sim.p.electromagnetic && <p className="control-help">L = 0.24 m</p>) : <p className="control-help">A = 0.008 m²</p>}
    </ControlsPanel>
+   <InstrumentPanel>
+    {id !== 19 && <div className={"lamp-status induction-lamp-status "+(lampState(sim.power,.002).on?'is-on':'is-off')} data-lamp-state={lampState(sim.power,.002).on?'on':'off'}>{m.lamp}: {lampState(sim.power,.002).on?'◉ '+m.lampOn:'○ '+m.lampOff}</div>}
+
+    {!!entries.length && <div className="reading-grid magnetic-readings">{entries.map(([label, value, unit]) => <div className="reading" key={label}><span>{label}</span><strong data-measure={label}>{value.toFixed(4)} <small>{unit}</small></strong></div>)}</div>}
+   </InstrumentPanel>
+   </div>
   </Workspace>
   {id !== 19 && <>
    <Plot points={curve} label={id === 21 ? m.emfAngle : m.emfTime} xLabel={id === 21 ? '°' : m.seconds} unit="V" marker={id === 21 && sim.engine.running && sim.automatic ? [sim.angle, generator(sim.angle * Math.PI / 180, sim.p).emf] : undefined}/>

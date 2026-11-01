@@ -865,3 +865,20 @@ main.lab-page{width:100%;}.lab-page .lab-heading{margin:8px 0 14px;align-items:c
 .circuit-dashboard .circuit-controls:has(>.science-toolbar)>label:first-of-type{grid-column:auto}
 .circuit-dashboard .circuit-controls>.science-toolbar{grid-column:auto;align-self:end}
 @media(max-width:700px){.circuit-dashboard .workspace-setup{grid-template-columns:minmax(0,1fr)}.circuit-dashboard .circuit-controls:has(>.science-toolbar)>label:first-of-type,.circuit-dashboard .circuit-controls>.science-toolbar{grid-column:1/-1}}
+
+/* Shared laboratory dashboard: controls on the left, display-only values on the right. */
+.experiment-dashboard{--experiment-panel-height:clamp(380px,52svh,480px);display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px;align-items:start;width:100%;align-self:stretch;order:2;min-width:0}
+.experiment-dashboard:not(.circuit-dashboard)>.workspace-controls[open],.experiment-dashboard>.instrument-panel{height:var(--experiment-panel-height);min-height:0;max-height:none}
+.experiment-dashboard:not(.circuit-dashboard)>.workspace-controls{overflow:hidden}
+.experiment-dashboard:not(.circuit-dashboard) .workspace-controls>.controls-panel{max-height:calc(var(--experiment-panel-height) - 50px);overflow:auto;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px}
+.experiment-dashboard .parameter-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+.experiment-dashboard .instrument-panel{margin:0;padding:20px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface);overflow:auto;min-width:0}
+.instrument-panel h2{font-size:1.25rem;margin:0 0 20px}
+.instrument-panel .reading-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;padding:0}
+.instrument-panel .reading{min-width:0;display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.instrument-panel .reading:last-child{border:0}.instrument-panel .reading strong{font-size:1rem}
+.instrument-panel .induction-lamp-status{margin:0 0 16px}
+.experiment-info .applications:not(details){margin:0;padding:0;background:transparent;border:0}.experiment-info .lab-notes{display:block;margin:0}
+.experiment-info .related-experiment-links a{max-width:100%;min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.experiment-dashboard{grid-template-columns:minmax(0,1fr)}.experiment-dashboard:not(.circuit-dashboard)>.workspace-controls[open],.experiment-dashboard>.instrument-panel{height:auto}.experiment-dashboard:not(.circuit-dashboard) .workspace-controls>.controls-panel{max-height:none;overflow:visible}}
+@media(max-width:520px){.experiment-dashboard:not(.circuit-dashboard) .workspace-controls>.controls-panel,.experiment-dashboard .parameter-group{grid-template-columns:minmax(0,1fr)}}

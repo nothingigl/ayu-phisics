@@ -8,6 +8,10 @@ export function ControlsPanel({children,className=''}:{children:ReactNode;classN
   <div className={'controls-panel '+className}>{children}</div>
  </details>;
 }
+export function InstrumentPanel({children,className=''}:{children:ReactNode;className?:string}){
+ const c=useCompact();
+ return <aside className={'readings instrument-panel '+className} aria-label={c.indicators} tabIndex={0}><h2>{c.indicators}</h2>{children}</aside>;
+}
 export function Workspace({children,className=''}:{children:ReactNode;className?:string}){
  const c=useCompact(),root=useRef<HTMLElement>(null),button=useRef<HTMLButtonElement>(null),returnFocus=useRef<HTMLElement|null>(null);
  const [expanded,setExpanded]=useState(false);

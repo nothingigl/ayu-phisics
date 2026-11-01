@@ -94,6 +94,8 @@ test("mobile filters and progressive explanations support keyboard and expanded 
   await expect(page.locator(".workspace-controls > summary")).toBeVisible();
   await expect(page.locator(".model-note")).toBeVisible();
   for (const selector of [".explanation", ".formula-details", ".application-details"]) {
+    if(selector===".formula-details")await page.locator(".experiment-info > .explanation > summary").click();
+    if(selector===".application-details")await page.locator(".applications-panel > summary").click();
     const details=page.locator(selector).first();
     const summary = details.locator(":scope > summary");
     await expect(summary).toHaveAttribute("aria-expanded", "false");

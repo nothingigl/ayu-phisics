@@ -29,7 +29,7 @@ test('magnet mouse drag preserves grab offset; keyboard, zero-current electromag
  const position=page.getByRole('spinbutton',{name:m.magnetPosition,exact:true});expect(Number(await position.inputValue())).toBeCloseTo(-.12,2);
  const height=page.getByRole('spinbutton',{name:m.blockHeight,exact:true});expect(Number(await height.inputValue())).toBeCloseTo(.07,2);
  await canvas.focus();await page.keyboard.press('ArrowRight');expect(Number(await position.inputValue())).toBeCloseTo(-.1,2);
- await page.getByRole('button',{name:m.electromagnet,exact:true}).click();await page.getByRole('spinbutton',{name:m.coilCurrent,exact:true}).fill('0');await expect(page.locator('.magnetic-readings strong')).toContainText('0.0000');
+ await page.getByRole('button',{name:m.electromagnet,exact:true}).click();await page.getByRole('spinbutton',{name:m.coilCurrent,exact:true}).fill('0');await expect(page.locator('.magnetic-readings strong').last()).toContainText('0.0000');
  await page.locator('.theme-toggle').click();await expect(position).toHaveValue('-0.1');
 });
 test('manual induction generates real history without auto; pause and reset preserve energy correctly',async({page})=>{
