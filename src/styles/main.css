@@ -891,3 +891,12 @@ main.lab-page{width:100%;}.lab-page .lab-heading{margin:8px 0 14px;align-items:c
  .featured-secondary .card-content h3{font-size:1.125rem;line-height:1.35}
  .featured-secondary .featured-all{min-height:96px;padding:20px;font-size:1.25rem}
 }
+
+/* Installation is optional; the normal website remains available. */
+.pwa-install{position:relative;flex-shrink:0}
+.pwa-install-button{width:44px;height:44px;padding:10px;display:grid;place-items:center;border-radius:50%}
+.pwa-install-hint{position:absolute;right:0;top:52px;z-index:30;width:min(280px,calc(100vw - 32px));padding:16px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.pwa-install-hint p{margin:0 0 12px}
+canvas,.board-viewport{overscroll-behavior:contain}
+
+@media(max-width:760px){.pwa-install-hint{position:fixed;top:128px;left:16px;right:16px;width:auto}}
