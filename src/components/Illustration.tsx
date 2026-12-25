@@ -5,200 +5,236 @@ export function Illustration({
   id: number;
   hero?: boolean;
 }) {
-  if(id===22)return <svg className="illustration" viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="var(--scene-bg)"/><g fill="none" stroke="var(--scene-edge)" strokeWidth="4"><path d="M70 25H290M125 25V60M210 25V60"/><circle cx="210" cy="65" r="25"/><circle cx="150" cy="125" r="25"/><path d="M125 30V125a25 25 0 0 0 50 0V65a35 35 0 0 1 70 0V160"/><path d="M150 150V165"/></g><rect x="123" y="164" width="54" height="25" rx="5" fill="var(--scene-teal)"/><rect x="221" y="151" width="48" height="32" rx="5" fill="var(--scene-blue)"/></svg>;
-  if(id>=19)return <svg className="illustration" viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="var(--scene-bg)"/><g fill="none" stroke="var(--scene-teal)" strokeWidth="2"><path d="M50 100C50 10 310 10 310 100M50 100C50 190 310 190 310 100M50 100H310"/>{[85,150,220,280].map(x=><path key={x} d={"M"+x+" 96l6 4-6 4"}/>)}</g><rect x="105" y="78" width="75" height="44" rx="6" fill="#b23d55"/><rect x="180" y="78" width="75" height="44" rx="6" fill="#295fa5"/><text x="139" y="108" fill="white" fontSize="22">N</text><text x="210" y="108" fill="white" fontSize="22">S</text>{id>=20&&<g stroke="var(--scene-warmInk)" fill="none" strokeWidth="3">{[0,1,2,3,4,5].map(i=><ellipse key={i} cx={169+i*8} cy="100" rx="13" ry="60"/>)}</g>}</svg>;
-  if(id>=15)return <svg className="illustration" viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="var(--scene-bg)"/>{id<17?<g fill="none" stroke="var(--scene-edge)" strokeWidth="3"><path d="M60 95V45H140M220 45H300V155H60V115M170 30V65m15-40v45M140 45h30m15 0h35"/><path d="M130 140h100v30H130zM60 95h0M45 95h30m-30 20h30"/><path d="M60 155H130M230 155H300"/></g>:<g fill="none" strokeWidth="3"><path d="M20 110H340M180 30V170" stroke="var(--scene-edge)"/><path d="M70 110V55l-8 10m8-10 8 10M70 55H180L285 145M70 55 285 145" stroke="var(--scene-blue)"/><path d={id===17?'M190 25Q150 100 190 175':'M180 25Q215 100 180 175Q145 100 180 25'} stroke="var(--scene-teal)"/></g>}</svg>;
+  if (id === 22) {
+    return (
+      <svg className="illustration" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+        <g stroke="var(--scene-edge)" strokeWidth="3.5" strokeLinecap="round">
+          <path d="M70 26H290" strokeWidth="6" />
+          <path d="M125 28V62M210 28V62" />
+          <circle cx="210" cy="65" r="24" fill="var(--surface)" />
+          <circle cx="210" cy="65" r="5" fill="var(--scene-edge)" />
+          <circle cx="150" cy="124" r="24" fill="var(--surface)" />
+          <circle cx="150" cy="124" r="5" fill="var(--scene-edge)" />
+          <path d="M125 32V124a24 24 0 0 0 49 0V65a35 35 0 0 1 71 0V154" strokeWidth="2.5" stroke="var(--scene-teal)" />
+          <path d="M150 148V163" strokeWidth="2.5" stroke="var(--scene-teal)" />
+        </g>
+        <rect x="122" y="162" width="56" height="26" rx="6" fill="var(--scene-body)" stroke="var(--scene-edge)" strokeWidth="2" />
+        <rect x="221" y="148" width="48" height="34" rx="6" fill="var(--scene-warm)" stroke="var(--scene-edge)" strokeWidth="2" />
+      </svg>
+    );
+  }
+
+  if (id >= 19) {
+    return (
+      <svg className="illustration" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+        <g stroke="var(--scene-teal)" strokeWidth="1.8" opacity="0.88">
+          <path d="M46 100C46 12 314 12 314 100M46 100C46 188 314 188 314 100M46 100H314" />
+          <path d="M72 100C72 34 288 34 288 100M72 100C72 166 288 166 288 100" opacity="0.45" />
+          {[82, 150, 224, 282].map((x) => (
+            <path key={x} d={`M${x} 96l6 4-6 4`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          ))}
+        </g>
+        <rect x="104" y="78" width="76" height="44" rx="6" fill="#a83d52" stroke="var(--scene-edge)" strokeWidth="2" />
+        <rect x="180" y="78" width="76" height="44" rx="6" fill="#2a5d9e" stroke="var(--scene-edge)" strokeWidth="2" />
+        <text x="142" y="107" textAnchor="middle" fill="#fff" fontFamily="ui-sans-serif, sans-serif" fontWeight="700" fontSize="20">N</text>
+        <text x="218" y="107" textAnchor="middle" fill="#fff" fontFamily="ui-sans-serif, sans-serif" fontWeight="700" fontSize="20">S</text>
+        {id >= 20 && (
+          <g stroke="var(--scene-warmInk)" strokeWidth="2.8" opacity="0.92">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <ellipse key={i} cx={166 + i * 9} cy="100" rx="13" ry="60" />
+            ))}
+          </g>
+        )}
+      </svg>
+    );
+  }
+
+  if (id >= 15) {
+    return (
+      <svg className="illustration" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+        {id < 17 ? (
+          <g stroke="var(--scene-edge)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M64 95V46H168M190 46H296V154H230M130 154H64V115" />
+            <path d="M168 28V64" stroke="var(--scene-teal)" strokeWidth="4" />
+            <path d="M190 36V56" stroke="var(--scene-teal)" strokeWidth="2.5" />
+            <rect x="130" y="138" width="100" height="32" rx="6" fill="var(--scene-fill)" stroke="var(--scene-edge)" />
+            <path d="M46 95h36M50 115h28" stroke="var(--scene-warmInk)" strokeWidth="3" />
+            <circle cx="64" cy="46" r="4" fill="var(--scene-warm)" />
+            <circle cx="296" cy="46" r="4" fill="var(--scene-warm)" />
+            <circle cx="296" cy="154" r="4" fill="var(--scene-warm)" />
+            <circle cx="64" cy="154" r="4" fill="var(--scene-warm)" />
+          </g>
+        ) : (
+          <g strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M24 104H336" stroke="var(--scene-guide)" strokeDasharray="4 6" strokeWidth="1.6" />
+            <path d="M180 24V176" stroke="var(--scene-guide)" strokeDasharray="3 5" strokeWidth="1.2" opacity="0.6" />
+            <path d="M74 104V54m-7 9 7-9 7 9" stroke="var(--scene-warmInk)" strokeWidth="2.8" />
+            <path d="M74 54H180L286 146M74 54L286 146" stroke="var(--scene-blue)" strokeWidth="2.2" />
+            <circle cx="286" cy="146" r="4" fill="var(--scene-blue)" />
+            <path
+              d={id === 17 ? "M192 28Q152 104 192 178" : "M180 28Q214 104 180 178Q146 104 180 28"}
+              fill={id === 18 ? "var(--scene-fill)" : "none"}
+              fillOpacity="0.65"
+              stroke="var(--scene-teal)"
+              strokeWidth="3"
+            />
+          </g>
+        )}
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 360 200"
+      preserveAspectRatio="xMidYMid meet"
       fill="none"
       aria-hidden="true"
       className={hero ? "hero-illustration" : "illustration"}
     >
-      <defs>
-        <pattern
-          id={`grid${id}${hero}`}
-          width="24"
-          height="24"
-          patternUnits="userSpaceOnUse"
-        >
-          <path d="M 24 0 L 0 0 0 24" stroke="var(--scene-grid)" strokeWidth=".6" />
-        </pattern>
-        <linearGradient id={`wash${id}${hero}`} x2="1" y2="1">
-          <stop stopColor="var(--scene-bg)" />
-          <stop offset="1" stopColor="var(--scene-bg)" />
-        </linearGradient>
-      </defs>
-      <rect width="360" height="200" rx="14" fill={`url(#wash${id}${hero})`} />
-      <rect width="360" height="200" fill={`url(#grid${id}${hero})`} />
       {id === 9 || hero ? (
         <>
-          <path
-            d="M105 35H255"
-            stroke="var(--scene-edge)"
-            strokeWidth="7"
-            strokeLinecap="round"
-          />
-          <path d="M180 39V156" stroke="var(--scene-guide)" strokeDasharray="5 5" />
-          <path d="M180 39L241 140" stroke="var(--scene-edge)" strokeWidth="2.5" />
-          <path
-            d="M180 83A44 44 0 0 1 203 77"
-            stroke="var(--scene-warmInk)"
-            strokeWidth="1.5"
-          />
-          <circle cx="180" cy="39" r="5" fill="var(--scene-edge)" />
-          <circle
-            cx="241"
-            cy="140"
-            r="18"
-            fill="var(--scene-warm)"
-            stroke="var(--scene-edge)"
-            strokeWidth="2"
-          />
-          <circle cx="237" cy="135" r="5" fill="var(--scene-highlight)" />
-          <path
-            d="M241 140Q289 113 294 72"
-            stroke="var(--scene-edge)"
-            strokeDasharray="4 5"
-          />
-          <path d="M290 80L294 72L299 80" stroke="var(--scene-edge)" />
+          <rect x="108" y="30" width="144" height="8" rx="4" fill="var(--scene-edge)" />
+          <path d="M180 38V158" stroke="var(--scene-guide)" strokeDasharray="5 5" strokeWidth="1.5" />
+          <path d="M180 38L244 142" stroke="var(--scene-edge)" strokeWidth="2.8" />
+          <path d="M180 38 L180 86 A48 48 0 0 0 206 79 Z" fill="var(--scene-warm)" opacity="0.18" />
+          <path d="M180 86A48 48 0 0 0 206 79" stroke="var(--scene-warmInk)" strokeWidth="2" />
+          <circle cx="180" cy="38" r="5" fill="var(--surface)" stroke="var(--scene-edge)" strokeWidth="2" />
+          <circle cx="244" cy="145" r="20" fill="var(--scene-edge)" opacity="0.12" />
+          <circle cx="244" cy="142" r="18" fill="var(--scene-warm)" stroke="var(--scene-edge)" strokeWidth="2" />
+          <circle cx="238" cy="136" r="5" fill="var(--scene-highlight)" opacity="0.8" />
+          <path d="M244 142Q292 114 297 72" stroke="var(--scene-teal)" strokeWidth="1.8" strokeDasharray="4 5" />
+          <path d="M292 81L297 71L302 81" stroke="var(--scene-teal)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </>
       ) : id <= 2 || id === 5 || id === 7 ? (
         <>
-          <path d="M30 148H330" stroke="var(--scene-edge)" strokeWidth="3" />
-          <path
-            d="M70 93H143V139H70Z"
-            fill="var(--scene-body)"
-            stroke="var(--scene-edge)"
-            strokeWidth="2"
-          />
-          <circle cx="84" cy="143" r="8" fill="var(--scene-wheel)" />
-          <circle cx="130" cy="143" r="8" fill="var(--scene-wheel)" />
-          <path
-            d="M164 110H244M234 101L245 110L234 119"
-            stroke="var(--scene-warmInk)"
-            strokeWidth="2.5"
-          />
+          <path d="M24 148H336" stroke="var(--scene-edge)" strokeWidth="3" strokeLinecap="round" />
+          <rect x="70" y="92" width="76" height="44" rx="8" fill="var(--scene-body)" stroke="var(--scene-edge)" strokeWidth="2" />
+          <circle cx="86" cy="142" r="9" fill="var(--surface)" stroke="var(--scene-wheel)" strokeWidth="3" />
+          <circle cx="130" cy="142" r="9" fill="var(--surface)" stroke="var(--scene-wheel)" strokeWidth="3" />
+          <path d="M164 112H240M230 103L242 112L230 121" stroke="var(--scene-warmInk)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
           {id === 7 && (
-            <rect
-              x="251"
-              y="103"
-              width="60"
-              height="37"
-              rx="4"
-              fill="var(--scene-warm)"
-            />
+            <rect x="252" y="100" width="58" height="44" rx="8" fill="var(--scene-warm)" stroke="var(--scene-edge)" strokeWidth="2" />
           )}
         </>
       ) : id === 3 || id === 4 ? (
         <>
-          <path d="M30 165H330" stroke="var(--scene-edge)" strokeWidth="3" />
+          <path d="M24 166H336" stroke="var(--scene-edge)" strokeWidth="3" strokeLinecap="round" />
           <path
-            d={id === 3 ? "M180 40V160" : "M60 160Q145 -35 296 160"}
-            stroke="var(--scene-edge)"
-            strokeWidth="2"
-            strokeDasharray="5 6"
+            d={id === 3 ? "M180 34V162" : "M56 164Q158 -16 300 164"}
+            stroke="var(--scene-teal)"
+            strokeWidth="2.4"
+            strokeDasharray="6 6"
           />
+          {id === 4 && (
+            <circle cx="158" cy="74" r="22" fill="var(--scene-warm)" opacity="0.16" />
+          )}
           <circle
-            cx={id === 3 ? 180 : 145}
-            cy={id === 3 ? 65 : 71}
+            cx={id === 3 ? 180 : 158}
+            cy={id === 3 ? 62 : 74}
             r="15"
             fill="var(--scene-warm)"
+            stroke="var(--scene-edge)"
+            strokeWidth="2"
+          />
+          <circle
+            cx={id === 3 ? 175 : 153}
+            cy={id === 3 ? 57 : 69}
+            r="4"
+            fill="var(--scene-highlight)"
+            opacity="0.85"
           />
           <path
-            d="M190 95V130M184 121L190 131L196 121"
-            stroke="var(--scene-teal)"
-            strokeWidth="2"
+            d={id === 3 ? "M204 88V132M197 122L204 134L211 122" : "M188 102V138M181 128L188 140L195 128"}
+            stroke="var(--scene-warmInk)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </>
       ) : id === 6 ? (
         <>
-          <path
-            d="M50 155H312L75 57Z"
-            fill="var(--scene-fill)"
+          <path d="M48 156H312L74 56Z" fill="var(--scene-fill)" stroke="var(--scene-edge)" strokeWidth="2.2" strokeLinejoin="round" />
+          <rect
+            x="154"
+            y="64"
+            width="46"
+            height="34"
+            rx="5"
+            transform="rotate(23 154 64)"
+            fill="var(--scene-warm)"
             stroke="var(--scene-edge)"
             strokeWidth="2"
           />
-          <rect
-            x="153"
-            y="65"
-            width="45"
-            height="35"
-            rx="3"
-            transform="rotate(23 153 65)"
-            fill="var(--scene-warm)"
-          />
-          <path
-            d="M173 101V146M167 137L173 147L179 137"
-            stroke="var(--scene-teal)"
-            strokeWidth="2"
-          />
+          <path d="M174 102V146M167 136L174 148L181 136" stroke="var(--scene-teal)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         </>
       ) : id === 8 ? (
         <>
-          <path d="M45 45Q180 260 315 45" stroke="var(--scene-edge)" strokeWidth="5" />
-          <circle cx="92" cy="105" r="15" fill="var(--scene-warm)" />
-          <path
-            d="M219 45H241M219 58H264M219 71H281"
-            stroke="var(--scene-teal)"
-            strokeWidth="5"
-          />
+          <path d="M44 46Q180 258 316 46" stroke="var(--scene-edge)" strokeWidth="5" strokeLinecap="round" />
+          <path d="M44 46Q180 258 316 46" stroke="var(--scene-teal)" strokeWidth="1.5" strokeDasharray="5 6" opacity="0.5" />
+          <circle cx="92" cy="108" r="15" fill="var(--scene-warm)" stroke="var(--scene-edge)" strokeWidth="2" />
+          <circle cx="87" cy="103" r="4" fill="var(--scene-highlight)" opacity="0.8" />
+          <path d="M220 46H246M220 60H268M220 74H286" stroke="var(--scene-teal)" strokeWidth="4.5" strokeLinecap="round" />
         </>
       ) : id === 10 ? (
         <>
+          <path d="M54 44V156" stroke="var(--scene-edge)" strokeWidth="4.5" strokeLinecap="round" />
           <path
-            d="M55 45V155M55 112H75L83 95L98 129L113 95L128 129L143 95L158 129L173 112H194"
-            stroke="var(--scene-edge)"
+            d="M54 112H76L84 94L100 130L116 94L132 130L148 94L164 130L174 112H194"
+            stroke="var(--scene-teal)"
             strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          <rect x="194" y="88" width="55" height="48" rx="5" fill="var(--scene-warm)" />
-          <path d="M40 148H320" stroke="var(--scene-edge)" strokeWidth="3" />
+          <rect x="194" y="86" width="58" height="52" rx="8" fill="var(--scene-warm)" stroke="var(--scene-edge)" strokeWidth="2" />
+          <path d="M36 148H324" stroke="var(--scene-edge)" strokeWidth="3" strokeLinecap="round" />
         </>
       ) : id === 11 ? (
         <>
           <path
-            d="M0 50H75Q150 50 150 80H210Q210 50 285 50H360V150H285Q210 150 210 120H150Q150 150 75 150H0Z"
+            d="M0 48H75Q148 48 152 78H208Q212 48 285 48H360V152H285Q212 152 208 122H152Q148 152 75 152H0Z"
             fill="var(--scene-fill)"
             stroke="var(--scene-edge)"
-            strokeWidth="2"
+            strokeWidth="2.2"
           />
-          {[80, 100, 120].map((y) => (
+          {[78, 100, 122].map((y) => (
             <path
               key={y}
-              d={`M0 ${y}Q130 ${y} 160 ${100 + (y - 100) * 0.35}H200Q230 ${y} 360 ${y}`}
+              d={`M0 ${y}Q130 ${y} 160 ${100 + (y - 100) * 0.4}H200Q230 ${y} 360 ${y}`}
               stroke="var(--scene-flow)"
               strokeWidth="2"
-              strokeDasharray="5 8"
+              strokeDasharray="6 7"
             />
           ))}
         </>
       ) : id === 12 ? (
         <>
-          <path d="M75 40V163H185V40" stroke="var(--scene-edge)" strokeWidth="4" />
-          <path d="M78 75H182V160H78Z" fill="var(--scene-fill)" />
-          <path d="M185 110Q260 105 290 165" stroke="var(--scene-teal)" strokeWidth="4" />
-          <path d="M78 75H182" stroke="var(--scene-teal)" strokeWidth="2" />
+          <path d="M78 76H182V162H78Z" fill="var(--scene-fill)" />
+          <path d="M75 40V164H185V40" stroke="var(--scene-edge)" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M185 110Q258 106 292 168" stroke="var(--scene-teal)" strokeWidth="4" strokeLinecap="round" />
+          <path d="M78 76H182" stroke="var(--scene-teal)" strokeWidth="2.5" />
         </>
       ) : (
         <>
-          {[45, 70, 100, 130, 155].map((y) => (
+          {[42, 68, 100, 132, 158].map((y) => (
             <path
               key={y}
-              d={`M0 ${y}C90 ${y} 95 ${y < 100 ? y - 32 : y + 32} 180 ${y < 100 ? y - 32 : y + 32}S270 ${y} 360 ${y}`}
+              d={`M0 ${y}C90 ${y} 95 ${y < 100 ? y - 30 : y + 30} 180 ${y < 100 ? y - 30 : y + 30}S270 ${y} 360 ${y}`}
               stroke="var(--scene-flow)"
-              strokeWidth="1.5"
+              strokeWidth="1.8"
+              opacity="0.82"
             />
           ))}
           {id === 13 ? (
             <path
-              d="M128 100C128 43 185 38 250 100C185 162 128 157 128 100Z"
+              d="M126 100C126 42 186 38 252 100C186 162 126 158 126 100Z"
               fill="var(--scene-warm)"
               stroke="var(--scene-edge)"
               strokeWidth="2"
             />
           ) : (
             <path
-              d="M110 103C115 52 189 70 278 106C210 108 144 118 110 103Z"
+              d="M106 103C112 52 190 68 282 106C212 108 142 118 106 103Z"
               fill="var(--scene-warm)"
               stroke="var(--scene-edge)"
               strokeWidth="2"
